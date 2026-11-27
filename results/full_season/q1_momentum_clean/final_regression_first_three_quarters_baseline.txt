@@ -1,0 +1,31 @@
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:            reaction_pp   R-squared:                       0.233
+Model:                            OLS   Adj. R-squared:                  0.233
+Method:                 Least Squares   F-statistic:                     744.3
+Date:                Fri, 27 Nov 2026   Prob (F-statistic):               0.00
+Time:                        17:27:43   Log-Likelihood:            -1.3634e+05
+No. Observations:               41306   AIC:                         2.727e+05
+Df Residuals:                   41298   BIC:                         2.728e+05
+Df Model:                           7                                         
+Covariance Type:              cluster                                         
+========================================================================================
+                           coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------
+Intercept               -1.8408      0.157    -11.711      0.000      -2.149      -1.533
+C(quarter)[T.2]          0.6587      0.073      9.019      0.000       0.516       0.802
+C(quarter)[T.3]          1.3023      0.093     14.051      0.000       1.121       1.484
+C(season)[T.2025-26]    -0.1861      0.087     -2.144      0.032      -0.356      -0.016
+run_points               1.6197      0.025     66.098      0.000       1.572       1.668
+duration_min            -0.0280      0.014     -2.017      0.044      -0.055      -0.001
+score_diff_before        0.1975      0.007     28.423      0.000       0.184       0.211
+run_team_pre_prob       -6.4739      0.213    -30.329      0.000      -6.892      -6.056
+==============================================================================
+Omnibus:                     3009.248   Durbin-Watson:                   1.754
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            11471.321
+Skew:                           0.292   Prob(JB):                         0.00
+Kurtosis:                       5.515   Cond. No.                         68.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are robust to cluster correlation (cluster)

@@ -273,6 +273,13 @@ final.to_csv(
     index=False
 )
 
+for col in ["game_time", "market_time"]:
+    final[col] = pd.to_datetime(final[col], utc=True, errors="raise")
+
+final["time_difference_hours"] = pd.to_numeric(
+    final["time_difference_hours"], errors="raise"
+)
+
 final.to_parquet(
     ROOT / "matched_games_final.parquet",
     index=False
