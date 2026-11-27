@@ -1,0 +1,30 @@
+                                    OLS Regression Results                                   
+=============================================================================================
+Dep. Variable:     absolute_price_change_pp   R-squared (uncentered):                   0.012
+Model:                                  OLS   Adj. R-squared (uncentered):              0.012
+Method:                       Least Squares   F-statistic:                              92.82
+Date:                      Fri, 27 Nov 2026   Prob (F-statistic):                   5.67e-106
+Time:                              17:48:43   Log-Likelihood:                     -1.1877e+05
+No. Observations:                     48103   AIC:                                  2.376e+05
+Df Residuals:                         48097   BIC:                                  2.376e+05
+Df Model:                                 6                                                  
+Covariance Type:                    cluster                                                  
+================================================================================
+                   coef    std err          z      P>|z|      [0.025      0.975]
+--------------------------------------------------------------------------------
+points_lag_0     0.1331      0.007     20.127      0.000       0.120       0.146
+points_lag_1     0.0836      0.007     12.577      0.000       0.071       0.097
+points_lag_2    -0.0187      0.007     -2.695      0.007      -0.032      -0.005
+points_lag_3    -0.0201      0.007     -2.899      0.004      -0.034      -0.007
+points_lag_4    -0.0160      0.007     -2.310      0.021      -0.030      -0.002
+points_lag_5    -0.0173      0.007     -2.622      0.009      -0.030      -0.004
+==============================================================================
+Omnibus:                    37329.248   Durbin-Watson:                   1.705
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):          1539200.879
+Skew:                           3.383   Prob(JB):                         0.00
+Kurtosis:                      29.873   Cond. No.                         1.14
+==============================================================================
+
+Notes:
+[1] R² is computed without centering (uncentered) since the model does not contain a constant.
+[2] Standard Errors are robust to cluster correlation (cluster)
