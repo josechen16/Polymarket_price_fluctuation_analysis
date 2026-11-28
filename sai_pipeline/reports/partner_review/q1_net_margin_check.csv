@@ -1,0 +1,5 @@
+model,term,coef_pp,ci_low,ci_high,r2,runs
+partner specification,run_points,1.67,1.609,1.731,0.178,53983
+net margin change instead,net_margin_change,1.28,1.248,1.311,0.327,53983
+both,run_points,0.533,0.482,0.585,0.334,53983
+both,net_margin_change,1.163,1.134,1.193,0.334,53983

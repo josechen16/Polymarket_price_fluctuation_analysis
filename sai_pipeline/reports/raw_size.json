@@ -1,0 +1,96 @@
+{
+  "ram_bytes": 17179869184,
+  "polymarket_files": {
+    "events.parquet": {
+      "rows": 3673,
+      "on_disk": 422890,
+      "uncompressed": 1989629,
+      "arrow": 2272951
+    },
+    "markets.parquet": {
+      "rows": 66056,
+      "on_disk": 20711923,
+      "uncompressed": 65702717,
+      "arrow": 83614286
+    },
+    "prices/prices-2023-24.parquet": {
+      "rows": 157718,
+      "on_disk": 710640,
+      "uncompressed": 869829,
+      "arrow": 27958451
+    },
+    "prices/prices-2024-25.parquet": {
+      "rows": 13105814,
+      "on_disk": 76230851,
+      "uncompressed": 92773315,
+      "arrow": 2323638372
+    },
+    "prices/prices-2025-26.parquet": {
+      "rows": 69091363,
+      "on_disk": 504916872,
+      "uncompressed": 607452980,
+      "arrow": 12249059613
+    },
+    "prices/prices-2026-27.parquet": {
+      "rows": 515049,
+      "on_disk": 1546907,
+      "uncompressed": 1832654,
+      "arrow": 91315811
+    },
+    "prices/prices-unknown.parquet": {
+      "rows": 34102,
+      "on_disk": 52611,
+      "uncompressed": 89044,
+      "arrow": 6048534
+    },
+    "trades/trades-2023-24.parquet": {
+      "rows": 10952,
+      "on_disk": 678370,
+      "uncompressed": 1217218,
+      "arrow": 3447741
+    },
+    "trades/trades-2024-25.parquet": {
+      "rows": 2742965,
+      "on_disk": 154057048,
+      "uncompressed": 365456390,
+      "arrow": 867179120
+    },
+    "trades/trades-2025-26.parquet": {
+      "rows": 7244104,
+      "on_disk": 381278605,
+      "uncompressed": 957982198,
+      "arrow": 2293188250
+    },
+    "trades/trades-2026-27.parquet": {
+      "rows": 49814,
+      "on_disk": 2487387,
+      "uncompressed": 4598138,
+      "arrow": 15784914
+    },
+    "trades/trades-unknown.parquet": {
+      "rows": 4479,
+      "on_disk": 281044,
+      "uncompressed": 504380,
+      "arrow": 1406890
+    }
+  },
+  "polymarket_total": {
+    "rows": 93026089,
+    "on_disk": 1143375148,
+    "uncompressed": 2100468492,
+    "arrow": 17964914933
+  },
+  "espn_raw_on_disk": 110687026,
+  "spark_cache_prices_2024_25": {
+    "rows": 13105814,
+    "mem_bytes": 213107088,
+    "disk_bytes": 0,
+    "on_disk": 76230851
+  },
+  "share_of_ram": {
+    "on_disk": 0.073,
+    "uncompressed": 0.129,
+    "arrow": 1.052
+  },
+  "note": "ESPN raw is gzipped JSON, counted at its on-disk size in every share. Spark cache uses its default compressed in-memory columnar format."
+}

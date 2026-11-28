@@ -1,0 +1,57 @@
+espn_game_id,market_season,market_question,market_type_basis,resolution
+401703394,2024-25,Thunder vs. Spurs,relabelled_from_totals,unique
+401703417,2024-25,Thunder vs. Lakers,relabelled_from_totals,unique
+401704641,2024-25,Thunder vs. Nuggets,relabelled_from_totals,unique
+401704657,2024-25,Thunder vs. Bulls,relabelled_from_totals,unique
+401704706,2024-25,Thunder vs. Trail Blazers,relabelled_from_totals,unique
+401704716,2024-25,Thunder vs. Clippers,relabelled_from_totals,unique
+401704743,2024-25,Thunder vs. Nuggets,relabelled_from_totals,unique
+401704851,2024-25,Thunder vs. Kings,relabelled_from_totals,unique
+401704865,2024-25,Thunder vs. Warriors,relabelled_from_totals,unique
+401704876,2024-25,Thunder vs. Rockets,relabelled_from_totals,unique
+401704894,2024-25,Thunder vs. Raptors,relabelled_from_totals,unique
+401704908,2024-25,Thunder vs. Pelicans,relabelled_from_totals,unique
+401704927,2024-25,Thunder vs. Magic,relabelled_from_totals,unique
+401704941,2024-25,Thunder vs. Heat,relabelled_from_totals,unique
+401704976,2024-25,Thunder vs. Pacers,relabelled_from_totals,unique
+401704994,2024-25,Thunder vs. Hornets,relabelled_from_totals,unique
+401705075,2024-25,Thunder vs. Cavaliers,relabelled_from_totals,unique
+401705095,2024-25,Thunder vs. Knicks,relabelled_from_totals,unique
+401705111,2024-25,Thunder vs. Wizards,relabelled_from_totals,unique
+401705121,2024-25,Thunder vs. 76ers,relabelled_from_totals,unique
+401705149,2024-25,Thunder vs. Mavericks,relabelled_from_totals,unique
+401705213,2024-25,Thunder vs. Trail Blazers,relabelled_from_totals,unique
+401705239,2024-25,Thunder vs. Warriors,relabelled_from_totals,unique
+401705312,2024-25,Thunder vs. Grizzlies,relabelled_from_totals,unique
+401705353,2024-25,Thunder vs. Timberwolves,relabelled_from_totals,unique
+401705370,2024-25,Thunder vs. Jazz,relabelled_from_totals,unique
+401705386,2024-25,Thunder vs. Timberwolves,relabelled_from_totals,unique
+401705406,2024-25,Thunder vs. Nets,relabelled_from_totals,unique
+401705417,2024-25,Thunder vs. Hawks,relabelled_from_totals,unique
+401705437,2024-25,Thunder vs. Spurs,relabelled_from_totals,unique
+401705461,2024-25,Thunder vs. Grizzlies,relabelled_from_totals,unique
+401705512,2024-25,Thunder vs. Celtics,relabelled_from_totals,unique
+401705535,2024-25,Thunder vs. Pistons,relabelled_from_totals,unique
+401705548,2024-25,Thunder vs. Bucks,relabelled_from_totals,unique
+401734908,2024-25,NBA Cup Final: Thunder vs. Bucks,relabelled_from_totals,unique
+401766124,2024-25,Thunder vs. Pacers,relabelled_from_totals,unique
+401766125,2024-25,Thunder vs. Pacers,relabelled_from_totals,unique
+401766127,2024-25,Thunder vs. Pacers,relabelled_from_totals,unique
+401766458,2024-25,Hawks vs. Magic,moneyline,unique
+401766459,2024-25,Grizzlies vs. Warriors,moneyline,dominant_volume_of_2
+401766460,2024-25,Heat vs. Bulls,moneyline,dominant_volume_of_2
+401766461,2024-25,Mavericks vs. Kings,moneyline,dominant_volume_of_2
+401766462,2024-25,Heat vs. Hawks,moneyline,dominant_volume_of_2
+401766463,2024-25,Mavericks vs. Grizzlies,moneyline,dominant_volume_of_2
+401767904,2024-25,Thunder vs. Grizzlies,relabelled_from_totals,unique
+401767905,2024-25,Thunder vs. Grizzlies,relabelled_from_totals,unique
+401769822,2024-25,Thunder vs. Nuggets,relabelled_from_totals,unique
+401769823,2024-25,Thunder vs. Nuggets,relabelled_from_totals,unique
+401769991,2024-25,Thunder vs. Nuggets,relabelled_from_totals,unique
+401773151,2024-25,Thunder vs. Timberwolves,relabelled_from_totals,unique
+401866754,2025-26,Trail Blazers vs. Suns,moneyline,unique
+401866755,2025-26,Heat vs. Hornets,moneyline,unique
+401866756,2025-26,Warriors vs. Clippers,moneyline,unique
+401866757,2025-26,Magic vs. 76ers,moneyline,unique
+401866758,2025-26,Hornets vs. Magic,moneyline,unique
+401866759,2025-26,Warriors vs. Suns,moneyline,unique

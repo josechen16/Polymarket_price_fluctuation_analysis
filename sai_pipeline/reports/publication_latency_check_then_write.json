@@ -1,0 +1,170 @@
+[
+  {
+    "storage": "local",
+    "lake": "file://<project>/data/lake/_publication_bench",
+    "measured_at_utc": "2026-11-20T00:05:48.412906+00:00",
+    "table": "gold_minute_features",
+    "rows": 362538,
+    "source_run": "20261119T215506Z-42e783",
+    "reps": 5,
+    "median_seconds": {
+      "write_data": 1.2459,
+      "readback_validate": 0.1202,
+      "list_objects": 0.2757,
+      "commit": 0.0128,
+      "reader_resolve": 0.0371,
+      "reader_manifest": 0.1145,
+      "reader_prefix": 0.1087
+    },
+    "protocol_overhead_seconds": 0.4087,
+    "protocol_overhead_pct_of_write": 32.8,
+    "commit_ms": 12.8,
+    "double_commit_refused_every_rep": true,
+    "runs": [
+      {
+        "rep": 1,
+        "committed_runs_in_namespace": 2,
+        "objects": 18,
+        "write_data": 1.4325,
+        "readback_validate": 0.1376,
+        "list_objects": 0.2884,
+        "commit": 0.0137,
+        "reader_resolve": 0.0207,
+        "reader_manifest": 0.1276,
+        "reader_prefix": 0.1254
+      },
+      {
+        "rep": 2,
+        "committed_runs_in_namespace": 3,
+        "objects": 18,
+        "write_data": 1.2459,
+        "readback_validate": 0.1202,
+        "list_objects": 0.2753,
+        "commit": 0.0119,
+        "reader_resolve": 0.0268,
+        "reader_manifest": 0.1145,
+        "reader_prefix": 0.1073
+      },
+      {
+        "rep": 3,
+        "committed_runs_in_namespace": 4,
+        "objects": 18,
+        "write_data": 1.1802,
+        "readback_validate": 0.141,
+        "list_objects": 0.3117,
+        "commit": 0.0128,
+        "reader_resolve": 0.0371,
+        "reader_manifest": 0.1483,
+        "reader_prefix": 0.1087
+      },
+      {
+        "rep": 4,
+        "committed_runs_in_namespace": 5,
+        "objects": 18,
+        "write_data": 1.2941,
+        "readback_validate": 0.109,
+        "list_objects": 0.2708,
+        "commit": 0.0134,
+        "reader_resolve": 0.0448,
+        "reader_manifest": 0.1075,
+        "reader_prefix": 0.1201
+      },
+      {
+        "rep": 5,
+        "committed_runs_in_namespace": 6,
+        "objects": 18,
+        "write_data": 1.1729,
+        "readback_validate": 0.1079,
+        "list_objects": 0.2757,
+        "commit": 0.0113,
+        "reader_resolve": 0.047,
+        "reader_manifest": 0.1138,
+        "reader_prefix": 0.0982
+      }
+    ]
+  },
+  {
+    "storage": "minio",
+    "lake": "s3a://nba-lake/_publication_bench",
+    "measured_at_utc": "2026-11-20T00:06:21.641659+00:00",
+    "table": "gold_minute_features",
+    "rows": 362538,
+    "source_run": "20261119T215506Z-42e783",
+    "reps": 5,
+    "median_seconds": {
+      "write_data": 1.7765,
+      "readback_validate": 0.1933,
+      "list_objects": 0.0133,
+      "commit": 0.0128,
+      "reader_resolve": 0.0684,
+      "reader_manifest": 0.2195,
+      "reader_prefix": 0.1813
+    },
+    "protocol_overhead_seconds": 0.2194,
+    "protocol_overhead_pct_of_write": 12.4,
+    "commit_ms": 12.8,
+    "double_commit_refused_every_rep": true,
+    "runs": [
+      {
+        "rep": 1,
+        "committed_runs_in_namespace": 2,
+        "objects": 18,
+        "write_data": 2.2305,
+        "readback_validate": 0.2196,
+        "list_objects": 0.0162,
+        "commit": 0.0128,
+        "reader_resolve": 0.0444,
+        "reader_manifest": 0.2589,
+        "reader_prefix": 0.1909
+      },
+      {
+        "rep": 2,
+        "committed_runs_in_namespace": 3,
+        "objects": 18,
+        "write_data": 1.8977,
+        "readback_validate": 0.2181,
+        "list_objects": 0.0133,
+        "commit": 0.0146,
+        "reader_resolve": 0.059,
+        "reader_manifest": 0.2229,
+        "reader_prefix": 0.1696
+      },
+      {
+        "rep": 3,
+        "committed_runs_in_namespace": 4,
+        "objects": 18,
+        "write_data": 1.7538,
+        "readback_validate": 0.1933,
+        "list_objects": 0.0133,
+        "commit": 0.0133,
+        "reader_resolve": 0.0684,
+        "reader_manifest": 0.2059,
+        "reader_prefix": 0.186
+      },
+      {
+        "rep": 4,
+        "committed_runs_in_namespace": 5,
+        "objects": 18,
+        "write_data": 1.6816,
+        "readback_validate": 0.1667,
+        "list_objects": 0.0132,
+        "commit": 0.0115,
+        "reader_resolve": 0.0764,
+        "reader_manifest": 0.2195,
+        "reader_prefix": 0.1813
+      },
+      {
+        "rep": 5,
+        "committed_runs_in_namespace": 6,
+        "objects": 18,
+        "write_data": 1.7765,
+        "readback_validate": 0.1792,
+        "list_objects": 0.0134,
+        "commit": 0.0107,
+        "reader_resolve": 0.0902,
+        "reader_manifest": 0.1951,
+        "reader_prefix": 0.1501
+      }
+    ]
+  }
+]

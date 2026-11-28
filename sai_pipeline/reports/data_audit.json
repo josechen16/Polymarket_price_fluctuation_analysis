@@ -1,0 +1,258 @@
+{
+  "generated_at_utc": "2026-11-28T22:41:53.790232+00:00",
+  "files": [
+    {
+      "path": "data/raw/polymarket/data/events.parquet",
+      "bytes": 422890,
+      "rows": 3673
+    },
+    {
+      "path": "data/raw/polymarket/data/markets.parquet",
+      "bytes": 20711923,
+      "rows": 66056
+    },
+    {
+      "path": "data/raw/polymarket/data/prices/prices-2023-24.parquet",
+      "bytes": 710640,
+      "rows": 157718,
+      "first_timestamp_utc": "2023-12-18 19:00:03+00",
+      "last_timestamp_utc": "2024-07-01 21:00:02+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/prices/prices-2024-25.parquet",
+      "bytes": 76230851,
+      "rows": 13105814,
+      "first_timestamp_utc": "2024-09-24 18:00:02+00",
+      "last_timestamp_utc": "2026-06-14 06:00:08+00",
+      "invalid_prices": 123,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/prices/prices-2025-26.parquet",
+      "bytes": 504916872,
+      "rows": 69091363,
+      "first_timestamp_utc": "2025-10-02 14:26:03+00",
+      "last_timestamp_utc": "2026-10-08 12:59:24+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/prices/prices-2026-27.parquet",
+      "bytes": 1546907,
+      "rows": 515049,
+      "first_timestamp_utc": "2026-08-07 17:00:13+00",
+      "last_timestamp_utc": "2026-10-08 12:59:24+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/prices/prices-unknown.parquet",
+      "bytes": 52611,
+      "rows": 34102,
+      "first_timestamp_utc": "2024-05-02 19:00:02+00",
+      "last_timestamp_utc": "2024-07-07 02:00:02+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/trades/trades-2023-24.parquet",
+      "bytes": 678370,
+      "rows": 10952,
+      "first_timestamp_utc": "2023-12-18 19:33:59+00",
+      "last_timestamp_utc": "2024-07-01 21:08:42+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/trades/trades-2024-25.parquet",
+      "bytes": 154057048,
+      "rows": 2742965,
+      "first_timestamp_utc": "2024-10-04 15:57:10+00",
+      "last_timestamp_utc": "2026-06-14 06:39:19+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/trades/trades-2025-26.parquet",
+      "bytes": 381278605,
+      "rows": 7244104,
+      "first_timestamp_utc": "2025-10-02 15:47:55+00",
+      "last_timestamp_utc": "2026-10-08 13:01:42+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/trades/trades-2026-27.parquet",
+      "bytes": 2487387,
+      "rows": 49814,
+      "first_timestamp_utc": "2026-08-20 01:01:42+00",
+      "last_timestamp_utc": "2026-10-08 13:07:44+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    },
+    {
+      "path": "data/raw/polymarket/data/trades/trades-unknown.parquet",
+      "bytes": 281044,
+      "rows": 4479,
+      "first_timestamp_utc": "2024-05-02 21:05:23+00",
+      "last_timestamp_utc": "2024-07-07 00:16:55+00",
+      "invalid_prices": 0,
+      "missing_keys": 0
+    }
+  ],
+  "market_types": [
+    {
+      "market_type": "totals",
+      "markets": 11806
+    },
+    {
+      "market_type": "points",
+      "markets": 9590
+    },
+    {
+      "market_type": "rebounds",
+      "markets": 9565
+    },
+    {
+      "market_type": "assists",
+      "markets": 9188
+    },
+    {
+      "market_type": "spreads",
+      "markets": 9039
+    },
+    {
+      "market_type": "futures_or_other",
+      "markets": 6338
+    },
+    {
+      "market_type": "moneyline",
+      "markets": 3166
+    },
+    {
+      "market_type": "first_half_totals",
+      "markets": 3155
+    },
+    {
+      "market_type": "first_half_spreads",
+      "markets": 2475
+    },
+    {
+      "market_type": "first_half_moneyline",
+      "markets": 1319
+    },
+    {
+      "market_type": "firsts",
+      "markets": 218
+    },
+    {
+      "market_type": "basketball_team_to_score_first",
+      "markets": 79
+    },
+    {
+      "market_type": "basketball_odd_even",
+      "markets": 79
+    },
+    {
+      "market_type": "moneyline_legacy",
+      "markets": 22
+    },
+    {
+      "market_type": "threes",
+      "markets": 10
+    },
+    {
+      "market_type": "q1_totals",
+      "markets": 1
+    },
+    {
+      "market_type": "q3_totals",
+      "markets": 1
+    },
+    {
+      "market_type": "h2_team_totals",
+      "markets": 1
+    },
+    {
+      "market_type": "q1_spreads",
+      "markets": 1
+    },
+    {
+      "market_type": "q1_moneyline",
+      "markets": 1
+    },
+    {
+      "market_type": "q1_team_totals",
+      "markets": 1
+    },
+    {
+      "market_type": "q2_spreads",
+      "markets": 1
+    }
+  ],
+  "trade_coverage": [
+    {
+      "trades_coverage": "capped",
+      "markets": 1302,
+      "listed_volume": 5786790209.532972
+    },
+    {
+      "trades_coverage": "complete",
+      "markets": 45876,
+      "listed_volume": 2161613154.727683
+    },
+    {
+      "trades_coverage": "none",
+      "markets": 18878,
+      "listed_volume": 0.0
+    }
+  ],
+  "duplicate_market_keys": 0,
+  "sample": {
+    "mapping": {
+      "espn_game_id": "401704628",
+      "condition_id": "0x66c92937a8f73354fabfc4dd8f82b0c89845cfb91075d8f4d8dabd866144cd1f",
+      "polymarket_event_id": "13575",
+      "scheduled_tipoff_utc": "2024-10-23T02:00Z",
+      "home_team": "Los Angeles Lakers",
+      "away_team": "Minnesota Timberwolves",
+      "first_outcome": "Timberwolves",
+      "first_token_id": "4110885919457818695593843180502427642327690223140010267725464122319189457749",
+      "first_outcome_is_home": false,
+      "trades_coverage": "complete",
+      "mapping_basis": "Reviewed sample: both teams and identical scheduled UTC tipoff"
+    },
+    "plays": 487,
+    "plays_with_wallclock": 487,
+    "scoring_plays": 118,
+    "price_counts": [
+      {
+        "fidelity": "minute",
+        "rows": 1680
+      },
+      {
+        "fidelity": "hourly",
+        "rows": 34
+      }
+    ],
+    "alignment": {
+      "price_rows": 148,
+      "first_price_utc": "2024-10-23 02:07:02+00",
+      "last_price_utc": "2024-10-23 04:34:02+00",
+      "median_state_age_seconds": 15.0,
+      "max_state_age_seconds": 950.0
+    },
+    "sampling_gaps": {
+      "min_seconds": 59.0,
+      "median_seconds": 60.0,
+      "max_seconds": 61.0
+    },
+    "trades": {
+      "rows": 736,
+      "first_timestamp_utc": "2024-10-21 22:29:38+00",
+      "last_timestamp_utc": "2024-10-23 05:50:19+00"
+    }
+  }
+}

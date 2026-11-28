@@ -1,0 +1,60 @@
+# Four-node distributed MinIO for the network-partition test (scripts/test_partition.py).
+# Separate from docker-compose.yml: its own project name, ports and volumes, so the single-node lake is untouched.
+#   docker compose -f docker-compose.distributed.yml up -d
+#   docker compose -f docker-compose.distributed.yml down -v      # removes the test volumes
+#
+# Two networks per node:
+#   client  carries the host's requests (published ports 127.0.0.1:9101-9104 -> node 1-4)
+#   fabric  carries node-to-node traffic. Nodes address each other only as n1..n4, aliases that exist
+#           on this network alone, so disconnecting a node from fabric partitions it from its peers while
+#           its own clients can still reach it: a real partition, not a crash.
+# 4 nodes x 1 drive = one erasure set. Default parity for 4 drives is EC:2, so a write needs 3 of 4
+# drives (write quorum) and a read needs 2 (read quorum); the test reads both from `mc admin info`.
+# Development credentials only; never reuse them anywhere real.
+name: nba-minio-dist
+
+x-node: &node
+  image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+  command: server http://n{1...4}:9000/data
+  environment:
+    MINIO_ROOT_USER: minioadmin
+    MINIO_ROOT_PASSWORD: minioadmin
+  healthcheck:
+    test: ["CMD", "mc", "ready", "local"]
+    interval: 3s
+    timeout: 3s
+    retries: 40
+
+services:
+  minio1:
+    <<: *node
+    networks: {client: {gw_priority: 1}, fabric: {aliases: [n1]}}
+    ports: ["127.0.0.1:9101:9000"]
+    volumes: [d1:/data]
+  minio2:
+    <<: *node
+    networks: {client: {gw_priority: 1}, fabric: {aliases: [n2]}}
+    ports: ["127.0.0.1:9102:9000"]
+    volumes: [d2:/data]
+  minio3:
+    <<: *node
+    networks: {client: {gw_priority: 1}, fabric: {aliases: [n3]}}
+    ports: ["127.0.0.1:9103:9000"]
+    volumes: [d3:/data]
+  minio4:
+    <<: *node
+    networks: {client: {gw_priority: 1}, fabric: {aliases: [n4]}}
+    ports: ["127.0.0.1:9104:9000"]
+    volumes: [d4:/data]
+
+networks:
+  client: {}
+  # internal: no gateway, and Docker drops routed traffic into it. Without this, a node cut off from
+  # fabric still reached its peers through the client network's gateway (seen in the first trial run).
+  fabric: {internal: true}
+
+volumes:
+  d1: {}
+  d2: {}
+  d3: {}
+  d4: {}

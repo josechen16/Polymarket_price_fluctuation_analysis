@@ -1,0 +1,292 @@
+{
+  "measured_at_utc": "2026-11-26T14:15:24.593371+00:00",
+  "minio_image": "minio/minio:RELEASE.2025-04-22T22-12-26Z",
+  "cluster": {
+    "nodes": 4,
+    "drives_per_set": [
+      4
+    ],
+    "parity": 2,
+    "write_quorum_drives": 3,
+    "read_quorum_drives": 2
+  },
+  "rows_per_published_table": 200000,
+  "scenarios": {
+    "0_healthy": {
+      "publish_node1": {
+        "action": "publish",
+        "node": 1,
+        "run_id": "healthy-20261126T141524Z-b0d5b3",
+        "ok": true,
+        "stage": "committed",
+        "seconds": 5.11
+      },
+      "read_node1": {
+        "action": "read",
+        "node": 1,
+        "run_id": null,
+        "committed_runs": 1,
+        "latest": "healthy-20261126T141524Z-b0d5b3",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.7
+      },
+      "read_node2": {
+        "action": "read",
+        "node": 2,
+        "run_id": null,
+        "committed_runs": 1,
+        "latest": "healthy-20261126T141524Z-b0d5b3",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.7
+      },
+      "read_node3": {
+        "action": "read",
+        "node": 3,
+        "run_id": null,
+        "committed_runs": 1,
+        "latest": "healthy-20261126T141524Z-b0d5b3",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.65
+      },
+      "read_node4": {
+        "action": "read",
+        "node": 4,
+        "run_id": null,
+        "committed_runs": 1,
+        "latest": "healthy-20261126T141524Z-b0d5b3",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.74
+      }
+    },
+    "1_minority": {
+      "detected_after_s": 18.2,
+      "peer_view": {
+        "1": {
+          "n2": "online",
+          "n3": "online",
+          "n4": "offline",
+          "n1": "online"
+        },
+        "4": "unanswered: mc: <ERROR> Unable to initialize new alias from the provided credentials. Resource requested is unwritable, please reduc"
+      },
+      "c_wrote_then_lost_contact_node4": {
+        "action": "publish",
+        "node": 4,
+        "run_id": "lostcontact-20261126T141714Z-c9e342",
+        "ok": false,
+        "error": "TimeoutError: timed out",
+        "stage": "commit",
+        "seconds": 60.95
+      },
+      "a_publish_node1": {
+        "action": "publish",
+        "node": 1,
+        "run_id": "majority-20261126T141825Z-066c44",
+        "ok": true,
+        "stage": "committed",
+        "seconds": 5.01
+      },
+      "a_publish_node4": {
+        "action": "publish",
+        "node": 4,
+        "run_id": "minority-20261126T141825Z-f9ed00",
+        "ok": false,
+        "error": "Py4JJavaError: An error occurred while calling o105.parquet.",
+        "stage": "write",
+        "seconds": 63.49
+      },
+      "b_read_node1": {
+        "action": "read",
+        "node": 1,
+        "run_id": null,
+        "committed_runs": 2,
+        "latest": "majority-20261126T141825Z-066c44",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 3.03
+      },
+      "b_read_node4": {
+        "action": "read",
+        "node": 4,
+        "run_id": null,
+        "ok": false,
+        "error": "Py4JJavaError: An error occurred while calling o85.exists.",
+        "stage": "list_runs",
+        "seconds": 61.52
+      },
+      "d_commit_race": {
+        "trials": 20,
+        "majority_committed": 20,
+        "minority_committed": 0,
+        "minority_errors": [
+          "error: TimeoutError"
+        ],
+        "minority_seconds_median": 30.004,
+        "run_ids": [
+          "race-20261126T142111Z-eebdbd",
+          "race-20261126T142141Z-a494e9",
+          "race-20261126T142211Z-59e7dd",
+          "race-20261126T142241Z-f09536",
+          "race-20261126T142311Z-febbe0",
+          "race-20261126T142341Z-97b094",
+          "race-20261126T142411Z-fa38a7",
+          "race-20261126T142441Z-b3d0ae",
+          "race-20261126T142511Z-d8da60",
+          "race-20261126T142541Z-d03331",
+          "race-20261126T142611Z-23d713",
+          "race-20261126T142641Z-12165f",
+          "race-20261126T142711Z-68307e",
+          "race-20261126T142741Z-f44869",
+          "race-20261126T142811Z-171fbd",
+          "race-20261126T142841Z-109d12",
+          "race-20261126T142911Z-044f83",
+          "race-20261126T142941Z-a31bf8",
+          "race-20261126T143011Z-fe25c1",
+          "race-20261126T143041Z-ff1f82"
+        ],
+        "detail": [
+          {
+            "run_id": "race-20261126T142111Z-eebdbd",
+            "1": "committed",
+            "1_s": 0.012,
+            "4": "error: TimeoutError: timed out",
+            "4_s": 30.004
+          },
+          {
+            "run_id": "race-20261126T142141Z-a494e9",
+            "1": "committed",
+            "1_s": 0.014,
+            "4": "error: TimeoutError: timed out",
+            "4_s": 30.004
+          },
+          {
+            "run_id": "race-20261126T142211Z-59e7dd",
+            "1": "committed",
+            "1_s": 0.014,
+            "4": "error: TimeoutError: timed out",
+            "4_s": 30.004
+          }
+        ]
+      },
+      "e_heal_s": 1.1,
+      "e_read_node4_after_heal": {
+        "action": "read",
+        "node": 4,
+        "run_id": null,
+        "committed_runs": 2,
+        "latest": "majority-20261126T141825Z-066c44",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.76
+      },
+      "e_after_heal": {
+        "lost_contact_run_committed": false,
+        "lost_contact_run_objects_left": 5,
+        "minority_run_committed": false,
+        "minority_run_objects_left": 0,
+        "race_manifests_all_from_node1_on_every_node": true
+      }
+    },
+    "2_even_split": {
+      "detected_after_s": 20.6,
+      "peer_view": {
+        "1": {
+          "n2": "offline",
+          "n3": "offline",
+          "n4": "offline",
+          "n1": "online"
+        },
+        "3": {
+          "n1": "offline",
+          "n2": "offline",
+          "n4": "offline",
+          "n3": "online"
+        }
+      },
+      "publish_node1": {
+        "action": "publish",
+        "node": 1,
+        "run_id": "half12-20261126T143309Z-2c986a",
+        "ok": false,
+        "error": "Py4JJavaError: An error occurred while calling o105.parquet.",
+        "stage": "write",
+        "seconds": 3.67
+      },
+      "publish_node3": {
+        "action": "publish",
+        "node": 3,
+        "run_id": "half34-20261126T143309Z-e6b90f",
+        "ok": false,
+        "error": "Py4JJavaError: An error occurred while calling o105.parquet.",
+        "stage": "write",
+        "seconds": 63.5
+      },
+      "read_node1": {
+        "action": "read",
+        "node": 1,
+        "run_id": null,
+        "committed_runs": 2,
+        "latest": "majority-20261126T141825Z-066c44",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 2.95
+      },
+      "read_node3": {
+        "action": "read",
+        "node": 3,
+        "run_id": null,
+        "committed_runs": 2,
+        "latest": "majority-20261126T141825Z-066c44",
+        "rows": 200000,
+        "rows_match": true,
+        "publisher_node": 1,
+        "ok": true,
+        "stage": "done",
+        "seconds": 92.93
+      },
+      "heal_s": 13.4,
+      "after_heal": {
+        "half12_committed": false,
+        "half34_committed": false,
+        "read_node3": {
+          "action": "read",
+          "node": 3,
+          "run_id": null,
+          "committed_runs": 2,
+          "latest": "majority-20261126T141825Z-066c44",
+          "rows": 200000,
+          "rows_match": true,
+          "publisher_node": 1,
+          "ok": true,
+          "stage": "done",
+          "seconds": 2.9
+        }
+      }
+    }
+  }
+}

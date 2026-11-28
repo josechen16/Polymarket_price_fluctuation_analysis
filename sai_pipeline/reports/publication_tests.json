@@ -1,0 +1,117 @@
+[
+  {
+    "storage": "local",
+    "lake": "file://<project>/data/lake",
+    "tested_at_utc": "2026-11-15T19:30:59.753710+00:00",
+    "crash_before_commit": {
+      "run_id": "crashtest-20261115T193002Z-b3696e",
+      "pipeline_exit_code": 1,
+      "simulated_crash_message_seen": true,
+      "data_objects_present": true,
+      "manifest_present": false,
+      "committed_runs_unchanged": true,
+      "latest_committed_unchanged": true,
+      "consumer_refused_uncommitted_run": true,
+      "passed": true
+    },
+    "double_commit": {
+      "run_id": "20261115T192901Z-7cbc32",
+      "refused": true,
+      "manifest_unchanged": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "storage": "minio",
+    "lake": "s3a://nba-lake",
+    "tested_at_utc": "2026-11-15T19:36:18.477797+00:00",
+    "crash_before_commit": {
+      "run_id": "crashtest-20261115T193457Z-25c1cd",
+      "pipeline_exit_code": 1,
+      "simulated_crash_message_seen": true,
+      "data_objects_present": true,
+      "manifest_present": false,
+      "committed_runs_unchanged": true,
+      "consumer_refused_uncommitted_run": true,
+      "latest_committed_unchanged": true,
+      "passed": true
+    },
+    "double_commit": {
+      "run_id": "20261115T193342Z-e1d22f",
+      "refused": true,
+      "manifest_unchanged": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "storage": "local",
+    "lake": "file://<project>/data/lake",
+    "tested_at_utc": "2026-11-15T19:37:23.507105+00:00",
+    "crash_before_commit": {
+      "run_id": "crashtest-20261115T193619Z-bf7fe6",
+      "pipeline_exit_code": 1,
+      "simulated_crash_message_seen": true,
+      "data_objects_present": true,
+      "manifest_present": false,
+      "committed_runs_unchanged": true,
+      "consumer_refused_uncommitted_run": true,
+      "latest_committed_unchanged": true,
+      "passed": true
+    },
+    "double_commit": {
+      "run_id": "20261115T192901Z-7cbc32",
+      "refused": true,
+      "manifest_unchanged": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "storage": "local",
+    "lake": "file://<project>/data/lake",
+    "tested_at_utc": "2026-11-20T04:40:45.937437+00:00",
+    "crash_before_commit": {
+      "run_id": "crashtest-20261120T043819Z-85f338",
+      "pipeline_exit_code": 1,
+      "simulated_crash_message_seen": true,
+      "data_objects_present": true,
+      "manifest_present": false,
+      "committed_runs_unchanged": true,
+      "consumer_refused_uncommitted_run": true,
+      "latest_committed_unchanged": true,
+      "passed": true
+    },
+    "double_commit": {
+      "run_id": "20261120T002345Z-acf3d7",
+      "refused": true,
+      "manifest_unchanged": true,
+      "passed": true
+    },
+    "passed": true
+  },
+  {
+    "storage": "minio",
+    "lake": "s3a://nba-lake",
+    "tested_at_utc": "2026-11-20T04:44:18.834216+00:00",
+    "crash_before_commit": {
+      "run_id": "crashtest-20261120T044046Z-319a07",
+      "pipeline_exit_code": 1,
+      "simulated_crash_message_seen": true,
+      "data_objects_present": true,
+      "manifest_present": false,
+      "committed_runs_unchanged": true,
+      "consumer_refused_uncommitted_run": true,
+      "latest_committed_unchanged": true,
+      "passed": true
+    },
+    "double_commit": {
+      "run_id": "20261120T002610Z-501aba",
+      "refused": true,
+      "manifest_unchanged": true,
+      "passed": true
+    },
+    "passed": true
+  }
+]
