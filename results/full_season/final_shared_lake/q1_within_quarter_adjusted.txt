@@ -1,34 +1,34 @@
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:            reaction_pp   R-squared:                       0.419
-Model:                            OLS   Adj. R-squared:                  0.419
-Method:                 Least Squares   F-statistic:                     889.7
-Date:                Fri, 27 Nov 2026   Prob (F-statistic):               0.00
-Time:                        17:48:42   Log-Likelihood:            -1.5005e+05
-No. Observations:               43832   AIC:                         3.001e+05
-Df Residuals:                   43820   BIC:                         3.002e+05
+Dep. Variable:            reaction_pp   R-squared:                       0.420
+Model:                            OLS   Adj. R-squared:                  0.420
+Method:                 Least Squares   F-statistic:                     893.0
+Date:                Sat, 28 Nov 2026   Prob (F-statistic):               0.00
+Time:                        18:35:55   Log-Likelihood:            -1.4990e+05
+No. Observations:               43790   AIC:                         2.998e+05
+Df Residuals:                   43778   BIC:                         2.999e+05
 Df Model:                          11                                         
 Covariance Type:              cluster                                         
 ========================================================================================
                            coef    std err          z      P>|z|      [0.025      0.975]
 ----------------------------------------------------------------------------------------
-Intercept                1.9821      0.195     10.157      0.000       1.600       2.365
-C(quarter)[T.2]          0.5906      0.048     12.209      0.000       0.496       0.685
-C(quarter)[T.3]          1.1928      0.071     16.689      0.000       1.053       1.333
-C(quarter)[T.4]          2.5449      0.142     17.903      0.000       2.266       2.823
-C(quarter)[T.5]         12.5073      1.865      6.706      0.000       8.852      16.163
-C(quarter)[T.6]         21.8565      4.721      4.630      0.000      12.604      31.109
-C(season)[T.2025-26]    -0.3447      0.105     -3.284      0.001      -0.550      -0.139
-run_points               0.2275      0.031      7.283      0.000       0.166       0.289
-duration_min             0.2239      0.030      7.557      0.000       0.166       0.282
-score_diff_before        0.1943      0.008     23.991      0.000       0.178       0.210
-run_team_pre_prob       -6.6447      0.246    -26.962      0.000      -7.128      -6.162
-net_margin_change_5m     1.4165      0.017     81.128      0.000       1.382       1.451
+Intercept                1.9715      0.195     10.093      0.000       1.589       2.354
+C(quarter)[T.2]          0.5932      0.048     12.258      0.000       0.498       0.688
+C(quarter)[T.3]          1.2014      0.071     16.813      0.000       1.061       1.341
+C(quarter)[T.4]          2.5446      0.142     17.893      0.000       2.266       2.823
+C(quarter)[T.5]         12.5077      1.865      6.707      0.000       8.853      16.163
+C(quarter)[T.6]         21.8544      4.719      4.631      0.000      12.605      31.104
+C(season)[T.2025-26]    -0.3380      0.105     -3.220      0.001      -0.544      -0.132
+run_points               0.2268      0.031      7.253      0.000       0.165       0.288
+duration_min             0.2248      0.030      7.586      0.000       0.167       0.283
+score_diff_before        0.1941      0.008     23.955      0.000       0.178       0.210
+run_team_pre_prob       -6.6325      0.247    -26.883      0.000      -7.116      -6.149
+net_margin_change_5m     1.4179      0.017     81.235      0.000       1.384       1.452
 ==============================================================================
-Omnibus:                    16002.283   Durbin-Watson:                   1.776
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):           270715.580
-Skew:                           1.311   Prob(JB):                         0.00
-Kurtosis:                      14.889   Cond. No.                         717.
+Omnibus:                    15999.623   Durbin-Watson:                   1.776
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):           271116.311
+Skew:                           1.312   Prob(JB):                         0.00
+Kurtosis:                      14.904   Cond. No.                         716.
 ==============================================================================
 
 Notes:

@@ -1,31 +1,31 @@
                             OLS Regression Results                            
 ==============================================================================
-Dep. Variable:            reaction_pp   R-squared:                       0.606
-Model:                            OLS   Adj. R-squared:                  0.606
-Method:                 Least Squares   F-statistic:                     1719.
-Date:                Fri, 27 Nov 2026   Prob (F-statistic):               0.00
-Time:                        17:48:42   Log-Likelihood:            -1.1856e+05
-No. Observations:               39885   AIC:                         2.371e+05
-Df Residuals:                   39876   BIC:                         2.372e+05
+Dep. Variable:            reaction_pp   R-squared:                       0.608
+Model:                            OLS   Adj. R-squared:                  0.608
+Method:                 Least Squares   F-statistic:                     1797.
+Date:                Sat, 28 Nov 2026   Prob (F-statistic):               0.00
+Time:                        18:35:54   Log-Likelihood:            -1.1842e+05
+No. Observations:               39866   AIC:                         2.369e+05
+Df Residuals:                   39857   BIC:                         2.369e+05
 Df Model:                           8                                         
 Covariance Type:              cluster                                         
 ========================================================================================
                            coef    std err          z      P>|z|      [0.025      0.975]
 ----------------------------------------------------------------------------------------
-Intercept                2.5832      0.130     19.925      0.000       2.329       2.837
-C(quarter)[T.2]          0.5532      0.045     12.388      0.000       0.466       0.641
-C(quarter)[T.3]          1.2119      0.069     17.481      0.000       1.076       1.348
-C(season)[T.2025-26]    -0.3431      0.076     -4.517      0.000      -0.492      -0.194
-run_points               0.3151      0.019     16.456      0.000       0.278       0.353
-duration_min            -0.0194      0.010     -1.995      0.046      -0.038      -0.000
-score_diff_before        0.1998      0.007     30.532      0.000       0.187       0.213
-run_team_pre_prob       -7.3051      0.164    -44.471      0.000      -7.627      -6.983
-net_margin_change_5m     1.3226      0.013     99.006      0.000       1.296       1.349
+Intercept                2.5724      0.129     19.901      0.000       2.319       2.826
+C(quarter)[T.2]          0.5484      0.045     12.304      0.000       0.461       0.636
+C(quarter)[T.3]          1.2120      0.069     17.491      0.000       1.076       1.348
+C(season)[T.2025-26]    -0.3369      0.076     -4.437      0.000      -0.486      -0.188
+run_points               0.3113      0.019     16.440      0.000       0.274       0.348
+duration_min            -0.0191      0.010     -1.961      0.050      -0.038   -1.18e-05
+score_diff_before        0.1993      0.007     30.452      0.000       0.186       0.212
+run_team_pre_prob       -7.2660      0.164    -44.223      0.000      -7.588      -6.944
+net_margin_change_5m     1.3274      0.013    101.931      0.000       1.302       1.353
 ==============================================================================
-Omnibus:                     4525.832   Durbin-Watson:                   1.711
-Prob(Omnibus):                  0.000   Jarque-Bera (JB):            44904.543
-Skew:                          -0.058   Prob(JB):                         0.00
-Kurtosis:                       8.197   Cond. No.                         70.4
+Omnibus:                     4551.538   Durbin-Watson:                   1.708
+Prob(Omnibus):                  0.000   Jarque-Bera (JB):            45502.629
+Skew:                          -0.064   Prob(JB):                         0.00
+Kurtosis:                       8.232   Cond. No.                         70.4
 ==============================================================================
 
 Notes:

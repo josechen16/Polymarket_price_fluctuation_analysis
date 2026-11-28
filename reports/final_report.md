@@ -14,12 +14,12 @@ historical prices using a shared validated data lake.
 
 | Dataset | Records |
 |---|---:|
-| Winner-verified game-market mappings | 2,626 |
-| Gold minute-level observations | 363,773 |
-| Observations flagged as breaks | 35,676 |
-| Q1 valid momentum runs | 51,859 |
+| Winner-verified game-market mappings | 2,625 |
+| Gold minute-level observations | 362,805 |
+| Observations flagged as breaks | 33,895 |
+| Q1 valid momentum runs | 51,830 |
 | Q1 games | 2,591 |
-| Q3 valid regression observations | 48,103 |
+| Q3 valid regression observations | 48,244 |
 | Q3 games | 2,625 |
 
 ### 1.2 Market Matching and Data Quality
@@ -32,20 +32,36 @@ Two major data-quality issues were identified:
 - Duplicate market selection based on price record counts
   could select inactive markets with nearly constant prices.
 
-The revised independent pipeline recovered the missing games
+The revised independent pipeline expanded game coverage
 and replaced 19 potentially incorrect market selections,
 increasing coverage to 2,619 games.
 
 For the final analysis, both research pipelines use the shared
 game_market_map and gold_minute_features datasets.
 
-The shared mapping contains 2,626 unique games, all marked
+The shared mapping contains 2,625 unique games, all marked
 as winner-verified.
 
 This discrepancy illustrates why independent analytical
 pipelines should consume a common validated data layer.
 Differences in filtering and market selection can otherwise
 produce inconsistent analytical populations.
+
+### 1.3 Timestamp Correction and Execution Architecture
+
+The shared pipeline maintainer identified erroneous ESPN wall-clock
+timestamps in 19 games, including day-late blocks on October 28-30,
+2025, an hour offset on March 8, 2026 (daylight saving transition),
+and individual plays with multi-hour offsets. These errors caused stale
+scores in the gold table. The upstream pipeline was corrected, and
+unrepairable game 401810087 was quarantined. The maintainer reported
+identical local and MinIO reruns under run ID `20261128T223758Z-f8077f`.
+
+Spark builds the shared gold table upstream. The final Q1/Q3 script
+uses pandas and statsmodels for downstream statistical analysis; the
+older independent Spark event-price pipeline is retained for comparison.
+The corrected shared inputs were used to rerun both analyses. The main
+findings remain unchanged.
 
 The shared lake provides consistent market identifiers,
 home-team price orientation, score alignment, and break
@@ -94,29 +110,29 @@ prices.
 
 ### 2.3 Main Results
 
-The final Q1 sample contains 51,859 momentum runs across
+The final Q1 sample contains 51,830 momentum runs across
 2,591 NBA games.
 
 | Metric | Baseline | Adjusted |
 |---|---:|---:|
-| Run coefficient | 1.740580 | 0.324686 |
-| Standard error | 0.029906 | 0.024314 |
-| 95% CI lower | 1.681965 | 0.277031 |
-| 95% CI upper | 1.799195 | 0.372341 |
-| R-squared | 0.192123 | 0.438109 |
-| Observations | 51,859 | 51,859 |
+| Run coefficient | 1.741541 | 0.320397 |
+| Standard error | 0.029913 | 0.024203 |
+| 95% CI lower | 1.682913 | 0.272961 |
+| 95% CI upper | 1.800170 | 0.367834 |
+| R-squared | 0.192247 | 0.439181 |
+| Observations | 51,830 | 51,830 |
 
 The baseline model estimates a price reaction of approximately
-1.741 percentage points per additional run point.
+1.742 percentage points per additional run point.
 
 After controlling for net score margin change, the coefficient
-decreases to 0.325 percentage points, representing an
-approximately 81.3% reduction.
+decreases to 0.320 percentage points, representing an
+approximately 81.6% reduction.
 
-The adjusted model's net margin coefficient is 1.420
+The adjusted model's net margin coefficient is 1.425
 percentage points per additional net point.
 
-Model R-squared increases from 0.192 to 0.438.
+Model R-squared increases from 0.192 to 0.439.
 
 Both run coefficients are statistically significant at the
 0.001 level.
@@ -125,17 +141,17 @@ Both run coefficients are statistically significant at the
 
 | Sample | Runs | Baseline Beta | Adjusted Beta | Adjusted R2 |
 |---|---:|---:|---:|---:|
-| All runs | 51,859 | 1.741 | 0.325 | 0.438 |
-| Before last score | 51,244 | 1.736 | 0.325 | 0.453 |
-| Non-extreme prices | 47,561 | 1.877 | 0.357 | 0.510 |
-| First three quarters | 39,885 | 1.636 | 0.315 | 0.606 |
-| Within quarter | 43,832 | 1.628 | 0.228 | 0.419 |
+| All runs | 51,830 | 1.742 | 0.320 | 0.439 |
+| Before last score | 51,216 | 1.737 | 0.321 | 0.454 |
+| Non-extreme prices | 47,564 | 1.876 | 0.355 | 0.511 |
+| First three quarters | 39,866 | 1.636 | 0.311 | 0.608 |
+| Within quarter | 43,790 | 1.629 | 0.227 | 0.420 |
 
 The adjusted momentum coefficient remains positive and
 statistically significant across all five specifications.
 
-The adjusted estimates range from approximately 0.228 to
-0.357 percentage points per additional run point.
+The adjusted estimates range from approximately 0.227 to
+0.355 percentage points per additional run point.
 
 ![Q1 Regression Comparison](../results/full_season/final_shared_lake/q1_momentum_comparison.png)
 
@@ -221,23 +237,23 @@ flagged breaks, quarter boundaries, or invalid data gaps.
 
 ### 3.4 Main Results
 
-The final regression contains 48,103 observations across
+The final regression contains 48,244 observations across
 2,625 NBA games.
 
 | Lag | Coefficient | Standard Error | 95% CI | p-value |
 |---|---:|---:|---|---:|
-| 0 | 0.133133 | 0.006615 | [0.120169, 0.146098] | <0.001 |
-| 1 | 0.083593 | 0.006646 | [0.070566, 0.096620] | <0.001 |
-| 2 | -0.018711 | 0.006944 | [-0.032321, -0.005101] | 0.007048 |
-| 3 | -0.020148 | 0.006950 | [-0.033770, -0.006526] | 0.003743 |
-| 4 | -0.016019 | 0.006934 | [-0.029611, -0.002428] | 0.020882 |
-| 5 | -0.017288 | 0.006592 | [-0.030209, -0.004368] | 0.008729 |
+| 0 | 0.133195 | 0.006610 | [0.120239, 0.146151] | <0.001 |
+| 1 | 0.083508 | 0.006636 | [0.070501, 0.096515] | <0.001 |
+| 2 | -0.018969 | 0.006936 | [-0.032563, -0.005375] | 0.006241 |
+| 3 | -0.020022 | 0.006932 | [-0.033609, -0.006434] | 0.003876 |
+| 4 | -0.015720 | 0.006921 | [-0.029285, -0.002155] | 0.023123 |
+| 5 | -0.017099 | 0.006582 | [-0.030000, -0.004198] | 0.009385 |
 
 Additional model statistics:
 
-- Within R-squared: 0.012153
-- Mean absolute price change: 2.355705 percentage points
-- Mean points per observation interval: 2.390204
+- Within R-squared: 0.012166
+- Mean absolute price change: 2.356859 percentage points
+- Mean points per observation interval: 2.389769
 
 ![Q3 Distributed Lag Regression](../results/full_season/final_shared_lake/q3_distributed_lag.png)
 
@@ -246,8 +262,8 @@ Additional model statistics:
 The contemporaneous scoring coefficient is positive and
 statistically significant.
 
-The coefficient decreases from 0.1331 at lag zero to
-0.0836 at lag one, representing an approximately 37.2%
+The coefficient decreases from 0.1332 at lag zero to
+0.0835 at lag one, representing an approximately 37.3%
 reduction.
 
 From lag two onward, the estimated coefficients become
@@ -278,11 +294,11 @@ the final shared-lake results.
 
 | Metric | Revised Independent | Shared Lake |
 |---|---:|---:|
-| Observations | 55,368 | 51,859 |
-| Baseline coefficient | 1.678 | 1.741 |
-| Adjusted coefficient | 0.223 | 0.325 |
+| Observations | 55,368 | 51,830 |
+| Baseline coefficient | 1.678 | 1.742 |
+| Adjusted coefficient | 0.223 | 0.320 |
 | Baseline R2 | 0.180 | 0.192 |
-| Adjusted R2 | 0.416 | 0.438 |
+| Adjusted R2 | 0.416 | 0.439 |
 
 Both pipelines show substantial attenuation of the momentum
 coefficient after controlling for net score margin change.
@@ -291,23 +307,51 @@ coefficient after controlling for net score margin change.
 
 | Lag | Independent Pipeline | Shared Lake |
 |---|---:|---:|
-| 0 | 0.248064 | 0.133133 |
-| 1 | 0.156343 | 0.083593 |
-| 2 | -0.024877 | -0.018711 |
-| 3 | -0.051070 | -0.020148 |
-| 4 | -0.041612 | -0.016019 |
-| 5 | -0.027244 | -0.017288 |
+| 0 | 0.248064 | 0.133195 |
+| 1 | 0.156343 | 0.083508 |
+| 2 | -0.024877 | -0.018969 |
+| 3 | -0.051070 | -0.020022 |
+| 4 | -0.041612 | -0.015720 |
+| 5 | -0.027244 | -0.017099 |
 
 Both pipelines produce positive coefficients at lags zero
 and one, followed by negative coefficients at lags two
 through five.
 
-The coefficient magnitudes differ because the pipelines
+The coefficient magnitudes may differ because the pipelines
 use different market mappings, observation coverage,
 and break-filtering restrictions.
 
 This comparison demonstrates qualitative consistency,
 rather than exact numerical replication.
+
+### 4.3 Robustness to Upstream Timestamp Corrections
+
+The final shared-lake analysis was repeated after correcting
+the ESPN timestamp errors and quarantining one game.
+
+| Metric | Previous Shared Lake | Corrected Shared Lake |
+|---|---:|---:|
+| Mapped games | 2,626 | 2,625 |
+| Gold observations | 363,773 | 362,805 |
+| Q1 momentum runs | 51,859 | 51,830 |
+| Q1 baseline coefficient | 1.740580 | 1.741541 |
+| Q1 adjusted coefficient | 0.324686 | 0.320397 |
+| Q1 adjusted R2 | 0.438109 | 0.439181 |
+| Q3 observations | 48,103 | 48,244 |
+| Q3 lag 0 | 0.133133 | 0.133195 |
+| Q3 lag 1 | 0.083593 | 0.083508 |
+| Q3 lag 2 | -0.018711 | -0.018969 |
+| Q3 lag 3 | -0.020148 | -0.020022 |
+| Q3 lag 4 | -0.016019 | -0.015720 |
+| Q3 lag 5 | -0.017288 | -0.017099 |
+
+The corrections improve upstream data quality without
+materially changing either research conclusion.
+
+The shared pipeline maintainer also independently executed
+the Q3 analysis using the corrected gold table and obtained
+consistent results.
 
 ## 5. Limitations
 
@@ -316,9 +360,18 @@ causal relationships between scoring activity and market
 price changes.
 
 Second, Q1 excludes 12 games with missing local ESPN files
-and 14 games with abnormal scoring-event time spans.
-Additional games may not contain eligible momentum runs
-with complete price windows.
+and 13 games with abnormal scoring-event time spans.
+The remaining nine games do not contribute eligible runs.
+The shared pipeline maintainer identified day-late raw ESPN
+timestamps among previously excluded games.
+
+The 12 missing files were identified by the maintainer as
+play-in games. Q1 is restricted to games with available
+local ESPN files and eligible runs; regular-season-only
+coverage has not been independently established.
+
+The within-quarter robustness sample covers 2,589 games;
+the other Q1 specifications cover 2,591 games.
 
 Third, the Q3 break indicators are inherited from the shared
 lake. Although the analysis also requires advancing game
@@ -355,6 +408,10 @@ independent pipelines to a shared validated lake improves
 consistency in market selection, score alignment, price
 orientation, and break filtering.
 
+The upstream timestamp correction further demonstrates
+the importance of temporal data validation in large-scale
+analytical systems.
+
 The shared lake therefore provides a common analytical
 foundation for integrating Q1, Q2, and Q3 into the final
 Big Data Systems project.
@@ -364,6 +421,8 @@ Big Data Systems project.
 Final analysis script:
 
     scripts/26_final_shared_lake_analysis.py
+
+Shared lake run ID: `20261128T223758Z-f8077f`
 
 Required shared lake inputs:
 
@@ -393,4 +452,3 @@ comparison and data-quality evaluation.
 - Apache Spark: https://spark.apache.org/
 - Apache Parquet: https://parquet.apache.org/
 - Statsmodels: https://www.statsmodels.org/
-
