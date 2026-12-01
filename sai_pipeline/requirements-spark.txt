@@ -1,0 +1,8 @@
+pyspark==4.0.1
+duckdb==2.0.0
+pytz==2026.6
+pyarrow==26.0.1
+pandas==3.1.1
+matplotlib==3.11.2
+numpy==2.5.4
+statsmodels==0.15.0

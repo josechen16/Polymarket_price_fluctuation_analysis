@@ -1,0 +1,121 @@
+{
+  "run_id": "20261128T223758Z-f8077f",
+  "outcome": "|\u0394 P(home win)| per minute, pp",
+  "se": "clustered by game",
+  "models": {
+    "A": {
+      "label": "close\u00d7late + season",
+      "formula": "y ~ close * late + C(season)",
+      "n": 310159,
+      "r2": 0.12751502659434288,
+      "games": 2625,
+      "late_effect_in_close_games": {
+        "estimate": 4.406061821049006,
+        "ci_low": 4.228902545584212,
+        "ci_high": 4.5832210965138
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 5.721741031760522,
+        "ci_low": 5.533810272229099,
+        "ci_high": 5.909671791291945
+      }
+    },
+    "B": {
+      "label": "+ price uncertainty, overtime",
+      "formula": "y ~ close * late + u + overtime + C(season)",
+      "n": 310159,
+      "r2": 0.2061192302498368,
+      "games": 2625,
+      "late_effect_in_close_games": {
+        "estimate": 4.898989191596414,
+        "ci_low": 4.7415246139463285,
+        "ci_high": 5.056453769246499
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 3.8368016586922344,
+        "ci_low": 3.669949695504791,
+        "ci_high": 4.003653621879678
+      }
+    },
+    "C": {
+      "label": "start-of-minute state",
+      "formula": "y ~ start_close * start_late + u + start_overtime + C(season)",
+      "n": 310159,
+      "r2": 0.20508269049998262,
+      "games": 2625,
+      "late_effect_in_close_games": {
+        "estimate": 4.912324267202627,
+        "ci_low": 4.751463965702962,
+        "ci_high": 5.073184568702292
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 4.1953948562171695,
+        "ci_low": 4.030555681402477,
+        "ci_high": 4.360234031031862
+      }
+    },
+    "D": {
+      "label": "+ game fixed effects",
+      "formula": "within-game: y ~ 0 + start_close + start_late + cl + u + start_overtime",
+      "n": 310159,
+      "r2_within": 0.1267379201818697,
+      "games": 2625,
+      "late_effect_in_close_games": {
+        "estimate": 4.72172397517338,
+        "ci_low": 4.558093193839284,
+        "ci_high": 4.885354756507477
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 4.12430560667315,
+        "ci_low": 3.957138117138922,
+        "ci_high": 4.291473096207377
+      }
+    },
+    "E": {
+      "label": "D with outcome 100\u00b71[|\u0394p| >= 5 pp]",
+      "n": 310159,
+      "base_rate_pct": 11.007579983169922,
+      "games": 2625,
+      "late_effect_in_close_games": {
+        "estimate": 30.862246151120203,
+        "ci_low": 29.9142972378127,
+        "ci_high": 31.810195064427706
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 24.851838931979128,
+        "ci_low": 23.813664350222755,
+        "ci_high": 25.8900135137355
+      }
+    },
+    "C[2024-25]": {
+      "n": 162288,
+      "games": 1317,
+      "r2": 0.20336463278184091,
+      "late_effect_in_close_games": {
+        "estimate": 5.026609186834037,
+        "ci_low": 4.784354197379093,
+        "ci_high": 5.2688641762889805
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 4.322591267448867,
+        "ci_low": 4.076830181408545,
+        "ci_high": 4.568352353489188
+      }
+    },
+    "C[2025-26]": {
+      "n": 147871,
+      "games": 1308,
+      "r2": 0.20650881659108167,
+      "late_effect_in_close_games": {
+        "estimate": 4.78211269749806,
+        "ci_low": 4.579128416444332,
+        "ci_high": 4.985096978551788
+      },
+      "close_effect_in_late_minutes": {
+        "estimate": 4.045684191462087,
+        "ci_low": 3.8342463080849383,
+        "ci_high": 4.257122074839235
+      }
+    }
+  }
+}

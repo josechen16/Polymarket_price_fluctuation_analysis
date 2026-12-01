@@ -1,0 +1,68 @@
+== Physical Plan ==
+OverwriteByExpression (13)
++- * Project (12)
+   +- * Filter (11)
+      +- Window (10)
+         +- * Sort (9)
+            +- Exchange (8)
+               +- Union (7)
+                  :- * Project (3)
+                  :  +- * ColumnarToRow (2)
+                  :     +- Scan parquet  (1)
+                  +- * Project (6)
+                     +- * ColumnarToRow (5)
+                        +- Scan parquet  (4)
+
+
+(1) Scan parquet 
+Output [12]: [espn_game_id#2698, play_id#2699, sequence_number#2700L, event_ts#2701, period#2702L, clock_remaining#2703, clock_seconds_remaining#2704, game_seconds_elapsed#2705, home_score#2706L, away_score#2707L, home_score_margin#2708L, event_type#2709]
+Batched: true
+Location: InMemoryFileIndex [file:<project>/data/lake/bench_inputs/trades/x4/intervals]
+ReadSchema: struct<espn_game_id:string,play_id:string,sequence_number:bigint,event_ts:timestamp,period:bigint,clock_remaining:string,clock_seconds_remaining:double,game_seconds_elapsed:double,home_score:bigint,away_score:bigint,home_score_margin:bigint,event_type:string>
+
+(2) ColumnarToRow [codegen id : 1]
+Input [12]: [espn_game_id#2698, play_id#2699, sequence_number#2700L, event_ts#2701, period#2702L, clock_remaining#2703, clock_seconds_remaining#2704, game_seconds_elapsed#2705, home_score#2706L, away_score#2707L, home_score_margin#2708L, event_type#2709]
+
+(3) Project [codegen id : 1]
+Output [9]: [espn_game_id#2698, event_ts#2701 AS _ts#2713, 0 AS _kind#2714, null AS condition_id#2716, null AS token_id#2717, null AS price_ts#2718, null AS price#2719, null AS home_price#2720, struct(play_id, play_id#2699, sequence_number, sequence_number#2700L, event_ts, event_ts#2701, period, period#2702L, clock_remaining, clock_remaining#2703, clock_seconds_remaining, clock_seconds_remaining#2704, game_seconds_elapsed, game_seconds_elapsed#2705, home_score, home_score#2706L, away_score, away_score#2707L, home_score_margin, home_score_margin#2708L, event_type, event_type#2709) AS _state#2715]
+Input [12]: [espn_game_id#2698, play_id#2699, sequence_number#2700L, event_ts#2701, period#2702L, clock_remaining#2703, clock_seconds_remaining#2704, game_seconds_elapsed#2705, home_score#2706L, away_score#2707L, home_score_margin#2708L, event_type#2709]
+
+(4) Scan parquet 
+Output [6]: [espn_game_id#2692, condition_id#2693, token_id#2694, price_ts#2695, price#2696, home_price#2697]
+Batched: true
+Location: InMemoryFileIndex [file:<project>/data/lake/bench_inputs/trades/x4/prices]
+ReadSchema: struct<espn_game_id:string,condition_id:string,token_id:string,price_ts:timestamp,price:double,home_price:double>
+
+(5) ColumnarToRow [codegen id : 2]
+Input [6]: [espn_game_id#2692, condition_id#2693, token_id#2694, price_ts#2695, price#2696, home_price#2697]
+
+(6) Project [codegen id : 2]
+Output [9]: [espn_game_id#2692, price_ts#2695 AS _ts#2721, 1 AS _kind#2722, condition_id#2693, token_id#2694, price_ts#2695, price#2696, home_price#2697, null AS _state#2723]
+Input [6]: [espn_game_id#2692, condition_id#2693, token_id#2694, price_ts#2695, price#2696, home_price#2697]
+
+(7) Union
+
+(8) Exchange
+Input [9]: [espn_game_id#2698, _ts#2713, _kind#2714, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2715]
+Arguments: hashpartitioning(espn_game_id#2698, 200), ENSURE_REQUIREMENTS, [plan_id=3712]
+
+(9) Sort [codegen id : 3]
+Input [9]: [espn_game_id#2698, _ts#2713, _kind#2714, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2715]
+Arguments: [espn_game_id#2698 ASC NULLS FIRST, _ts#2713 ASC NULLS FIRST, _kind#2714 ASC NULLS FIRST], false, 0
+
+(10) Window
+Input [9]: [espn_game_id#2698, _ts#2713, _kind#2714, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2715]
+Arguments: [last(_state#2715, true) windowspecdefinition(espn_game_id#2698, _ts#2713 ASC NULLS FIRST, _kind#2714 ASC NULLS FIRST, specifiedwindowframe(RowFrame, unboundedpreceding$(), currentrow$())) AS _state#2725], [espn_game_id#2698], [_ts#2713 ASC NULLS FIRST, _kind#2714 ASC NULLS FIRST]
+
+(11) Filter [codegen id : 4]
+Input [10]: [espn_game_id#2698, _ts#2713, _kind#2714, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2715, _state#2725]
+Condition : (_kind#2714 = 1)
+
+(12) Project [codegen id : 4]
+Output [18]: [espn_game_id#2698, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2725.play_id AS play_id#2727, _state#2725.sequence_number AS sequence_number#2728L, _state#2725.event_ts AS event_ts#2729, _state#2725.period AS period#2730L, _state#2725.clock_remaining AS clock_remaining#2731, _state#2725.clock_seconds_remaining AS clock_seconds_remaining#2732, _state#2725.game_seconds_elapsed AS game_seconds_elapsed#2733, _state#2725.home_score AS home_score#2734L, _state#2725.away_score AS away_score#2735L, _state#2725.home_score_margin AS home_score_margin#2736L, _state#2725.event_type AS event_type#2737, (cast((unix_micros(price_ts#2718) - unix_micros(_state#2725.event_ts)) as double) / 1000000.0) AS seconds_since_last_play#2749]
+Input [10]: [espn_game_id#2698, _ts#2713, _kind#2714, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, _state#2715, _state#2725]
+
+(13) OverwriteByExpression
+Input [18]: [espn_game_id#2698, condition_id#2716, token_id#2717, price_ts#2718, price#2719, home_price#2720, play_id#2727, sequence_number#2728L, event_ts#2729, period#2730L, clock_remaining#2731, clock_seconds_remaining#2732, game_seconds_elapsed#2733, home_score#2734L, away_score#2735L, home_score_margin#2736L, event_type#2737, seconds_since_last_play#2749]
+Arguments: org.apache.spark.sql.execution.datasources.v2.DataSourceV2Strategy$$Lambda$5136/0x000000d002364b50@770190cb, org.apache.spark.sql.execution.datasources.noop.NoopWrite$@50a5133f
+

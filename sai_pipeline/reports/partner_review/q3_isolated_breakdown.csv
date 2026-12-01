@@ -1,0 +1,7 @@
+sample,events,games,move_1_2m_pp,move_2_3m_pp,decline_pct
+all scoring events,295437,2626,2.312,1.934,16.335
+isolated (partner definition),7018,2609,1.403,0.91,35.149
+"isolated, Q1-Q3 (partner headline)",5766,2606,1.131,0.634,43.902
+  of which: next score is in a later period,3626,2592,1.082,0.573,47.099
+"  of which: same period, timeout within 3 min",1872,1303,1.196,0.694,41.982
+  of which: no period end or timeout follows,268,254,1.333,1.056,20.812

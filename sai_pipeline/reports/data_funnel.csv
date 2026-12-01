@@ -1,0 +1,28 @@
+group,step,2024-25,2025-26,total,note
+Games,"ESPN final games (regular season, play-in, playoffs)",1324,1326,2650,
+Games,  − no moneyline market within 90 min of tip-off,-5,-10,-15,includes All-Star exhibition games
+Games,"  − two plausible markets, neither ≥10× the other's volume",-2,-3,-5,
+Games,  − ESPN play-by-play unavailable (HTTP 404),0,-4,-4,2025-26 playoffs
+Games,  − ESPN play clock unrepairable,0,-1,-1,second half drifts 2.4–3.4 h late; no constant offset
+Games,"**Mapped to one market, winner verified**",1317,1308,2625,
+Games,  of which ESPN play clock corrected by −24 h,0,9,9,ESPN stamped these Oct 28–30 2025 games a day late; prices show they ran on schedule
+Games,  of which part of the play clock repaired,1,18,19,"blocks a day late (Oct 28–30 2025), an hour late (Mar 8 2026, daylight-saving day), or single plays 0.5–6 h off"
+Games,With in-game prices in the gold table,1317,1308,2625,
+Games,With ≥1 clean one-minute step (analysis sample),1317,1308,2625,
+Games,With complete trade coverage (trade analyses),1239,201,1440,publisher caps trades for busy markets
+Markets,All Polymarket NBA markets in the dataset (every type),8458,56779,65237,"props, spreads, totals, futures, …"
+Markets,Labelled game moneylines,1628,1419,3047,
+Markets,**Selected: one market per mapped game**,1317,1308,2625,
+Markets,  of which relabelled from 'totals' (team-name outcomes),50,0,50,2024-25 Thunder markets
+Markets,  of which chosen over a duplicate by ≥10× volume,205,2,207,
+Price rows,"All price rows (all markets, minute + hourly)",13105814,69091363,82197177,
+Price rows,Minute rows of the selected markets,2148189,2188262,4336451,
+Price rows,"  − quarantined (price outside [0, 1])",-119,0,-119,
+Price rows,**Clean minute prices (silver)**,2148070,2188262,4336332,
+Price rows,In-game: between the game's first and last play (gold),180525,182280,362805,
+Price rows,"**Clean one-minute steps (50–70 s apart, no break)**",162288,147871,310159,the volatility sample
+Trades,All trades,2742965,7244104,9987069,
+Trades,Trades in the selected markets,1822401,3284211,5106612,
+Trades,Market-minute trade rows (silver),783475,512758,1296233,
+Plays,ESPN plays (silver),624997,640500,1265497,
+Plays,Plays in mapped games (state intervals for the join),622770,635623,1258393,

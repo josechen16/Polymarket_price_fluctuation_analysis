@@ -1,0 +1,9 @@
+.venv/
+.spark-scratch/
+__pycache__/
+logs/
+data/raw/
+data/lake/runs/
+data/lake/bench_inputs/
+*.part
+.DS_Store

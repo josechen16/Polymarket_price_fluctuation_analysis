@@ -1,0 +1,34 @@
+model,label,term,coef,se,ci_low,ci_high,p_value
+A,close×late + season,close,0.7432,0.0185,0.7069,0.7794,0.0
+A,close×late + season,late,-0.5725,0.0254,-0.6223,-0.5227,0.0
+A,close×late + season,close:late,4.9786,0.0965,4.7895,5.1676,0.0
+B,"+ price uncertainty, overtime",close,-0.3893,0.017,-0.4227,-0.3559,0.0
+B,"+ price uncertainty, overtime",late,0.6729,0.0267,0.6206,0.7252,0.0
+B,"+ price uncertainty, overtime",close:late,4.2261,0.0853,4.0588,4.3933,0.0
+B,"+ price uncertainty, overtime",u,3.2765,0.0269,3.2237,3.3293,0.0
+B,"+ price uncertainty, overtime",overtime,0.9466,0.2075,0.5398,1.3533,0.0
+C,start-of-minute state,close,-0.217,0.0174,-0.2512,-0.1828,0.0
+C,start-of-minute state,late,0.4999,0.0225,0.4558,0.544,0.0
+C,start-of-minute state,close:late,4.4124,0.0842,4.2474,4.5775,0.0
+C,start-of-minute state,u,3.0992,0.0266,3.0471,3.1514,0.0
+C,start-of-minute state,overtime,0.9814,0.2181,0.5539,1.4088,0.0
+D,+ game fixed effects,close,-0.2224,0.0197,-0.261,-0.1838,0.0
+D,+ game fixed effects,late,0.3751,0.0268,0.3225,0.4276,0.0
+D,+ game fixed effects,close:late,4.3467,0.0846,4.1808,4.5125,0.0
+D,+ game fixed effects,u,2.7507,0.0397,2.6729,2.8285,0.0
+D,+ game fixed effects,overtime,0.9424,0.2204,0.5104,1.3744,0.0
+E,"D, outcome = P(move >= 5 pp) x100",close,-1.351,0.2181,-1.7785,-0.9236,0.0
+E,"D, outcome = P(move >= 5 pp) x100",late,4.6594,0.2306,4.2074,5.1114,0.0
+E,"D, outcome = P(move >= 5 pp) x100",close:late,26.2029,0.5202,25.1832,27.2225,0.0
+E,"D, outcome = P(move >= 5 pp) x100",u,19.4936,0.3708,18.7668,20.2204,0.0
+E,"D, outcome = P(move >= 5 pp) x100",overtime,4.2081,1.11,2.0325,6.3836,0.0002
+C[2024-25],"start-of-minute state, 2024-25 only",close,-0.1838,0.0245,-0.2318,-0.1358,0.0
+C[2024-25],"start-of-minute state, 2024-25 only",late,0.5202,0.0306,0.4603,0.5802,0.0
+C[2024-25],"start-of-minute state, 2024-25 only",close:late,4.5064,0.1265,4.2584,4.7544,0.0
+C[2024-25],"start-of-minute state, 2024-25 only",u,3.2172,0.0364,3.1457,3.2886,0.0
+C[2024-25],"start-of-minute state, 2024-25 only",overtime,1.1161,0.3405,0.4488,1.7834,0.001
+C[2025-26],"start-of-minute state, 2025-26 only",close,-0.2552,0.0249,-0.304,-0.2064,0.0
+C[2025-26],"start-of-minute state, 2025-26 only",late,0.4812,0.0331,0.4163,0.5461,0.0
+C[2025-26],"start-of-minute state, 2025-26 only",close:late,4.3009,0.1068,4.0915,4.5103,0.0
+C[2025-26],"start-of-minute state, 2025-26 only",u,2.9758,0.0385,2.9003,3.0514,0.0
+C[2025-26],"start-of-minute state, 2025-26 only",overtime,0.8513,0.2613,0.3391,1.3634,0.0011

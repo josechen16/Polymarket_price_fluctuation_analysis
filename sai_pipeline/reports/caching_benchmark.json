@@ -1,0 +1,221 @@
+{
+  "measured_at_utc": "2026-11-20T05:06:57.911332+00:00",
+  "reps": 3,
+  "storage": "local",
+  "strategy": "window",
+  "identical_counts": true,
+  "summary": {
+    "cache": {
+      "elapsed_median_s": 110.723,
+      "elapsed_all_s": [
+        118.741,
+        110.723,
+        107.593
+      ],
+      "step_median_s": {
+        "clean_prices": 23.205,
+        "as_of_join[window]": 1.994,
+        "write_silver_prices": 4.744,
+        "write_trade_minutes": 1.381,
+        "write_gold_aligned": 1.28,
+        "write_gold_features": 4.333,
+        "write_quarantine": 31.972
+      }
+    },
+    "no_cache": {
+      "elapsed_median_s": 263.323,
+      "elapsed_all_s": [
+        292.88,
+        251.481,
+        263.323
+      ],
+      "step_median_s": {
+        "clean_prices": 17.083,
+        "as_of_join[window]": 14.111,
+        "write_silver_prices": 19.148,
+        "write_trade_minutes": 4.104,
+        "write_gold_aligned": 26.07,
+        "write_gold_features": 27.948,
+        "write_quarantine": 32.223
+      }
+    },
+    "slowdown_without_cache": 2.38
+  },
+  "runs": [
+    {
+      "mode": "cache",
+      "warmup": true,
+      "run_id": "cachebench-cache-20261120T044538Z-280ba0",
+      "elapsed_seconds": 122.676,
+      "timings_seconds": {
+        "clean_prices": 27.017,
+        "as_of_join[window]": 1.854,
+        "write_silver_prices": 4.876,
+        "write_trade_minutes": 1.483,
+        "write_gold_aligned": 1.522,
+        "write_gold_features": 4.626,
+        "write_quarantine": 32.064
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "cache",
+      "warmup": false,
+      "run_id": "cachebench-cache-20261120T044742Z-ebe86f",
+      "elapsed_seconds": 118.741,
+      "timings_seconds": {
+        "clean_prices": 23.896,
+        "as_of_join[window]": 2.083,
+        "write_silver_prices": 4.857,
+        "write_trade_minutes": 1.692,
+        "write_gold_aligned": 1.649,
+        "write_gold_features": 4.78,
+        "write_quarantine": 31.972
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "no_cache",
+      "warmup": false,
+      "run_id": "cachebench-no_cache-20261120T044943Z-cab511",
+      "elapsed_seconds": 292.88,
+      "timings_seconds": {
+        "clean_prices": 19.345,
+        "as_of_join[window]": 20.407,
+        "write_silver_prices": 23.266,
+        "write_trade_minutes": 4.496,
+        "write_gold_aligned": 29.868,
+        "write_gold_features": 31.586,
+        "write_quarantine": 32.223
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "cache",
+      "warmup": false,
+      "run_id": "cachebench-cache-20261120T045438Z-8b0af3",
+      "elapsed_seconds": 110.723,
+      "timings_seconds": {
+        "clean_prices": 19.414,
+        "as_of_join[window]": 1.994,
+        "write_silver_prices": 4.744,
+        "write_trade_minutes": 1.378,
+        "write_gold_aligned": 1.28,
+        "write_gold_features": 4.333,
+        "write_quarantine": 33.063
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "no_cache",
+      "warmup": false,
+      "run_id": "cachebench-no_cache-20261120T045630Z-b69fb8",
+      "elapsed_seconds": 251.481,
+      "timings_seconds": {
+        "clean_prices": 15.591,
+        "as_of_join[window]": 14.111,
+        "write_silver_prices": 19.148,
+        "write_trade_minutes": 4.104,
+        "write_gold_aligned": 19.541,
+        "write_gold_features": 22.844,
+        "write_quarantine": 32.957
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "cache",
+      "warmup": false,
+      "run_id": "cachebench-cache-20261120T050043Z-4819b4",
+      "elapsed_seconds": 107.593,
+      "timings_seconds": {
+        "clean_prices": 23.205,
+        "as_of_join[window]": 1.952,
+        "write_silver_prices": 4.057,
+        "write_trade_minutes": 1.381,
+        "write_gold_aligned": 1.231,
+        "write_gold_features": 4.107,
+        "write_quarantine": 27.794
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    },
+    {
+      "mode": "no_cache",
+      "warmup": false,
+      "run_id": "cachebench-no_cache-20261120T050232Z-5fe9d5",
+      "elapsed_seconds": 263.323,
+      "timings_seconds": {
+        "clean_prices": 17.083,
+        "as_of_join[window]": 13.928,
+        "write_silver_prices": 18.664,
+        "write_trade_minutes": 3.928,
+        "write_gold_aligned": 26.07,
+        "write_gold_features": 27.948,
+        "write_quarantine": 30.362
+      },
+      "counts": {
+        "mapped_games": 2626,
+        "plays": 1258899,
+        "clean_minute_prices": 4338012,
+        "quarantined_prices": 119,
+        "in_game_prices": 363773,
+        "state_intervals": 1111892,
+        "aligned_rows": 363773,
+        "trade_minutes": 1296462
+      }
+    }
+  ]
+}

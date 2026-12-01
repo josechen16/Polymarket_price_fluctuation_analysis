@@ -1,0 +1,589 @@
+{
+  "measured_at_utc": "2026-11-20T05:27:33.223527+00:00",
+  "source_run": "20261120T002345Z-acf3d7",
+  "reps": 5,
+  "note": "local SSD, reads served from the OS page cache after warm-up",
+  "layouts": {
+    "single_file": {
+      "files": 1,
+      "bytes": 20096301,
+      "avg_file_kb": 19625.3,
+      "write_s": 2.47,
+      "full_scan": {
+        "median_s": 0.1641,
+        "min_s": 0.1552,
+        "rows": 4,
+        "number_of_files_read": 1,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_month": {
+        "median_s": 0.1659,
+        "min_s": 0.1494,
+        "rows": 4,
+        "number_of_files_read": 1,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_game": {
+        "median_s": 0.1158,
+        "min_s": 0.1054,
+        "rows": 134,
+        "number_of_files_read": 1,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      }
+    },
+    "season": {
+      "files": 2,
+      "bytes": 19818210,
+      "avg_file_kb": 9676.9,
+      "write_s": 2.0,
+      "full_scan": {
+        "median_s": 0.1456,
+        "min_s": 0.125,
+        "rows": 4,
+        "number_of_files_read": 2,
+        "number_of_partitions_read": 2,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_month": {
+        "median_s": 0.1362,
+        "min_s": 0.1266,
+        "rows": 4,
+        "number_of_files_read": 2,
+        "number_of_partitions_read": 2,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_game": {
+        "median_s": 0.0998,
+        "min_s": 0.0936,
+        "rows": 134,
+        "number_of_files_read": 2,
+        "number_of_partitions_read": 2,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      }
+    },
+    "season_month": {
+      "files": 18,
+      "bytes": 20358782,
+      "avg_file_kb": 1104.5,
+      "write_s": 1.24,
+      "full_scan": {
+        "median_s": 0.129,
+        "min_s": 0.1154,
+        "rows": 4,
+        "number_of_files_read": 18,
+        "number_of_partitions_read": 18,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_month": {
+        "median_s": 0.1215,
+        "min_s": 0.1054,
+        "rows": 4,
+        "number_of_files_read": 1,
+        "number_of_partitions_read": 1,
+        "partition_filters": true,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_game": {
+        "median_s": 0.0932,
+        "min_s": 0.0875,
+        "rows": 134,
+        "number_of_files_read": 18,
+        "number_of_partitions_read": 18,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      }
+    },
+    "season_date": {
+      "files": 422,
+      "bytes": 29914611,
+      "avg_file_kb": 69.2,
+      "write_s": 3.34,
+      "full_scan": {
+        "median_s": 0.8034,
+        "min_s": 0.7891,
+        "rows": 4,
+        "number_of_files_read": 422,
+        "number_of_partitions_read": 422,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_month": {
+        "median_s": 0.6702,
+        "min_s": 0.669,
+        "rows": 4,
+        "number_of_files_read": 31,
+        "number_of_partitions_read": 31,
+        "partition_filters": true,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "one_game": {
+        "median_s": 0.7702,
+        "min_s": 0.7512,
+        "rows": 134,
+        "number_of_files_read": 422,
+        "number_of_partitions_read": 422,
+        "partition_filters": false,
+        "pushed_filters": true,
+        "scan": "+- Scan parquet  (1)"
+      }
+    }
+  },
+  "codecs": {
+    "snappy": {
+      "bytes": 68716053,
+      "mb": 68.72,
+      "files": 8,
+      "write_s": 1.33,
+      "decode_all_columns": {
+        "median_s": 0.8496,
+        "min_s": 0.5974,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 1.06
+    },
+    "zstd": {
+      "bytes": 58007974,
+      "mb": 58.01,
+      "files": 8,
+      "write_s": 1.53,
+      "decode_all_columns": {
+        "median_s": 0.6185,
+        "min_s": 0.6092,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 1.26
+    },
+    "lz4": {
+      "bytes": 71314177,
+      "mb": 71.31,
+      "files": 8,
+      "write_s": 1.38,
+      "decode_all_columns": {
+        "median_s": 0.6175,
+        "min_s": 0.5744,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 1.03
+    },
+    "gzip": {
+      "bytes": 58066818,
+      "mb": 58.07,
+      "files": 8,
+      "write_s": 1.89,
+      "decode_all_columns": {
+        "median_s": 0.6324,
+        "min_s": 0.608,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 1.26
+    },
+    "none": {
+      "bytes": 73135230,
+      "mb": 73.14,
+      "files": 8,
+      "write_s": 1.39,
+      "decode_all_columns": {
+        "median_s": 0.5925,
+        "min_s": 0.5679,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 1.0
+    },
+    "snappy_no_dictionary": {
+      "bytes": 384355800,
+      "mb": 384.36,
+      "files": 8,
+      "write_s": 1.93,
+      "decode_all_columns": {
+        "median_s": 1.0015,
+        "min_s": 0.8283,
+        "rows": 1,
+        "number_of_files_read": 8,
+        "partition_filters": false,
+        "pushed_filters": false,
+        "scan": "+- Scan parquet  (1)"
+      },
+      "ratio_vs_uncompressed": 0.19
+    }
+  },
+  "gold_rows": 363773,
+  "one_game_id": "401703370",
+  "silver_prices_rows": 4338012,
+  "snappy_columns": {
+    "price_ts": {
+      "compressed_bytes": 31217285,
+      "uncompressed_bytes": 34712352,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN",
+        "RLE"
+      ],
+      "bytes_per_row": 7.196
+    },
+    "token_id": {
+      "compressed_bytes": 7266959,
+      "uncompressed_bytes": 7612364,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 1.675
+    },
+    "condition_id": {
+      "compressed_bytes": 7260545,
+      "uncompressed_bytes": 7391765,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 1.674
+    },
+    "espn_game_id": {
+      "compressed_bytes": 6016345,
+      "uncompressed_bytes": 6197511,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 1.387
+    },
+    "home_price": {
+      "compressed_bytes": 5382204,
+      "uncompressed_bytes": 5399784,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 1.241
+    },
+    "price": {
+      "compressed_bytes": 5377498,
+      "uncompressed_bytes": 5399218,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 1.24
+    },
+    "game_date": {
+      "compressed_bytes": 4312190,
+      "uncompressed_bytes": 4338141,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 0.994
+    },
+    "game_month": {
+      "compressed_bytes": 1402229,
+      "uncompressed_bytes": 1604084,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 0.323
+    },
+    "season": {
+      "compressed_bytes": 286995,
+      "uncompressed_bytes": 286179,
+      "encodings": [
+        "BIT_PACKED",
+        "PLAIN_DICTIONARY",
+        "RLE"
+      ],
+      "bytes_per_row": 0.066
+    }
+  },
+  "encoding": {
+    "random_v1_snappy": {
+      "mb": 68.72,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 31217285,
+        "uncompressed_bytes": 34712352,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN",
+          "RLE"
+        ],
+        "bytes_per_row": 7.196
+      },
+      "condition_id": {
+        "compressed_bytes": 7260545,
+        "uncompressed_bytes": 7391765,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN_DICTIONARY",
+          "RLE"
+        ],
+        "bytes_per_row": 1.674
+      },
+      "top_columns_mb": {
+        "price_ts": 31.22,
+        "token_id": 7.27,
+        "condition_id": 7.26,
+        "espn_game_id": 6.02,
+        "home_price": 5.38,
+        "price": 5.38
+      }
+    },
+    "random_v1_zstd": {
+      "mb": 58.01,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 24505586,
+        "uncompressed_bytes": 34712356,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN",
+          "RLE"
+        ],
+        "bytes_per_row": 5.649
+      },
+      "condition_id": {
+        "compressed_bytes": 6378156,
+        "uncompressed_bytes": 7391758,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN_DICTIONARY",
+          "RLE"
+        ],
+        "bytes_per_row": 1.47
+      },
+      "top_columns_mb": {
+        "price_ts": 24.51,
+        "token_id": 6.45,
+        "condition_id": 6.38,
+        "espn_game_id": 5.72,
+        "home_price": 4.86,
+        "price": 4.85
+      }
+    },
+    "random_v2_snappy": {
+      "mb": 62.38,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 24869085,
+        "uncompressed_bytes": 24866719,
+        "encodings": [
+          "DELTA_BINARY_PACKED"
+        ],
+        "bytes_per_row": 5.733
+      },
+      "condition_id": {
+        "compressed_bytes": 7261110,
+        "uncompressed_bytes": 7392397,
+        "encodings": [
+          "PLAIN",
+          "RLE_DICTIONARY"
+        ],
+        "bytes_per_row": 1.674
+      },
+      "top_columns_mb": {
+        "price_ts": 24.87,
+        "token_id": 7.27,
+        "condition_id": 7.26,
+        "espn_game_id": 6.02,
+        "home_price": 5.38,
+        "price": 5.38
+      }
+    },
+    "random_v2_zstd": {
+      "mb": 57.49,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 23988636,
+        "uncompressed_bytes": 24866727,
+        "encodings": [
+          "DELTA_BINARY_PACKED"
+        ],
+        "bytes_per_row": 5.53
+      },
+      "condition_id": {
+        "compressed_bytes": 6378662,
+        "uncompressed_bytes": 7392393,
+        "encodings": [
+          "PLAIN",
+          "RLE_DICTIONARY"
+        ],
+        "bytes_per_row": 1.47
+      },
+      "top_columns_mb": {
+        "price_ts": 23.99,
+        "token_id": 6.45,
+        "condition_id": 6.38,
+        "espn_game_id": 5.72,
+        "home_price": 4.86,
+        "price": 4.85
+      }
+    },
+    "sorted_v1_snappy": {
+      "mb": 30.97,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 28007493,
+        "uncompressed_bytes": 34712249,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN",
+          "RLE"
+        ],
+        "bytes_per_row": 6.456
+      },
+      "condition_id": {
+        "compressed_bytes": 188442,
+        "uncompressed_bytes": 204803,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN_DICTIONARY",
+          "RLE"
+        ],
+        "bytes_per_row": 0.043
+      },
+      "top_columns_mb": {
+        "price_ts": 28.01,
+        "home_price": 1.15,
+        "price": 1.15,
+        "token_id": 0.2,
+        "condition_id": 0.19,
+        "espn_game_id": 0.03
+      }
+    },
+    "sorted_v1_zstd": {
+      "mb": 18.21,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 15697266,
+        "uncompressed_bytes": 34712253,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN",
+          "RLE"
+        ],
+        "bytes_per_row": 3.619
+      },
+      "condition_id": {
+        "compressed_bytes": 113863,
+        "uncompressed_bytes": 204796,
+        "encodings": [
+          "BIT_PACKED",
+          "PLAIN_DICTIONARY",
+          "RLE"
+        ],
+        "bytes_per_row": 0.026
+      },
+      "top_columns_mb": {
+        "price_ts": 15.7,
+        "home_price": 1.0,
+        "price": 1.0,
+        "token_id": 0.12,
+        "condition_id": 0.11,
+        "espn_game_id": 0.03
+      }
+    },
+    "sorted_v2_snappy": {
+      "mb": 8.99,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 6023743,
+        "uncompressed_bytes": 13469911,
+        "encodings": [
+          "DELTA_BINARY_PACKED"
+        ],
+        "bytes_per_row": 1.389
+      },
+      "condition_id": {
+        "compressed_bytes": 189062,
+        "uncompressed_bytes": 205423,
+        "encodings": [
+          "PLAIN",
+          "RLE_DICTIONARY"
+        ],
+        "bytes_per_row": 0.044
+      },
+      "top_columns_mb": {
+        "price_ts": 6.02,
+        "home_price": 1.15,
+        "price": 1.15,
+        "token_id": 0.2,
+        "condition_id": 0.19,
+        "espn_game_id": 0.03
+      }
+    },
+    "sorted_v2_zstd": {
+      "mb": 7.18,
+      "files": 8,
+      "price_ts": {
+        "compressed_bytes": 4666149,
+        "uncompressed_bytes": 13469922,
+        "encodings": [
+          "DELTA_BINARY_PACKED"
+        ],
+        "bytes_per_row": 1.076
+      },
+      "condition_id": {
+        "compressed_bytes": 114498,
+        "uncompressed_bytes": 205431,
+        "encodings": [
+          "PLAIN",
+          "RLE_DICTIONARY"
+        ],
+        "bytes_per_row": 0.026
+      },
+      "top_columns_mb": {
+        "price_ts": 4.67,
+        "home_price": 1.0,
+        "price": 1.0,
+        "token_id": 0.12,
+        "condition_id": 0.11,
+        "espn_game_id": 0.03
+      }
+    }
+  },
+  "encoding_rows": 4338012
+}

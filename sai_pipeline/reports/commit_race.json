@@ -1,0 +1,2215 @@
+[
+  {
+    "storage": "local",
+    "lake": "file://<project>/data/lake/_commit_race",
+    "writers": 8,
+    "trials": 50,
+    "tested_at_utc": "2026-11-20T04:37:45.159067+00:00",
+    "methods": {
+      "check_then_write": {
+        "trials_with_exactly_one_commit": 29,
+        "trials_with_several_commits": 21,
+        "trials_with_no_commit": 0,
+        "max_writers_told_committed": 8,
+        "lost_acknowledged_commits": 40,
+        "trials_with_invalid_manifest": 11,
+        "refusal_types": [
+          "FileAlreadyExistsException",
+          "ValueError"
+        ],
+        "correct": false,
+        "trials": [
+          {
+            "run_id": "race-20261120T043745Z-9aa9b3",
+            "committed": 8,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 8,
+            "refusals": [],
+            "max_commit_ms": 46.0
+          },
+          {
+            "run_id": "race-20261120T043745Z-88d8b1",
+            "committed": 2,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 22.6
+          },
+          {
+            "run_id": "race-20261120T043745Z-d17695",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 44.0
+          },
+          {
+            "run_id": "race-20261120T043745Z-a21025",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 23.3
+          },
+          {
+            "run_id": "race-20261120T043745Z-7e4e92",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 38.0
+          },
+          {
+            "run_id": "race-20261120T043745Z-804a6a",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 47.4
+          },
+          {
+            "run_id": "race-20261120T043745Z-ad235b",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 46.1
+          },
+          {
+            "run_id": "race-20261120T043745Z-11e01e",
+            "committed": 2,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 45.0
+          },
+          {
+            "run_id": "race-20261120T043745Z-b3412a",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 49.2
+          },
+          {
+            "run_id": "race-20261120T043745Z-3ab335",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 30.7
+          },
+          {
+            "run_id": "race-20261120T043745Z-a88abf",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 28.2
+          },
+          {
+            "run_id": "race-20261120T043745Z-06563a",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 28.7
+          },
+          {
+            "run_id": "race-20261120T043745Z-ef5842",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 28.2
+          },
+          {
+            "run_id": "race-20261120T043745Z-77aeb6",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 50.7
+          },
+          {
+            "run_id": "race-20261120T043745Z-e484be",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 27.8
+          },
+          {
+            "run_id": "race-20261120T043745Z-3a3141",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 27.7
+          },
+          {
+            "run_id": "race-20261120T043745Z-65b870",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 55.6
+          },
+          {
+            "run_id": "race-20261120T043745Z-5e13f2",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 36.0
+          },
+          {
+            "run_id": "race-20261120T043745Z-57a7b9",
+            "committed": 2,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 20.4
+          },
+          {
+            "run_id": "race-20261120T043746Z-932eba",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 36.9
+          },
+          {
+            "run_id": "race-20261120T043746Z-ef912a",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 26.3
+          },
+          {
+            "run_id": "race-20261120T043746Z-3d9719",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 26.5
+          },
+          {
+            "run_id": "race-20261120T043746Z-2d187d",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 29.3
+          },
+          {
+            "run_id": "race-20261120T043746Z-ba3226",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 28.1
+          },
+          {
+            "run_id": "race-20261120T043746Z-8b120a",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 22.4
+          },
+          {
+            "run_id": "race-20261120T043746Z-1eed3d",
+            "committed": 4,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 3,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 34.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-2e2e6f",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 53.5
+          },
+          {
+            "run_id": "race-20261120T043746Z-eff2ca",
+            "committed": 2,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 18.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-207363",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 25.3
+          },
+          {
+            "run_id": "race-20261120T043746Z-2cc5a3",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 25.1
+          },
+          {
+            "run_id": "race-20261120T043746Z-212247",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 35.9
+          },
+          {
+            "run_id": "race-20261120T043746Z-64ee33",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 27.7
+          },
+          {
+            "run_id": "race-20261120T043746Z-23319c",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 17.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-53d558",
+            "committed": 2,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 17.9
+          },
+          {
+            "run_id": "race-20261120T043746Z-94eb13",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 38.4
+          },
+          {
+            "run_id": "race-20261120T043746Z-71833e",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 47.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-3ca018",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 25.7
+          },
+          {
+            "run_id": "race-20261120T043746Z-cb2792",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 17.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-5dc24f",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 50.4
+          },
+          {
+            "run_id": "race-20261120T043746Z-21e43e",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 42.1
+          },
+          {
+            "run_id": "race-20261120T043746Z-45c9bc",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 23.3
+          },
+          {
+            "run_id": "race-20261120T043746Z-c174cf",
+            "committed": 2,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 26.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-27c2e6",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException"
+            ],
+            "max_commit_ms": 50.1
+          },
+          {
+            "run_id": "race-20261120T043746Z-258adf",
+            "committed": 2,
+            "survivor": null,
+            "manifest_valid_json": false,
+            "lost_acknowledged_commits": 2,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 32.6
+          },
+          {
+            "run_id": "race-20261120T043746Z-86ae90",
+            "committed": 2,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 19.9
+          },
+          {
+            "run_id": "race-20261120T043746Z-8fe28e",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 27.0
+          },
+          {
+            "run_id": "race-20261120T043746Z-9d2fc2",
+            "committed": 2,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 37.1
+          },
+          {
+            "run_id": "race-20261120T043746Z-99d0f7",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 38.4
+          },
+          {
+            "run_id": "race-20261120T043747Z-454afb",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 43.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-de9242",
+            "committed": 2,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 1,
+            "refusals": [
+              "FileAlreadyExistsException",
+              "ValueError"
+            ],
+            "max_commit_ms": 48.5
+          }
+        ]
+      },
+      "atomic": {
+        "trials_with_exactly_one_commit": 50,
+        "trials_with_several_commits": 0,
+        "trials_with_no_commit": 0,
+        "max_writers_told_committed": 1,
+        "lost_acknowledged_commits": 0,
+        "trials_with_invalid_manifest": 0,
+        "refusal_types": [
+          "AlreadyCommitted"
+        ],
+        "correct": true,
+        "trials": [
+          {
+            "run_id": "race-20261120T043747Z-2687dc",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.5
+          },
+          {
+            "run_id": "race-20261120T043747Z-e5c507",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-da7b19",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-4d3173",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-f3a13c",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-1fc5cb",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-071833",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-27ef6d",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.0
+          },
+          {
+            "run_id": "race-20261120T043747Z-dca9e3",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-36d0ce",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-635470",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.5
+          },
+          {
+            "run_id": "race-20261120T043747Z-ea7b9f",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.4
+          },
+          {
+            "run_id": "race-20261120T043747Z-355fd0",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-54a86c",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-aa3afb",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.0
+          },
+          {
+            "run_id": "race-20261120T043747Z-b2b2e3",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-2331ec",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-be2d34",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-223ff7",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-0b76e2",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.6
+          },
+          {
+            "run_id": "race-20261120T043747Z-1071aa",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.5
+          },
+          {
+            "run_id": "race-20261120T043747Z-27a39f",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-7160d3",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.5
+          },
+          {
+            "run_id": "race-20261120T043747Z-02eb16",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-c411b4",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-e05888",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-1c2c72",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-5b960d",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-37bea3",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-0cdaf3",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.2
+          },
+          {
+            "run_id": "race-20261120T043747Z-effab4",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-28e05a",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-235868",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-826814",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-7c3d79",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-b0c817",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-fc7f28",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-dd0fb3",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.1
+          },
+          {
+            "run_id": "race-20261120T043747Z-849b64",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-5b204b",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.9
+          },
+          {
+            "run_id": "race-20261120T043747Z-dbb4fe",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-01f951",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-8af469",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-94c5c0",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-6f246f",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 5.2
+          },
+          {
+            "run_id": "race-20261120T043747Z-37e82c",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          },
+          {
+            "run_id": "race-20261120T043747Z-32b835",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.4
+          },
+          {
+            "run_id": "race-20261120T043747Z-fc7a63",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.8
+          },
+          {
+            "run_id": "race-20261120T043747Z-d2d65f",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 3.0
+          },
+          {
+            "run_id": "race-20261120T043747Z-49ab34",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 2.7
+          }
+        ]
+      }
+    }
+  },
+  {
+    "storage": "minio",
+    "lake": "s3a://nba-lake/_commit_race",
+    "writers": 8,
+    "trials": 50,
+    "tested_at_utc": "2026-11-20T04:37:59.763175+00:00",
+    "methods": {
+      "check_then_write": {
+        "trials_with_exactly_one_commit": 0,
+        "trials_with_several_commits": 50,
+        "trials_with_no_commit": 0,
+        "max_writers_told_committed": 8,
+        "lost_acknowledged_commits": 350,
+        "trials_with_invalid_manifest": 0,
+        "refusal_types": [],
+        "correct": false,
+        "trials": [
+          {
+            "run_id": "race-20261120T043759Z-081edf",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 309.1
+          },
+          {
+            "run_id": "race-20261120T043800Z-7a7362",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 157.4
+          },
+          {
+            "run_id": "race-20261120T043800Z-48b95a",
+            "committed": 8,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 107.5
+          },
+          {
+            "run_id": "race-20261120T043800Z-7f6606",
+            "committed": 8,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 141.5
+          },
+          {
+            "run_id": "race-20261120T043800Z-6b71fc",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 97.6
+          },
+          {
+            "run_id": "race-20261120T043800Z-e3198f",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 102.3
+          },
+          {
+            "run_id": "race-20261120T043800Z-986b57",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 119.4
+          },
+          {
+            "run_id": "race-20261120T043800Z-2a6968",
+            "committed": 8,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 85.5
+          },
+          {
+            "run_id": "race-20261120T043801Z-fa26ec",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 132.3
+          },
+          {
+            "run_id": "race-20261120T043801Z-3265c4",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 108.8
+          },
+          {
+            "run_id": "race-20261120T043801Z-71bbc5",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 122.9
+          },
+          {
+            "run_id": "race-20261120T043801Z-e1845f",
+            "committed": 8,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 102.4
+          },
+          {
+            "run_id": "race-20261120T043801Z-fc3f0c",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 116.8
+          },
+          {
+            "run_id": "race-20261120T043801Z-4f61bb",
+            "committed": 8,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 131.2
+          },
+          {
+            "run_id": "race-20261120T043801Z-9215ad",
+            "committed": 8,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 148.7
+          },
+          {
+            "run_id": "race-20261120T043801Z-590f1e",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 99.0
+          },
+          {
+            "run_id": "race-20261120T043802Z-3a7a00",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 133.3
+          },
+          {
+            "run_id": "race-20261120T043802Z-5b6873",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 116.5
+          },
+          {
+            "run_id": "race-20261120T043802Z-28d12c",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 94.1
+          },
+          {
+            "run_id": "race-20261120T043802Z-0c4df6",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 159.1
+          },
+          {
+            "run_id": "race-20261120T043802Z-d43566",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 120.1
+          },
+          {
+            "run_id": "race-20261120T043802Z-61c49c",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 81.7
+          },
+          {
+            "run_id": "race-20261120T043802Z-256bc8",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 105.7
+          },
+          {
+            "run_id": "race-20261120T043802Z-78c08f",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 112.2
+          },
+          {
+            "run_id": "race-20261120T043803Z-71779f",
+            "committed": 8,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 144.3
+          },
+          {
+            "run_id": "race-20261120T043803Z-da6a4c",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 141.5
+          },
+          {
+            "run_id": "race-20261120T043803Z-4f7c02",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 77.1
+          },
+          {
+            "run_id": "race-20261120T043803Z-e795fa",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 97.9
+          },
+          {
+            "run_id": "race-20261120T043803Z-8b3a9a",
+            "committed": 8,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 128.6
+          },
+          {
+            "run_id": "race-20261120T043803Z-d19b1e",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 104.9
+          },
+          {
+            "run_id": "race-20261120T043803Z-efcb17",
+            "committed": 8,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 80.0
+          },
+          {
+            "run_id": "race-20261120T043803Z-357fd7",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 116.7
+          },
+          {
+            "run_id": "race-20261120T043804Z-7d6a70",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 78.7
+          },
+          {
+            "run_id": "race-20261120T043804Z-a57cfc",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 118.6
+          },
+          {
+            "run_id": "race-20261120T043804Z-83ef89",
+            "committed": 8,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 84.3
+          },
+          {
+            "run_id": "race-20261120T043804Z-a98265",
+            "committed": 8,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 164.7
+          },
+          {
+            "run_id": "race-20261120T043804Z-ede0db",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 94.6
+          },
+          {
+            "run_id": "race-20261120T043804Z-a2833f",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 74.9
+          },
+          {
+            "run_id": "race-20261120T043804Z-74992d",
+            "committed": 8,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 90.5
+          },
+          {
+            "run_id": "race-20261120T043804Z-4ae1c0",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 127.8
+          },
+          {
+            "run_id": "race-20261120T043804Z-ef6b28",
+            "committed": 8,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 106.4
+          },
+          {
+            "run_id": "race-20261120T043805Z-9c7cb9",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 113.0
+          },
+          {
+            "run_id": "race-20261120T043805Z-898cac",
+            "committed": 8,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 87.9
+          },
+          {
+            "run_id": "race-20261120T043805Z-48095e",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 84.0
+          },
+          {
+            "run_id": "race-20261120T043805Z-e1582c",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 114.8
+          },
+          {
+            "run_id": "race-20261120T043805Z-d61a3a",
+            "committed": 8,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 155.1
+          },
+          {
+            "run_id": "race-20261120T043805Z-bc0e8d",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 86.6
+          },
+          {
+            "run_id": "race-20261120T043805Z-07c1fb",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 103.2
+          },
+          {
+            "run_id": "race-20261120T043805Z-4a680f",
+            "committed": 8,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 112.4
+          },
+          {
+            "run_id": "race-20261120T043806Z-49ed19",
+            "committed": 8,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 7,
+            "refusals": [],
+            "max_commit_ms": 107.3
+          }
+        ]
+      },
+      "atomic": {
+        "trials_with_exactly_one_commit": 50,
+        "trials_with_several_commits": 0,
+        "trials_with_no_commit": 0,
+        "max_writers_told_committed": 1,
+        "lost_acknowledged_commits": 0,
+        "trials_with_invalid_manifest": 0,
+        "refusal_types": [
+          "AlreadyCommitted"
+        ],
+        "correct": true,
+        "trials": [
+          {
+            "run_id": "race-20261120T043806Z-88a771",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 71.7
+          },
+          {
+            "run_id": "race-20261120T043806Z-0cceb5",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 85.5
+          },
+          {
+            "run_id": "race-20261120T043806Z-ca19d7",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 73.6
+          },
+          {
+            "run_id": "race-20261120T043806Z-3695b8",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 79.0
+          },
+          {
+            "run_id": "race-20261120T043806Z-7439f3",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 65.9
+          },
+          {
+            "run_id": "race-20261120T043806Z-2ddf7c",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 52.8
+          },
+          {
+            "run_id": "race-20261120T043806Z-cdb603",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 49.3
+          },
+          {
+            "run_id": "race-20261120T043806Z-835ece",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 58.1
+          },
+          {
+            "run_id": "race-20261120T043806Z-9294ca",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 55.3
+          },
+          {
+            "run_id": "race-20261120T043806Z-4a72a5",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 35.6
+          },
+          {
+            "run_id": "race-20261120T043806Z-fb51d5",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 52.9
+          },
+          {
+            "run_id": "race-20261120T043806Z-0fa547",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 100.1
+          },
+          {
+            "run_id": "race-20261120T043807Z-eca10c",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 109.0
+          },
+          {
+            "run_id": "race-20261120T043807Z-6ffe71",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 85.9
+          },
+          {
+            "run_id": "race-20261120T043807Z-4ee4e0",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 96.5
+          },
+          {
+            "run_id": "race-20261120T043807Z-b573a6",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 56.5
+          },
+          {
+            "run_id": "race-20261120T043807Z-124a12",
+            "committed": 1,
+            "survivor": 1,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 53.4
+          },
+          {
+            "run_id": "race-20261120T043807Z-718032",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 78.0
+          },
+          {
+            "run_id": "race-20261120T043807Z-c8f4f3",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 54.6
+          },
+          {
+            "run_id": "race-20261120T043807Z-28bbf2",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 58.6
+          },
+          {
+            "run_id": "race-20261120T043807Z-96dc35",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 62.6
+          },
+          {
+            "run_id": "race-20261120T043807Z-9d44ed",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 71.1
+          },
+          {
+            "run_id": "race-20261120T043807Z-3e465f",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 57.7
+          },
+          {
+            "run_id": "race-20261120T043808Z-5d7979",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 55.9
+          },
+          {
+            "run_id": "race-20261120T043808Z-881b78",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 40.3
+          },
+          {
+            "run_id": "race-20261120T043808Z-bcae98",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 59.5
+          },
+          {
+            "run_id": "race-20261120T043808Z-7da3fb",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 51.8
+          },
+          {
+            "run_id": "race-20261120T043808Z-eda135",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 73.5
+          },
+          {
+            "run_id": "race-20261120T043808Z-7e11da",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 93.5
+          },
+          {
+            "run_id": "race-20261120T043808Z-027626",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 69.0
+          },
+          {
+            "run_id": "race-20261120T043808Z-1588f2",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 92.1
+          },
+          {
+            "run_id": "race-20261120T043808Z-e98bc0",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 72.0
+          },
+          {
+            "run_id": "race-20261120T043808Z-6cc280",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 76.7
+          },
+          {
+            "run_id": "race-20261120T043808Z-4c916f",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 48.5
+          },
+          {
+            "run_id": "race-20261120T043808Z-de4e6d",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 60.1
+          },
+          {
+            "run_id": "race-20261120T043808Z-85ea7c",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 48.8
+          },
+          {
+            "run_id": "race-20261120T043808Z-cfb313",
+            "committed": 1,
+            "survivor": 7,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 58.6
+          },
+          {
+            "run_id": "race-20261120T043809Z-902f66",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 57.6
+          },
+          {
+            "run_id": "race-20261120T043809Z-1144d2",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 48.4
+          },
+          {
+            "run_id": "race-20261120T043809Z-3635b5",
+            "committed": 1,
+            "survivor": 2,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 86.0
+          },
+          {
+            "run_id": "race-20261120T043809Z-2dcef5",
+            "committed": 1,
+            "survivor": 4,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 40.6
+          },
+          {
+            "run_id": "race-20261120T043809Z-882b41",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 55.0
+          },
+          {
+            "run_id": "race-20261120T043809Z-d4863c",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 82.4
+          },
+          {
+            "run_id": "race-20261120T043809Z-2cfccc",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 93.1
+          },
+          {
+            "run_id": "race-20261120T043809Z-e05613",
+            "committed": 1,
+            "survivor": 3,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 54.1
+          },
+          {
+            "run_id": "race-20261120T043809Z-5df53b",
+            "committed": 1,
+            "survivor": 5,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 55.2
+          },
+          {
+            "run_id": "race-20261120T043809Z-471274",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 57.2
+          },
+          {
+            "run_id": "race-20261120T043809Z-591d56",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 56.2
+          },
+          {
+            "run_id": "race-20261120T043809Z-4e09b0",
+            "committed": 1,
+            "survivor": 0,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 70.3
+          },
+          {
+            "run_id": "race-20261120T043809Z-d4bc57",
+            "committed": 1,
+            "survivor": 6,
+            "manifest_valid_json": true,
+            "lost_acknowledged_commits": 0,
+            "refusals": [
+              "AlreadyCommitted"
+            ],
+            "max_commit_ms": 51.0
+          }
+        ]
+      }
+    }
+  }
+]

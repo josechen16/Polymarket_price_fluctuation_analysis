@@ -1,0 +1,67 @@
+{
+  "config": {
+    "workload": "trades",
+    "scales": [
+      4
+    ],
+    "reps": 1,
+    "variants": [
+      "range_broadcast"
+    ],
+    "bucket_seconds": 60,
+    "master": "local[8]",
+    "shuffle_partitions": 32,
+    "results_name": "uicapture_trades_broadcast",
+    "spark_version": "4.0.1",
+    "aqe": true,
+    "auto_broadcast": "disabled",
+    "timed_action": "write.format('noop')",
+    "cache": "none between runs; inputs read from Parquet"
+  },
+  "inputs": {
+    "4": {
+      "prices": 12129892,
+      "intervals": 4447568,
+      "games": 9828
+    }
+  },
+  "correctness": {
+    "x4/range_broadcast": {
+      "checksum": {
+        "rows": 12129892,
+        "hash_sum": "7647801297397650913277"
+      },
+      "checksum_equal": true
+    }
+  },
+  "runs": [
+    {
+      "scale": 4,
+      "variant": "range_broadcast",
+      "rep": 1,
+      "wall_seconds": 199.749,
+      "stages": 4,
+      "tasks": 18,
+      "executor_run_ms": 1405857,
+      "shuffle_read_bytes": 0,
+      "shuffle_write_bytes": 0,
+      "memory_spill_bytes": 0,
+      "disk_spill_bytes": 0,
+      "input_bytes": 369257366,
+      "slowest_stage_task_ms": {
+        "stage": 45,
+        "p50_ms": 171590.0,
+        "p95_ms": 192393.0,
+        "max_ms": 192393.0
+      }
+    }
+  ],
+  "summary": {
+    "x4/range_broadcast": {
+      "median_s": 199.749,
+      "min_s": 199.749,
+      "max_s": 199.749,
+      "n": 1
+    }
+  }
+}

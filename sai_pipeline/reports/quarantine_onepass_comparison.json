@@ -1,0 +1,35 @@
+{
+  "left": "local:20261120T002345Z-acf3d7",
+  "right": "local:20261126T143823Z-65ad3b",
+  "left_strategy": "window",
+  "right_strategy": "window",
+  "comparison": "bidirectional exceptAll (exact multiset)",
+  "tables": {
+    "gold_aligned_prices": {
+      "rows": 363773,
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "gold_minute_features": {
+      "rows": 363773,
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "silver_market_prices": {
+      "rows": 4338012,
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "silver_trade_minutes": {
+      "rows": 1296462,
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    },
+    "quarantine": {
+      "rows": 119,
+      "left_minus_right": 0,
+      "right_minus_left": 0
+    }
+  },
+  "identical": true
+}

@@ -1,0 +1,243 @@
+{
+  "app_id": "local-1795819381859",
+  "sql_queries": 26,
+  "output_write_queries": [
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "shuffle_boundaries": 11,
+  "broadcast_boundaries": 1,
+  "boundaries": [
+    {
+      "kind": "Exchange",
+      "partitioning": "SinglePartition",
+      "code": "count() calls",
+      "purpose": "global count for validation; one-task final aggregate",
+      "in_queries": [
+        0,
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        15,
+        21,
+        22,
+        23,
+        24,
+        25
+      ],
+      "in_output_writes": []
+    },
+    {
+      "kind": "BroadcastExchange",
+      "partitioning": "HashedRelationBroadcastMode",
+      "code": "spark_pipeline.py:80, 110, 122, 150, with_month",
+      "purpose": "broadcast of small tables (game-market map, game bounds, final scores)",
+      "in_queries": [
+        1,
+        2,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20
+      ],
+      "in_output_writes": [
+        16,
+        17,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(espn_game_id, play_id, 16)",
+      "code": "spark_pipeline.py:212",
+      "purpose": "duplicate-play check: groupBy(game, play_id)",
+      "in_queries": [
+        2
+      ],
+      "in_output_writes": []
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(market_season, 16)",
+      "code": "spark_pipeline.py:78, 108",
+      "purpose": "distinct market seasons (picks which price/trade files to read)",
+      "in_queries": [
+        3,
+        14
+      ],
+      "in_output_writes": []
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(condition_id, price_ts, 16)",
+      "code": "spark_pipeline.py:95-97",
+      "purpose": "price cleaning: conflicting-key groupBy, left-semi/anti joins, dropDuplicates",
+      "in_queries": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        20
+      ],
+      "in_output_writes": [
+        16,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(condition_id, price_ts, price, 16)",
+      "code": "spark_pipeline.py:95",
+      "purpose": "countDistinct(price) per (market, minute)",
+      "in_queries": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        11,
+        12,
+        16,
+        18,
+        19,
+        20
+      ],
+      "in_output_writes": [
+        16,
+        18,
+        19,
+        20
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(espn_game_id, 16)",
+      "code": "joins.py:32, 102; spark_pipeline.py:127",
+      "purpose": "per-game windows: next play, window carry-forward join, previous price",
+      "in_queries": [
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        18,
+        19
+      ],
+      "in_output_writes": [
+        18,
+        19
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(espn_game_id, event_ts, 16)",
+      "code": "joins.py:31",
+      "purpose": "state intervals: tie-break window over (game, event_ts)",
+      "in_queries": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        18,
+        19
+      ],
+      "in_output_writes": [
+        18,
+        19
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(condition_id, token_id, price_ts, price, home_price_proxy, play_id, sequence_number, event_ts, period, clock_remaining, home_score, away_score, home_score_margin, event_type, seconds_",
+      "code": "spark_pipeline.py:158",
+      "purpose": "reference check: exceptAll over every output column (validation only)",
+      "in_queries": [
+        11,
+        12
+      ],
+      "in_output_writes": []
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(espn_game_id, condition_id, trades_coverage, minute_ts, 16)",
+      "code": "spark_pipeline.py:113",
+      "purpose": "trade minutes: groupBy(game, market, minute)",
+      "in_queries": [
+        15,
+        17,
+        19
+      ],
+      "in_output_writes": [
+        17,
+        19
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(season, game_month, 8)",
+      "code": "spark_pipeline.py:168",
+      "purpose": "gold write: repartition by (season, game_month) before partitionBy",
+      "in_queries": [
+        16,
+        18,
+        19
+      ],
+      "in_output_writes": [
+        16,
+        18,
+        19
+      ]
+    },
+    {
+      "kind": "Exchange",
+      "partitioning": "hashpartitioning(espn_game_id, _minute, 16)",
+      "code": "spark_pipeline.py:149",
+      "purpose": "gold features: join aligned prices to trade minutes",
+      "in_queries": [
+        19
+      ],
+      "in_output_writes": [
+        19
+      ]
+    }
+  ]
+}
