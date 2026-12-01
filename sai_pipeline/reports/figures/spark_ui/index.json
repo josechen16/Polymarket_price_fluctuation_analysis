@@ -1,165 +1,165 @@
 {
   "bench_trades_x4_window": {
-    "app_id": "local-1795820294634",
+    "app_id": "local-1795911765388",
     "app_name": "nba-join-benchmark",
-    "app_duration_s": 65.4,
+    "app_duration_s": 41.4,
     "stages_completed": 36,
     "slowest_stage": {
       "stageId": 27,
       "name": "first at <project>/scripts/benchmark_joins.py:105",
       "numTasks": 32,
-      "wall_s": 14.125,
-      "executorRunTime": 106850,
+      "wall_s": 8.697,
+      "executorRunTime": 66139,
       "inputBytes": 0,
-      "shuffleReadBytes": 1191901846,
+      "shuffleReadBytes": 1191360179,
       "shuffleWriteBytes": 2716,
       "memoryBytesSpilled": 0,
       "diskBytesSpilled": 0
     },
     "slowest_query": {
       "id": 4,
-      "duration_s": 23.54,
+      "duration_s": 12.23,
       "description": "first at <project>/scripts/benchmark_joins.py:105"
     },
     "top5_stages_by_wall_s": [
       [
         27,
-        14.125,
-        "first at <project>/scripts"
-      ],
-      [
-        24,
-        9.101,
+        8.697,
         "first at <project>/scripts"
       ],
       [
         36,
-        6.954,
+        4.764,
         "first at <project>/scripts"
       ],
       [
+        42,
+        4.324,
+        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
+      ],
+      [
         44,
-        6.007,
+        4.059,
         "save at NativeMethodAccessorImpl.java:0"
       ],
       [
         49,
-        5.869,
+        3.943,
         "save at NativeMethodAccessorImpl.java:0"
       ]
     ]
   },
   "bench_trades_x4_broadcast": {
-    "app_id": "local-1795819701615",
+    "app_id": "local-1795911342517",
     "app_name": "nba-join-benchmark",
-    "app_duration_s": 590.3,
+    "app_duration_s": 420.9,
     "stages_completed": 36,
     "slowest_stage": {
-      "stageId": 45,
-      "name": "save at NativeMethodAccessorImpl.java:0",
+      "stageId": 35,
+      "name": "first at <project>/scripts/benchmark_joins.py:105",
       "numTasks": 8,
-      "wall_s": 192.402,
-      "executorRunTime": 1398603,
-      "inputBytes": 225160918,
+      "wall_s": 138.871,
+      "executorRunTime": 1057261,
+      "inputBytes": 225014215,
       "shuffleReadBytes": 0,
-      "shuffleWriteBytes": 0,
+      "shuffleWriteBytes": 678,
       "memoryBytesSpilled": 0,
       "diskBytesSpilled": 0
     },
     "slowest_query": {
-      "id": 7,
-      "duration_s": 199.52,
-      "description": "x4-range_broadcast-1"
+      "id": 5,
+      "duration_s": 142.38,
+      "description": "first at <project>/scripts/benchmark_joins.py:105"
     },
     "top5_stages_by_wall_s": [
       [
-        45,
-        192.402,
-        "save at NativeMethodAccessorImpl.java:0"
-      ],
-      [
-        41,
-        187.652,
-        "save at NativeMethodAccessorImpl.java:0"
-      ],
-      [
         35,
-        161.27,
+        138.871,
         "first at <project>/scripts"
       ],
       [
+        41,
+        129.342,
+        "save at NativeMethodAccessorImpl.java:0"
+      ],
+      [
+        45,
+        124.05,
+        "save at NativeMethodAccessorImpl.java:0"
+      ],
+      [
         27,
-        14.575,
+        9.45,
         "first at <project>/scripts"
       ],
       [
         24,
-        4.737,
+        2.64,
         "first at <project>/scripts"
       ]
     ]
   },
   "pipeline_no_cache": {
-    "app_id": "local-1795819436663",
+    "app_id": "local-1795911171055",
     "app_name": "nba-pipeline",
-    "app_duration_s": 261.8,
+    "app_duration_s": 169.2,
     "stages_completed": 174,
     "slowest_stage": {
-      "stageId": 344,
+      "stageId": 241,
       "name": "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java:1768",
-      "numTasks": 1,
-      "wall_s": 17.864,
-      "executorRunTime": 17824,
+      "numTasks": 8,
+      "wall_s": 10.962,
+      "executorRunTime": 39531,
       "inputBytes": 587037281,
-      "shuffleReadBytes": 147182826,
-      "shuffleWriteBytes": 0,
+      "shuffleReadBytes": 0,
+      "shuffleWriteBytes": 45123263,
       "memoryBytesSpilled": 0,
       "diskBytesSpilled": 0
     },
     "slowest_query": {
       "id": 20,
-      "duration_s": 33.83,
+      "duration_s": 18.73,
       "description": "parquet at NativeMethodAccessorImpl.java:0"
     },
     "top5_stages_by_wall_s": [
       [
-        344,
-        17.864,
-        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
-      ],
-      [
-        100,
-        15.886,
-        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
-      ],
-      [
-        264,
-        15.486,
-        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
-      ],
-      [
-        192,
-        15.28,
+        241,
+        10.962,
         "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
       ],
       [
         338,
-        13.815,
+        10.811,
+        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
+      ],
+      [
+        37,
+        9.876,
+        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
+      ],
+      [
+        298,
+        9.575,
+        "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
+      ],
+      [
+        155,
+        9.012,
         "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
       ]
     ]
   },
   "pipeline_after": {
-    "app_id": "local-1795819381859",
+    "app_id": "local-1795911136843",
     "app_name": "nba-pipeline",
-    "app_duration_s": 52.2,
+    "app_duration_s": 32.7,
     "stages_completed": 94,
     "slowest_stage": {
       "stageId": 23,
       "name": "count at NativeMethodAccessorImpl.java:0",
       "numTasks": 8,
-      "wall_s": 7.773,
-      "executorRunTime": 42144,
+      "wall_s": 5.401,
+      "executorRunTime": 33781,
       "inputBytes": 587037281,
       "shuffleReadBytes": 0,
       "shuffleWriteBytes": 0,
@@ -168,34 +168,34 @@
     },
     "slowest_query": {
       "id": 4,
-      "duration_s": 17.77,
+      "duration_s": 11.37,
       "description": "count at NativeMethodAccessorImpl.java:0"
     },
     "top5_stages_by_wall_s": [
       [
         23,
-        7.773,
+        5.401,
         "count at NativeMethodAccessorImpl.java:0"
       ],
       [
         24,
-        7.77,
+        5.399,
         "count at NativeMethodAccessorImpl.java:0"
       ],
       [
         36,
-        3.743,
-        "count at NativeMethodAccessorImpl.java:0"
-      ],
-      [
-        8,
-        3.253,
+        2.259,
         "count at NativeMethodAccessorImpl.java:0"
       ],
       [
         170,
-        3.217,
+        1.858,
         "$anonfun$withThreadLocalCaptured$2 at CompletableFuture.java"
+      ],
+      [
+        8,
+        1.57,
+        "count at NativeMethodAccessorImpl.java:0"
       ]
     ]
   }

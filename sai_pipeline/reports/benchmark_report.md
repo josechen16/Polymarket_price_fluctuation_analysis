@@ -7,7 +7,7 @@
 - **Sparse** minute prices (137 per game): the plain sort-merge range join is fastest.
 - **Dense** trades (865 per game): window carry-forward is fastest at every scale.
 
-Time-bucketing, the optimization the proposal planned, never won.
+Time-bucketing, the optimization the proposal planned, never paid for itself: it was never fastest on prices, and its one lead on trades (8×, in a repeat run) is 6%, inside that run's noise.
 
 **Setup.** Spark 4.0.1 in `local[8]` on a 10-core, 16 GB laptop.
 
@@ -52,6 +52,30 @@ Every variant passed at every scale for both workloads, including the 8× broadc
 - **At 1×,** the rankings reproduce: sort-merge is fastest on prices, window on trades, and bucketed and broadcast trail as before.
 - **At 4× and 8×,** the rerun is not a valid timing. The project folder sits in iCloud-synced `~/Documents`, and the disk was 94% full. iCloud offloaded freshly written input files *during* the run (macOS flags them `dataless`), so reads included re-downloads: times were 30–60% slower and much noisier than the published run. Two reads timed out outright, failing the broadcast-on-trades step.
 - **So the published numbers remain the results of record.** A clean rerun needs the lake outside iCloud.
+
+**Final rerun (November 28), on the final data.** Inputs were rebuilt from the November 28 silver tables (play-clock repairs), with the same settings and reps, and Docker Desktop quit to free memory (`scripts/rerun_final.sh`; `results_final_*.json`, `tables_final.md`, `join_scaling_final.png`, `plan_final_*.txt`, logs `logs/final_*.log`). Every variant passed the correctness gate at every scale. Broadcast on 8× trades was not rerun. The report and slides use these numbers.
+
+| Median seconds | prices 1× | 4× | 8× | trades 1× | 4× | 8× |
+|---|---:|---:|---:|---:|---:|---:|
+| range, sort-merge | **0.59** | **2.53** | **7.46** | 2.49 | **9.56** | **31.18** |
+| range, broadcast | 4.83 | 21.33 | 45.28 | 25.33 | 128.59 | not rerun |
+| time-bucketed | 0.87 | 3.61 | 7.93 | 3.05 | 15.24 | 40.70 |
+| window carry-forward | 0.74 | 2.86 | 8.68 | **2.31** | 10.38 | 44.35 |
+
+- **Holds:** broadcast is 6–13× slower than sort-merge; time-bucketing is never fastest in this run; sort-merge is fastest on minute prices at every scale.
+- **Does not hold:** "window is fastest on trades at every scale". Window leads only at 1× (by 7%); sort-merge is faster at 4× (9%) and 8× (42%). Repetitions vary a lot at 4× and 8× (window 8.05–18.12 s at 4×, 23.4–66.6 s at 8×), and the slow repetitions are the ones with a straggler task (slowest task up to 3.8× its stage median, against about 1.1× normally). The PowerPoint and Keynote launches tried for rendering the slides (about 18:41–18:47) fell inside the trades runs (18:34–18:55) and may have added to that noise. Read sort-merge and window as tied on trades.
+
+**Repeat of the trades plans (November 28, 22:10).** Because the trades runs above overlapped the app launches, the same command was repeated three hours later with no apps started (`scripts/rerun_trades_quiet.sh`; `results_quiet_trades.json`, `plan_quiet_trades_*.txt`, `logs/quiet_trades*.log`). All three plans again gave identical rows at every scale. The machine was not quiet, though: the disk was 95% full and macOS ran its cache purge (`deleted_helper`) and Spotlight (`mds`) throughout, swap grew from 7.9 to 9.4 GB, and every plan ran 30–90% slower than at 18:34. The inputs were not offloaded by iCloud (no `dataless` files). So this run does not replace the table above; it is a test of whether the ranking repeats.
+
+| trades median (s) | 1× | 4× | 8× |
+|---|---:|---:|---:|
+| range, sort-merge | 3.87 | **17.09** | 34.45 |
+| time-bucketed | 3.91 | 17.59 | **32.34** |
+| window carry-forward | **3.00** | 19.73 | 34.71 |
+
+- Window's lead at 1× repeats (23% ahead of sort-merge; it led at 1× in all three runs).
+- At 4× and 8× the order changes again: all three plans are within 15% at 4× and 7% at 8×, and bucketed has the lowest 8× median. Repetitions range 15–20 s at 4× and 27–52 s at 8×.
+- Conclusion: on dense trades the shuffle-based plans are tied beyond 1×; only broadcast stands apart. The pipeline default (window) is kept for its single shuffle and lack of a tuning knob, not for speed.
 
 **Scale-up.** The 4× and 8× scales replicate every real game under synthetic IDs, reaching up to **24.2 M trades × 8.9 M intervals**. This tests scaling; it adds no new information.
 

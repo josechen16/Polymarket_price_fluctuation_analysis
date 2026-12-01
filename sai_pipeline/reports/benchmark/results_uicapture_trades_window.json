@@ -20,16 +20,16 @@
   },
   "inputs": {
     "4": {
-      "prices": 12129892,
-      "intervals": 4447568,
-      "games": 9828
+      "prices": 12121224,
+      "intervals": 4445836,
+      "games": 9824
     }
   },
   "correctness": {
     "x4/window": {
       "checksum": {
-        "rows": 12129892,
-        "hash_sum": "7647801297397650913277"
+        "rows": 12121224,
+        "hash_sum": "9179974539962420395483"
       },
       "checksum_equal": true
     }
@@ -39,28 +39,28 @@
       "scale": 4,
       "variant": "window",
       "rep": 1,
-      "wall_seconds": 10.136,
+      "wall_seconds": 7.363,
       "stages": 4,
       "tasks": 50,
-      "executor_run_ms": 74298,
-      "shuffle_read_bytes": 1314178972,
-      "shuffle_write_bytes": 1314178972,
+      "executor_run_ms": 54661,
+      "shuffle_read_bytes": 1313516936,
+      "shuffle_write_bytes": 1313516936,
       "memory_spill_bytes": 0,
       "disk_spill_bytes": 0,
-      "input_bytes": 338402006,
+      "input_bytes": 338255397,
       "slowest_stage_task_ms": {
         "stage": 47,
-        "p50_ms": 2107.0,
-        "p95_ms": 2875.0,
-        "max_ms": 2875.0
+        "p50_ms": 1875.0,
+        "p95_ms": 2560.0,
+        "max_ms": 2560.0
       }
     }
   ],
   "summary": {
     "x4/window": {
-      "median_s": 10.136,
-      "min_s": 10.136,
-      "max_s": 10.136,
+      "median_s": 7.363,
+      "min_s": 7.363,
+      "max_s": 7.363,
       "n": 1
     }
   }

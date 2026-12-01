@@ -1,0 +1,18 @@
+{
+  "pipeline_no_cache": {
+    "app_id": "local-1795911171055",
+    "sql_queries": 26,
+    "queries_reading_cache": 0,
+    "stages": 174,
+    "input_gb": 15.64,
+    "shuffle_write_gb": 2.98
+  },
+  "pipeline_after": {
+    "app_id": "local-1795911136843",
+    "sql_queries": 26,
+    "queries_reading_cache": 20,
+    "stages": 94,
+    "input_gb": 2.38,
+    "shuffle_write_gb": 0.68
+  }
+}

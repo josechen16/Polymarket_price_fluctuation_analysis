@@ -59,6 +59,29 @@ def tag(ax, x, y, w, text):
     ax.text(x + w - 0.12, y + 0.12, text, ha="right", va="bottom", fontsize=7.2, style="italic", color=MUTED, zorder=3)
 
 
+SHUFFLE = "#c2410c"
+
+
+def badge(ax, x, y, label, color=SHUFFLE):
+    ax.add_patch(plt.Circle((x, y), 0.15, fc=color, ec="white", lw=1.0, zorder=6))
+    ax.text(x, y - 0.005, label, ha="center", va="center", fontsize=7.6, weight="bold", color="white", zorder=7)
+
+
+# Shuffle and broadcast boundaries in the recorded pipeline run (reports/stage_boundaries.json, extracted from its final plans).
+BOUNDARIES = [
+    ("1", "Price cleaning: groupBy (market, minute) finds conflicting prices, dropDuplicates; hash(condition_id, price_ts) · spark_pipeline.py:95-97"),
+    ("2", "Trade minutes: groupBy (game, market, minute) · spark_pipeline.py:113"),
+    ("3", "Play intervals: window by (game, event_ts) for tie-breaks, then by game for the next play · joins.py:31-32"),
+    ("4", "As-of join: ONE Exchange by game carries plays and prices (union, then sort + window in the same stage) · joins.py:102"),
+    ("5", "Minute features: join aligned prices to trade minutes by (game, minute) · spark_pipeline.py:149"),
+    ("6", "Gold write: repartition (season, game_month) into one compacted file per partition · spark_pipeline.py:168"),
+    ("7", "Validation: count() → SinglePartition; reference exceptAll; distinct seasons; duplicate-play check"),
+    ("B", "Broadcast, no shuffle: game-market map, game bounds and final scores are sent to every task"),
+]
+JOIN_PLANS = ("Join plans in the benchmark (same rows): window 1 shuffle · sort-merge range 2 (one per side) · "
+              "time-bucketed 3 + explode · broadcast range 0 shuffles, but the whole play table is broadcast (BroadcastExchange)")
+
+
 def main():
     build = json.loads((ROOT / "data/lake/silver/_build_report.json").read_text())
     m = latest_manifest()
@@ -66,9 +89,9 @@ def main():
     plays = sum(build["plays"].values())
     quarantined_games = sum(build["quarantined"].values())
 
-    fig, ax = plt.subplots(figsize=(13.6, 7.3))
+    fig, ax = plt.subplots(figsize=(13.6, 10.75))
     ax.set_xlim(0, 13.6)
-    ax.set_ylim(0, 7.3)
+    ax.set_ylim(-3.45, 7.3)
     ax.axis("off")
 
     # Column headings.
@@ -141,6 +164,25 @@ def main():
     for y in (5.32, 3.87, 2.42):
         arrow(ax, (10.82, y), (11.05, y), color=green)
     ax.text(10.9, 1.62, "readers open only\nmanifest-listed objects", fontsize=7, color=TIERS["use"][1], va="top")
+
+    # Shuffle / stage boundaries: markers on the flow, legend below.
+    badge(ax, 5.42, 5.2, "1"); badge(ax, 5.74, 5.2, "2")       # Spark silver: price cleaning, trade minutes
+    badge(ax, 6.85, 3.0, "3")                                  # plays -> intervals on the way into the join
+    badge(ax, 10.15, 5.72, "4")                                # the join
+    badge(ax, 9.12, 4.78, "5")                                # minute features
+    badge(ax, 9.12, 3.38, "6")                                 # gold write
+    badge(ax, 9.12, 2.56, "7")                                # validation
+    badge(ax, 5.32, 4.78, "B", color=TIERS["silver"][1])       # broadcast of the map
+    ax.text(0.2, -0.12, "Shuffle (stage) boundaries in the recorded pipeline run, from its final physical plans "
+            "(stage_boundaries.json). Each numbered shuffle is an Exchange that ends one stage and starts the next.",
+            fontsize=8.2, weight="bold", color=INK, va="top")
+    for i, (label, text) in enumerate(BOUNDARIES):
+        x, y = 0.35, -0.55 - i * 0.31
+        badge(ax, x, y, label, color=SHUFFLE if label != "B" else TIERS["silver"][1])
+        ax.text(x + 0.25, y, text, fontsize=7.2, color=INK, va="center")
+    ax.text(0.2, -3.0, JOIN_PLANS, fontsize=7.4, color=MUTED, va="top", style="italic")
+    ax.text(0.2, -3.25, "Q1, Q2 and Q3 statistics run in pandas/statsmodels on the gold tables; their Spark work is shuffles 1–7 "
+            "(5 feeds Q2's minute features; 4 feeds the aligned prices used by Q1 and Q3).", fontsize=7.4, color=MUTED, va="top", style="italic")
 
     OUT.mkdir(parents=True, exist_ok=True)
     for ext in ("png", "svg", "pdf"):

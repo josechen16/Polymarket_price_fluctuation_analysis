@@ -20,16 +20,16 @@
   },
   "inputs": {
     "4": {
-      "prices": 12129892,
-      "intervals": 4447568,
-      "games": 9828
+      "prices": 12121224,
+      "intervals": 4445836,
+      "games": 9824
     }
   },
   "correctness": {
     "x4/range_broadcast": {
       "checksum": {
-        "rows": 12129892,
-        "hash_sum": "7647801297397650913277"
+        "rows": 12121224,
+        "hash_sum": "9179974539962420395483"
       },
       "checksum_equal": true
     }
@@ -39,28 +39,28 @@
       "scale": 4,
       "variant": "range_broadcast",
       "rep": 1,
-      "wall_seconds": 199.749,
+      "wall_seconds": 127.918,
       "stages": 4,
       "tasks": 18,
-      "executor_run_ms": 1405857,
+      "executor_run_ms": 995336,
       "shuffle_read_bytes": 0,
       "shuffle_write_bytes": 0,
       "memory_spill_bytes": 0,
       "disk_spill_bytes": 0,
-      "input_bytes": 369257366,
+      "input_bytes": 369069301,
       "slowest_stage_task_ms": {
         "stage": 45,
-        "p50_ms": 171590.0,
-        "p95_ms": 192393.0,
-        "max_ms": 192393.0
+        "p50_ms": 123732.0,
+        "p95_ms": 124046.0,
+        "max_ms": 124046.0
       }
     }
   ],
   "summary": {
     "x4/range_broadcast": {
-      "median_s": 199.749,
-      "min_s": 199.749,
-      "max_s": 199.749,
+      "median_s": 127.918,
+      "min_s": 127.918,
+      "max_s": 127.918,
       "n": 1
     }
   }

@@ -1,0 +1,10 @@
+AdaptiveSparkPlan isFinalPlan=false
++- Project [espn_game_id#4122, condition_id#4123, token_id#4124, price_ts#4125, price#4126, home_price#4127, play_id#4129, sequence_number#4130L, event_ts#4131, period#4132L, clock_remaining#4133, clock_seconds_remaining#4134, game_seconds_elapsed#4135, home_score#4136L, away_score#4137L, home_score_margin#4138L, event_type#4139, (cast((unix_micros(price_ts#4125) - unix_micros(event_ts#4131)) as double) / 1000000.0) AS seconds_since_last_play#4143]
+   +- SortMergeJoin [espn_game_id#4122], [espn_game_id#4128], LeftOuter, ((price_ts#4125 >= event_ts#4131) AND (isnull(next_event_ts#4140) OR (price_ts#4125 < next_event_ts#4140)))
+      :- Sort [espn_game_id#4122 ASC NULLS FIRST], false, 0
+      :  +- Exchange hashpartitioning(espn_game_id#4122, 32), ENSURE_REQUIREMENTS, [plan_id=18924]
+      :     +- FileScan parquet [espn_game_id#4122,condition_id#4123,token_id#4124,price_ts#4125,price#4126,home_price#4127] Batched: true, DataFilters: [], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<project>/data/lake/bench_input..., PartitionFilters: [], PushedFilters: [], ReadSchema: struct<espn_game_id:string,condition_id:string,token_id:string,price_ts:timestamp,price:double,ho...
+      +- Sort [espn_game_id#4128 ASC NULLS FIRST], false, 0
+         +- Exchange hashpartitioning(espn_game_id#4128, 32), ENSURE_REQUIREMENTS, [plan_id=18925]
+            +- Filter (isnotnull(espn_game_id#4128) AND isnotnull(event_ts#4131))
+               +- FileScan parquet [espn_game_id#4128,play_id#4129,sequence_number#4130L,event_ts#4131,period#4132L,clock_remaining#4133,clock_seconds_remaining#4134,game_seconds_elapsed#4135,home_score#4136L,away_score#4137L,home_score_margin#4138L,event_type#4139,next_event_ts#4140] Batched: true, DataFilters: [isnotnull(espn_game_id#4128), isnotnull(event_ts#4131)], Format: Parquet, Location: InMemoryFileIndex(1 paths)[file:<project>/data/lake/bench_input..., PartitionFilters: [], PushedFilters: [IsNotNull(espn_game_id), IsNotNull(event_ts)], ReadSchema: struct<espn_game_id:string,play_id:string,sequence_number:bigint,event_ts:timestamp,period:bigint...
