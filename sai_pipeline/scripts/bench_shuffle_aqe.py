@@ -1,19 +1,3 @@
-"""Shuffle-partition count x adaptive query execution (AQE) for the as-of join. Lectures 10, 13, 14.
-
-    python scripts/bench_shuffle_aqe.py --reps 3
-
-Workload: the 4x trades benchmark input (12.1 M trades x 4.4 M state intervals, from
-data/lake/bench_inputs, built by benchmark_joins.py), on local[8], i.e. 8 cores.
-Grid: spark.sql.shuffle.partitions in {8 (= cores), 24 (~3x cores, the lecture's rule of thumb),
-200 (Spark's default)} x AQE {off, on} x join plan {window (pipeline default), range_smj}.
-Automatic broadcast stays disabled, as in the main benchmark.
-
-For every run: wall time of a full write to the noop sink, plus stage metrics from the Spark REST API
-(tasks, shuffle bytes, spill, task-duration p50/p95/max of the slowest stage). For the first rep of
-each configuration, the plan that actually ran (post-AQE, from the REST SQL endpoint) is saved to
-reports/benchmark/aqe/, so we can see what AQE changed: coalesced shuffle partitions, skew splits,
-join-strategy switches. Results go to reports/benchmark/shuffle_aqe.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -30,7 +14,6 @@ PLANS = ["window", "range_smj"]
 
 
 def final_plan(base, app, group):
-    """The physical plan of the last SQL execution in this job group, as the SQL tab shows it."""
     jobs = {j["jobId"] for j in rest(f"{base}/api/v1/applications/{app}/jobs") if j.get("jobGroup") == group}
     executions = rest(f"{base}/api/v1/applications/{app}/sql?details=true&planDescription=true&offset=0&length=100000")
     mine = [e for e in executions if jobs & set(e.get("successJobIds", []) + e.get("runningJobIds", []) + e.get("failedJobIds", []))]
@@ -39,7 +22,6 @@ def final_plan(base, app, group):
 
 
 def plan_facts(plan: str) -> dict:
-    """Facts from the formatted plan the REST SQL endpoint returns ("== Final Plan ==" when AQE ran)."""
     final = plan.split("== Initial Plan ==")[0]
     args = re.findall(r"^\((\d+)\) (\w+).*?\nArguments: ([^\n]*)", plan, re.MULTILINE | re.DOTALL)
     final_ids = set(re.findall(r"\((\d+)\)", final))
@@ -73,7 +55,6 @@ def main():
             spark.conf.set("spark.sql.shuffle.partitions", str(p))
             spark.conf.set("spark.sql.adaptive.enabled", str(aqe).lower())
 
-        # Correctness first: every configuration must give the same rows.
         reference = None
         for p, aqe, plan in configs:
             configure(p, aqe)
@@ -83,7 +64,7 @@ def main():
             results["correctness"][f"p{p}/aqe_{'on' if aqe else 'off'}/{plan}"] = got
         print("all configurations identical:", reference, flush=True)
 
-        for rep in range(args.reps + 1):              # rep 0 warms up and is not reported
+        for rep in range(args.reps + 1):
             for p, aqe, plan in configs:
                 configure(p, aqe)
                 name = f"p{p}-aqe_{'on' if aqe else 'off'}-{plan}"

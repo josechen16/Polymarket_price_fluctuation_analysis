@@ -1,34 +1,3 @@
-"""File layout and compression experiment for the lake tables. Lectures 6 (file formats) and 10.
-
-    python scripts/bench_layout.py --reps 5
-
-Part 1, partition layout. gold_minute_features from the latest committed run (363,773 rows) is written
-four ways:
-  single_file     one Parquet file, no partitions
-  season          partitionBy(season)                      ->   2 directories
-  season_month    partitionBy(season, game_month)          ->  18 directories (what the pipeline does)
-  season_date     partitionBy(season, game_date)           -> 422 directories (what the proposal said)
-and three queries are timed on each (median of --reps after a warm-up):
-  full_scan   mean |change| by close x late over clean steps (the volatility query; reads every row)
-  one_month   the same, for March 2025 only (partition pruning where the layout allows it)
-  one_game    every row of one game (row-group statistics pushdown only; no layout partitions by game)
-For each query the SQL metrics give the number of files actually read, and the plan shows which
-filters became PartitionFilters (directory pruning) and which became PushedFilters (row-group stats).
-
-Part 2, compression and encoding. silver_market_prices (4.34 M rows) is written as 8 files with
-snappy (Spark's default), zstd, lz4, gzip and no compression, plus snappy with dictionary encoding
-off. Bytes, write time and a full decode of every column are measured. The per-column sizes and
-encodings of the snappy files come from the Parquet footers.
-
-Part 3, row order and Parquet writer version. The same prices written (a) in random order, (b) sorted
-by (condition_id, price_ts), each with the v1 writer (Spark's default: PLAIN timestamps) and the v2
-writer (DELTA_BINARY_PACKED for integers and timestamps), snappy and zstd. Sorting lengthens dictionary
-and RLE runs; delta encoding stores sorted timestamps as small differences.
-
-Everything is written under data/lake/_layout_bench and deleted at the end. Reads are served from the
-OS page cache after the warm-up, so times measure file opening, decoding and planning, not disk.
-Results go to reports/layout_benchmark.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -83,7 +52,6 @@ def main():
     require(not SPACE.exists(), f"{SPACE} exists; delete it first")
     spark = make_spark("nba-layout-bench", "local[8]", 16, ui=True,
                        extra={"spark.ui.port": "4052",
-                              # Keep partition values as strings, so every layout filters the same column types.
                               "spark.sql.sources.partitionColumnTypeInference.enabled": "false"})
     sc = spark.sparkContext
     base, app = sc.uiWebUrl.rstrip("/"), sc.applicationId
@@ -119,7 +87,6 @@ def main():
                 "pushed_filters": "PushedFilters: [" in plan and "PushedFilters: []" not in plan, "scan": scan[:400]}
 
     def column_sizes(path, rows):
-        """Per-column compressed bytes and encodings, from the Parquet footers."""
         columns = defaultdict(lambda: {"compressed_bytes": 0, "uncompressed_bytes": 0, "encodings": set()})
         for f in path.glob("*.parquet"):
             meta = pq.ParquetFile(f).metadata
@@ -140,7 +107,6 @@ def main():
         game = gold.select("espn_game_id").where("season = '2024-25'").orderBy("espn_game_id").first()[0]
         clean = "gap_seconds BETWEEN 50 AND 70 AND NOT is_break AND abs_change IS NOT NULL"
         volatility = lambda d: d.where(clean).groupBy("is_close", "is_late").agg(F.avg("abs_change"), F.count("*"))
-        # March 2025, written so that every layout can use whichever column it is partitioned by.
         march = "game_month = '202503' AND game_date BETWEEN '20250301' AND '20250331'"
         for layout, cols in LAYOUTS.items():
             path = SPACE / layout

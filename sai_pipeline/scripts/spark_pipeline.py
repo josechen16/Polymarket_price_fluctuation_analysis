@@ -1,22 +1,3 @@
-"""Multi-game Spark pipeline: bronze Polymarket + silver ESPN -> validated gold snapshot.
-
-    python scripts/spark_pipeline.py                      # local lake under data/lake
-    python scripts/spark_pipeline.py --storage minio      # s3a://nba-lake on MinIO (see docker-compose.yml)
-
-Tables written under <lake>/runs/<run_id>/ :
-  silver_market_prices/   minute prices for mapped moneyline markets, cleaned, UTC microseconds
-  silver_trade_minutes/   per-market per-minute trade counts and notional (coverage label kept)
-  gold_aligned_prices/    each in-game price + the game state in effect at that moment
-  gold_minute_features/   aligned prices + minute-to-minute price change + game-context flags
-  quarantine/             rows excluded by validation, with a reason column
-  _manifest.json          written last; its presence is what makes the run readable
-
-Validation (all must pass before the manifest is written):
-  * every in-window price is aligned to exactly one state, never a future play
-  * output key (game, price_ts) is unique
-  * the reviewed one-game reference (148 rows, 15 columns) is reproduced exactly
-  * every table is read back from storage and its row count re-checked
-"""
 from __future__ import annotations
 
 import argparse
@@ -39,8 +20,8 @@ REFERENCE_SCHEMA = """condition_id STRING,token_id STRING,price_ts TIMESTAMP,pri
     home_price_proxy DOUBLE,play_id STRING,sequence_number LONG,event_ts TIMESTAMP,period INT,
     clock_remaining STRING,home_score INT,away_score INT,home_score_margin INT,event_type STRING,
     seconds_since_last_play DOUBLE"""
-CLOSE_MARGIN = 5          # |home - away| <= 5 points
-LATE_SECONDS = 5 * 60     # final 5 minutes of regulation, or any overtime
+CLOSE_MARGIN = 5
+LATE_SECONDS = 5 * 60
 REGULATION_SECONDS = 4 * 12 * 60
 
 
@@ -55,7 +36,6 @@ def input_uris(storage: str) -> dict:
 
 
 def nanos_to_ts(column: str):
-    # Integer DIV then timestamp_micros: no floating-point epoch conversion.
     return F.expr(f"timestamp_micros({column} DIV 1000)")
 
 
@@ -71,10 +51,6 @@ def load_silver(spark, uris, seasons: list[str] | None):
 
 
 def clean_prices(spark, uris, mapping: DataFrame, persist=lambda df: df):
-    """Bronze prices -> (valid minute prices for mapped markets, quarantined rows).
-
-    One pass over the raw files: the labelled rows are cached, and both outputs are derived from them, so
-    writing the quarantine no longer rescans and re-filters the raw price files (it took 32 s of the run)."""
     market_seasons = [r.market_season for r in mapping.select("market_season").distinct().collect()]
     paths = [f"{uris['prices']}/prices-{s}.parquet" for s in market_seasons]
     keys = F.broadcast(mapping.select("condition_id", "espn_game_id", "season", "game_date",
@@ -90,7 +66,6 @@ def clean_prices(spark, uris, mapping: DataFrame, persist=lambda df: df):
     rows = labelled.filter(F.col("quarantine_reason").isNull()).select(
         "espn_game_id", "season", "game_date", "condition_id", "token_id", nanos_to_ts("timestamp").alias("price_ts"),
         "price", F.when(F.col("first_outcome_is_home"), F.col("price")).otherwise(1 - F.col("price")).alias("home_price"))
-    # Same key with different values cannot be resolved silently: quarantine the key entirely.
     key = ["condition_id", "price_ts"]
     conflict_keys = persist(rows.groupBy(*key).agg(F.countDistinct("price").alias("_n")).filter("_n > 1").select(*key))
     conflicts = rows.join(conflict_keys, key, "left_semi").withColumn("quarantine_reason", F.lit("conflicting_values"))
@@ -116,7 +91,6 @@ def trade_minutes(spark, uris, mapping: DataFrame):
 
 
 def in_game_window(prices: DataFrame, plays: DataFrame) -> DataFrame:
-    """Keep prices between the first and last recorded play (inclusive) of their own game."""
     bounds = (plays.filter(F.col("event_ts").isNotNull()).groupBy("espn_game_id")
               .agg(F.min("event_ts").alias("_first"), F.max("event_ts").alias("_last")))
     return (prices.join(F.broadcast(bounds), "espn_game_id", "inner")
@@ -141,7 +115,6 @@ def minute_features(aligned: DataFrame, trades: DataFrame, games: DataFrame, map
         .withColumn("is_overtime", F.col("period") > 4)
         .withColumn("is_close", F.col("abs_margin") <= CLOSE_MARGIN)
         .withColumn("is_late", F.col("is_overtime") | (remaining <= LATE_SECONDS))
-        # A state older than 3 minutes is a stoppage/break (timeouts, quarter breaks, halftime).
         .withColumn("is_break", F.col("seconds_since_last_play") > 180)
         .withColumn("margin_bucket", F.when(F.col("abs_margin") <= 3, "0-3").when(F.col("abs_margin") <= 7, "4-7")
                     .when(F.col("abs_margin") <= 12, "8-12").when(F.col("abs_margin") <= 20, "13-20").otherwise("21+"))
@@ -164,7 +137,6 @@ def reference_check(spark, aligned: DataFrame) -> dict:
 def write_table(df: DataFrame, store: Storage, run_id: str, name: str, partition_by=None, files_per_partition=1):
     uri = store.uri("runs", run_id, name)
     if partition_by:
-        # Compact: one file per partition value instead of one per task per partition.
         df = df.repartition(files_per_partition * 8, *partition_by).sortWithinPartitions(*partition_by)
         df.write.mode("errorifexists").partitionBy(*partition_by).parquet(uri)
     else:
@@ -191,7 +163,6 @@ def run(args):
         print(f"Spark UI: {spark.sparkContext.uiWebUrl}", flush=True)
     store = Storage(spark, lake_root(args.storage) + (f"/{args.lake_subdir}" if args.lake_subdir else ""))
     uris = input_uris(args.storage)
-    # --no-cache turns every cache() below into a no-op, so each action recomputes its full lineage.
     persist = (lambda df: df.cache()) if args.cache else (lambda df: df)
     run_id = args.run_id or new_run_id()
     require(not store.exists("runs", run_id), f"run {run_id} already exists; run ids are never reused")
@@ -245,7 +216,6 @@ def run(args):
         timed("write_gold_features", lambda: write_table(with_month(features), store, run_id, "gold_minute_features", partition))
         timed("write_quarantine", lambda: write_table(quarantine, store, run_id, "quarantine"))
 
-        # Read everything back from storage before publishing.
         readback, files, objects = {}, {}, {}
         expected = {"silver_market_prices": counts["clean_minute_prices"], "gold_aligned_prices": counts["aligned_rows"],
                     "gold_minute_features": counts["aligned_rows"], "silver_trade_minutes": counts["trade_minutes"],
@@ -264,7 +234,6 @@ def run(args):
                     "spark_version": spark.version, "master": args.master, "seasons": args.seasons,
                     "cache": args.cache, "shuffle_partitions": args.shuffle_partitions,
                     "counts": counts, "validation": validation, "table_files": files, "timings_seconds": timings,
-                    # Consumers read exactly these objects, never a wildcard over the run prefix.
                     "objects": objects,
                     "elapsed_seconds": round(time.perf_counter() - started, 3),
                     "inputs_sha256": fingerprint([ROOT / "data/lake/silver/game_market_map.parquet",

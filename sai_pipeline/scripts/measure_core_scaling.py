@@ -1,12 +1,3 @@
-"""Cluster-sizing evidence: the full pipeline at different core counts on this laptop.
-
-Runs scripts/spark_pipeline.py with --master local[N] for each N, several reps, in an interleaved order
-(2, 4, 8, 10, 2, 4, ...) so slow drift in machine load does not line up with one core count. Every run publishes
-under data/lake/coretest/runs/, never the real lake. Shuffle partitions stay at the pipeline default (16) so only
-the core count changes. Per-step timings come from each run's manifest. Writes reports/core_scaling.json.
-
-The laptop has 10 cores of two kinds (performance and efficiency), so local[10] also uses the slower cores.
-"""
 from __future__ import annotations
 
 import argparse

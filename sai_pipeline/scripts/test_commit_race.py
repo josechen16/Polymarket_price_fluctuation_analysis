@@ -1,23 +1,3 @@
-"""Race N concurrent publishers committing the same run, with the old and the new commit.
-
-    python scripts/test_commit_race.py --storage local
-    python scripts/test_commit_race.py --storage minio
-
-Lecture 4's concurrency table: on raw S3 a second writer of the same key silently wins ("last write
-wins"); Delta Lake avoids that with an atomic create-if-absent of the log entry. This test checks
-which of the two our commit is.
-
-  check_then_write   the original commit: "does _manifest.json exist?" then a Hadoop create() with
-                     overwrite disabled. Two separate steps, so racing writers can all pass the check.
-  atomic             Storage.commit: one create-if-absent (hard link on local disk, conditional
-                     PUT with If-None-Match: * on MinIO).
-
-Each trial releases N threads at once (a barrier) to commit N different manifests for one fresh run
-id. A correct commit lets exactly one writer succeed, and the surviving manifest is that writer's.
-"Lost acknowledged commits" counts writers that were told they committed but whose manifest is gone:
-the silent last-write-wins failure. Everything happens under <lake>/_commit_race, which is deleted at
-the end, so no reader ever sees these runs. Results are written to reports/commit_race.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -30,7 +10,6 @@ from lake import MANIFEST, ROOT, Storage, lake_root, make_spark, new_run_id, req
 
 
 def check_then_write(store: Storage, run_id: str, manifest: dict):
-    """The commit as it was before November 19: existence check, then create(overwrite=False)."""
     require(not store.exists("runs", run_id, MANIFEST), f"run {run_id} is already committed")
     store.write_text(json.dumps(manifest), "runs", run_id, MANIFEST, overwrite=False)
 
@@ -50,7 +29,7 @@ def trial(store: Storage, method, writers: int) -> dict:
         try:
             method(store, run_id, {"writer": i, "run": run_id})
             outcome[i] = ("committed", time.perf_counter() - t0)
-        except Exception as error:  # noqa: BLE001 - refusals arrive as ValueError or a Java IOException
+        except Exception as error:
             outcome[i] = (type(error).__name__ if not hasattr(error, "java_exception") else
                           error.java_exception.getClass().getSimpleName(), time.perf_counter() - t0)
 
@@ -63,7 +42,7 @@ def trial(store: Storage, method, writers: int) -> dict:
     try:
         survivor = json.loads(store.read_text("runs", run_id, MANIFEST)).get("writer")
         valid_json = True
-    except Exception:  # noqa: BLE001
+    except Exception:
         survivor, valid_json = None, False
     return {"run_id": run_id, "committed": len(winners), "survivor": survivor, "manifest_valid_json": valid_json,
             "lost_acknowledged_commits": len([w for w in winners if w != survivor]),
@@ -103,7 +82,7 @@ def main():
         out.write_text(json.dumps(history, indent=2))
         require(result["methods"]["atomic"]["correct"], "atomic commit FAILED the race test")
     finally:
-        if store.root.endswith("/_commit_race"):      # never delete anything but the race namespace
+        if store.root.endswith("/_commit_race"):
             store.fs.delete(store._Path(store.root), True)
         spark.stop()
 

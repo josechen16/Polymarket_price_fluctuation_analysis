@@ -1,11 +1,3 @@
-"""Plan and I/O diff between the uncached and cached pipeline runs recorded for the Spark UI captures.
-
-    python scripts/plan_diff_caching.py      # writes reports/caching_plan_diff.json
-
-Reads the two event logs named in reports/figures/spark_ui/index.json (pipeline_no_cache, pipeline_after) and counts,
-per application: SQL queries, queries whose physical plan reads a cached table (InMemoryTableScan), stages, the bytes
-read from files and the shuffle bytes written, summed over completed stages.
-"""
 from __future__ import annotations
 
 import json

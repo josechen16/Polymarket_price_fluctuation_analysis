@@ -1,36 +1,3 @@
-"""Streaming replay of finished games with Spark Structured Streaming. Lectures 15-20.
-
-    python scripts/stream_replay.py                    # all variants, about 10-15 minutes
-
-Question: if the volatility features were computed as a stream instead of a batch, would they agree?
-And what do the streaming guarantees (replayable source + checkpoint + idempotent sink) buy?
-
-Input: one week of real in-game minute prices (gold_minute_features of the latest committed local run,
-March 1-7 2025), sorted by event time (price_ts) and cut into files of 100 rows. A file source with
-maxFilesPerTrigger=1 replays them one micro-batch per file, so the stream sees the week in order.
-A last "flush" file with one far-future row (a dummy game, filtered out) advances the watermark so
-every real window is finalized.
-
-Query: per game, 5-minute tumbling event-time windows on price_ts: row count, min and max home price,
-and the number of samples above 0.5 (all exact, so batch and stream can be compared row for row).
-Append output mode with a watermark; a window is emitted once the watermark passes its end.
-The batch reference is the same aggregation over all rows at once.
-
-Variants
-  clean              in-order replay, idempotent sink                      -> must equal batch exactly
-  crash_idempotent   the process is killed inside foreachBatch after batch K's output is written but
-                     before Spark marks the batch done; restarted from the checkpoint. The sink overwrites
-                     output/batch_id=K, so the replayed batch replaces its own partial result -> equal
-  crash_append       same crash, but a naive sink that appends -> batch K's windows appear twice
-  late_short_wm      3% of rows (seeded) are delivered 5 files late (about an hour of event time);
-                     watermark 15 minutes -> late rows are dropped, those windows differ from batch
-  late_long_wm       same late rows, watermark 3 hours -> keeps rows up to 3 h late in event time, at the cost
-                     of more state. "5 files late" is not a fixed event-time delay: across an overnight gap
-                     it can mean the next night, so some rows are still dropped (measured: 63).
-
-Sink output and checkpoints live under data/lake/_stream_bench (deleted at the end).
-Results go to reports/stream_replay.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -65,7 +32,6 @@ def aggregate(df, F):
 
 
 def prepare(spark, F):
-    """Write the replay files (in-order and with late rows) and the batch reference."""
     store = Storage(spark, lake_root("local"))
     run_id = store.latest_committed()
     manifest = store.manifest(run_id)
@@ -74,7 +40,7 @@ def prepare(spark, F):
             .where(F.col("game_date").between(*WEEK)).select("espn_game_id", "price_ts", "home_price")
             .orderBy("price_ts", "espn_game_id").toPandas())
     require(len(rows) > 1000, f"only {len(rows)} rows in {WEEK}")
-    rows["price_ts"] = rows["price_ts"].dt.tz_localize("UTC")     # session time zone is UTC; mark it explicitly
+    rows["price_ts"] = rows["price_ts"].dt.tz_localize("UTC")
     rows["seq"] = range(len(rows))
     rows["file"] = rows["seq"] // ROWS_PER_FILE
     late = rows.sample(frac=LATE_FRACTION, random_state=7).index
@@ -89,11 +55,10 @@ def prepare(spark, F):
         for i in range(n_files):
             part = frame[frame["file"] == i][["espn_game_id", "price_ts", "home_price"]]
             part.to_parquet(folder / f"f{i:05d}.parquet", index=False, coerce_timestamps="us")
-            os.utime(folder / f"f{i:05d}.parquet", (1_700_000_000 + i, 1_700_000_000 + i))   # file source orders by mtime
+            os.utime(folder / f"f{i:05d}.parquet", (1_700_000_000 + i, 1_700_000_000 + i))
         part = __import__("pandas").DataFrame([flush])
         part.to_parquet(folder / f"f{n_files:05d}.parquet", index=False, coerce_timestamps="us")
         os.utime(folder / f"f{n_files:05d}.parquet", (1_700_000_000 + n_files, 1_700_000_000 + n_files))
-    # The reference is the same aggregation as a batch over the same files.
     reference = aggregate(spark.read.schema(SCHEMA()).parquet(local_uri(SPACE / "input" / "in_order"))
                           .where(F.col("espn_game_id") != "__flush__"), F)
     reference.write.parquet(local_uri(SPACE / "reference"))
@@ -105,7 +70,6 @@ def prepare(spark, F):
 
 
 def stream(args):
-    """One streaming run (a subprocess, so a crash really kills the driver)."""
     from pyspark.sql import functions as F
     spark = make_spark("stream-replay", "local[4]", 4)
     source = (spark.readStream.schema(SCHEMA()).option("maxFilesPerTrigger", 1)
@@ -118,12 +82,12 @@ def stream(args):
         batch = batch.where(F.col("espn_game_id") != "__flush__")
         target = local_uri(out / f"batch_id={batch_id}")
         if args.sink == "idempotent":
-            batch.write.mode("overwrite").parquet(target)        # a replayed batch replaces its own output
+            batch.write.mode("overwrite").parquet(target)
         else:
-            batch.write.mode("append").parquet(local_uri(out / "appended"))  # naive: a replay adds rows again
+            batch.write.mode("append").parquet(local_uri(out / "appended"))
         if args.crash_after is not None and batch_id == args.crash_after and not marker.exists():
             marker.write_text(str(batch_id))
-            os._exit(1)                                          # killed after writing, before Spark marks the batch done
+            os._exit(1)
 
     query = (windows.writeStream.outputMode("append").foreachBatch(sink)
              .option("checkpointLocation", local_uri(SPACE / args.variant / "checkpoint"))
@@ -159,7 +123,6 @@ def compare(spark, variant, F):
     ref = spark.read.parquet(local_uri(SPACE / "reference"))
     missing, extra = ref.exceptAll(got), got.exceptAll(ref)
     dup = got.groupBy("espn_game_id", "window_start").count().where("count > 1").count()
-    # Windows present in both but with different values (late rows dropped from them).
     keys = ["espn_game_id", "window_start"]
     changed = missing.join(extra, keys, "inner").count()
     return {"reference_windows": ref.count(), "output_windows": got.count(), "missing_rows": missing.count(),

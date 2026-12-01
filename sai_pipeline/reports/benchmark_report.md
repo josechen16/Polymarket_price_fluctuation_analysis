@@ -42,7 +42,7 @@ Every variant passed at every scale for both workloads, including the 8× broadc
 
 **Input snapshot.** The benchmark inputs were built before the November 19 play-clock fix. The 9 games whose ESPN play clock was a day late (see `data_funnel.md`) therefore have intervals but no in-game prices here; the current run has 363,773 price rows instead of 362,538. A 0.3% change in rows cannot reverse a ranking whose closest gap is 7%.
 
-**Rerun on corrected inputs (November 26), valid at 1× only.** The benchmark was rerun on inputs rebuilt from the corrected silver tables, with the same settings (`results_postfix_*.json`, `tables_postfix.md`, `logs/bench3_*.log`).
+**Rerun on corrected inputs (November 26), valid at 1× only.** The benchmark was rerun on inputs rebuilt from the corrected silver tables, with the same settings.
 
 | 1×, median seconds | prices: sort-merge | prices: window | trades: sort-merge | trades: window |
 |---|---:|---:|---:|---:|
@@ -148,7 +148,7 @@ No variant spilled to disk in any completed run.
    - **It explains broadcast:** its times are close to broadcast's on prices and 2–3× faster on trades, so most of broadcast's penalty is the hash probe, and its out-of-memory failure is the broadcast itself. Shuffle hash finished at 8× trades in 259 s.
    - **A second session moved the 8× ordering.** It reproduced the 1× and 4× orderings of sort-merge and window on both workloads, but at 8× window led on prices (7.8 s vs. 10.3 s) and sort-merge led on trades (32.2 s vs. 48.6 s). Treat the two as tied at 8×; the density effect in finding 3 is supported at 1× and 4×.
 
-**Change from the one-season run** (2024–25 only; archived in `reports/benchmark/one_season_2024-25/`).
+**Change from the one-season run** (2024–25 only).
 
 | Workload | One season, 8× (median s) | Two seasons, 8× (median s) |
 |---|---|---|

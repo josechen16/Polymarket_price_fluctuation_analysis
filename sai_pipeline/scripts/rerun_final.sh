@@ -1,12 +1,4 @@
 #!/bin/sh
-# Final rerun on the November 28 snapshot (play-clock repairs in build_silver.py): every benchmark number and
-# Spark UI screenshot then comes from the same silver data as the committed run 20261128T223758Z-f8077f.
-#   1. join benchmark: inputs rebuilt from current silver (the Nov 26 inputs are kept as bench_inputs_20261126),
-#      same settings as the clean Nov 27 run (rerun_benchmark_clean.sh); results saved as results_final_*,
-#      plan_final_*, tables_final.md, join_scaling_final.png; the published files are restored afterwards.
-#   2. Spark UI captures, raw size and core scaling (capture_ui_runs.sh) with fresh event logs (the Nov 27 logs
-#      are kept as data/spark-events_20261127), then the stage-boundary extraction on the new pipeline run.
-# Machine load is sampled every 30 s into logs/final_load.log. About 90 minutes.
 set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python

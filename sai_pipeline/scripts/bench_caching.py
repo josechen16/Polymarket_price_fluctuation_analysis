@@ -1,15 +1,3 @@
-"""What does caching buy the pipeline? Lecture 14; the proposal promised a before/after comparison.
-
-    python scripts/bench_caching.py --reps 3
-
-Runs the full two-season pipeline (local disk, window join) alternately with its cache() calls on
-and off (spark_pipeline.py --no-cache), --reps times each, after one discarded warm-up run. Every run
-publishes under <lake>/_cache_bench/runs/ (never visible to real consumers), and that namespace is
-deleted at the end. Wall time and the per-step timings come from each run's committed manifest. The
-pipeline runs several actions over the same DataFrames (counts, validation, writes), so without
-caching each action recomputes the lineage from the raw Parquet. Results go to
-reports/caching_benchmark.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -61,7 +49,7 @@ def main():
         (ROOT / "reports/caching_benchmark.json").write_text(json.dumps(result, indent=2))
         print(json.dumps(summary, indent=2))
     finally:
-        if space.name == NAMESPACE:            # never delete anything but the benchmark namespace
+        if space.name == NAMESPACE:
             shutil.rmtree(space, ignore_errors=True)
 
 

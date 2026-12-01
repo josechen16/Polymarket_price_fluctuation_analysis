@@ -1,19 +1,3 @@
-"""Point-in-time ("as-of") joins of market prices to the game state in effect at each price.
-
-Every strategy answers the same question: for each sampled price, which play was the most
-recent one at or before the price timestamp in the same game? All three must return
-identical rows; benchmark_joins.py verifies that before timing them.
-
-  range     equi-join on game id plus a range predicate on [event_ts, next_event_ts).
-            Without broadcast this is a sort-merge join whose per-game work is
-            (#prices x #intervals): the bottleneck predicted in the proposal.
-  bucketed  each state interval is exploded into every fixed-width time bucket it overlaps
-            (including the bucket of its exclusive end boundary's predecessor), prices get
-            their single bucket, and the join is on (game id, bucket) plus the exact same
-            range predicate. Candidates shrink from a whole game to ~one bucket.
-  window    union prices and states, sort once per game, and carry the last state forward
-            with last(..., ignorenulls). No range join at all; one shuffle by game id.
-"""
 from __future__ import annotations
 
 from pyspark.sql import DataFrame, Window, functions as F
@@ -26,8 +10,6 @@ STRATEGIES = ("range", "bucketed", "window")
 
 
 def state_intervals(plays: DataFrame) -> DataFrame:
-    """One row per distinct event timestamp per game (highest sequence wins ties),
-    valid on [event_ts, next_event_ts). The last interval per game is open-ended."""
     tied = Window.partitionBy("espn_game_id", "event_ts").orderBy(F.col("sequence_number").desc())
     ordered = Window.partitionBy("espn_game_id").orderBy("event_ts")
     return (plays.filter(F.col("event_ts").isNotNull())
@@ -46,14 +28,11 @@ def _c(alias: str, name: str):
 
 
 def _in_interval():
-    """Exact point-in-time predicate shared by the range and bucketed joins (aliases p, s)."""
     return ((_c("p", "price_ts") >= _c("s", "event_ts"))
             & (_c("s", "next_event_ts").isNull() | (_c("p", "price_ts") < _c("s", "next_event_ts"))))
 
 
 def _project():
-    # Alias-qualified names: prices and intervals often share lineage (both derive from plays),
-    # so DataFrame-bound column references would be ambiguous to Spark's analyzer.
     return [*[_c("p", c) for c in PRICE_COLUMNS], *[_c("s", c) for c in STATE_COLUMNS]]
 
 
@@ -65,16 +44,7 @@ def range_join(prices: DataFrame, intervals: DataFrame) -> DataFrame:
 
 def bucketed_join(prices: DataFrame, intervals: DataFrame, bucket_seconds: int = 60) -> DataFrame:
     width = bucket_seconds * 1_000_000
-    # Spark evaluates this division in double precision. That is safe here: epoch microseconds
-    # (~1.7e15) are below 2**53, so they convert without loss, and a correctly rounded quotient
-    # errs by at most half an ulp (~1.9e-9 buckets at 60 s; ~1.2e-7 at 1 s), several times smaller
-    # than the 1-microsecond end-boundary margin of 1/width buckets (1.7e-8 at 60 s; 1e-6 at 1 s).
-    # test_joins.py checks the microsecond-before-boundary cases at 1 s, 60 s and 3600 s.
     bucket = lambda ts: F.floor(F.unix_micros(ts) / F.lit(width)).cast("long")
-    # The interval [start, end) overlaps buckets floor(start) .. floor(end - 1 microsecond).
-    # The open-ended last interval of a game must reach that game's last price bucket, or a price
-    # sampled after the final play would find no candidate (test_joins: other_game at 1 s buckets).
-    # The per-game maximum is a tiny aggregate (one row per game), broadcast explicitly.
     last_price = F.broadcast(prices.groupBy("espn_game_id")
                              .agg(F.max(bucket(F.col("price_ts"))).alias("_last_price_bucket")))
     start_bucket = bucket(F.col("event_ts"))
@@ -98,7 +68,6 @@ def window_join(prices: DataFrame, intervals: DataFrame) -> DataFrame:
                               *[F.lit(None).cast(prices.schema[c].dataType).alias(c) for c in price_only])
     priced = prices.select("espn_game_id", F.col("price_ts").alias("_ts"), F.lit(1).alias("_kind"),
                            F.lit(None).cast(state_type).alias("_state"), *price_only)
-    # States sort before prices at equal timestamps, so a price exactly at an event sees that event.
     carry = (Window.partitionBy("espn_game_id").orderBy("_ts", "_kind")
              .rowsBetween(Window.unboundedPreceding, Window.currentRow))
     filled = (states.unionByName(priced)

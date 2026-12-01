@@ -1,10 +1,3 @@
-"""Data funnel for the final report: how many games, markets, price rows and trades survive each step.
-
-    python scripts/data_funnel.py      # writes reports/data_funnel.md and reports/data_funnel.csv
-
-Bronze counts come from the raw Polymarket files, silver counts from the reviewed mapping and the
-ESPN tables, gold counts from the latest committed run (reading only the objects its manifest lists).
-"""
 from __future__ import annotations
 
 import json
@@ -32,7 +25,6 @@ def gold(con, manifest: dict, table: str) -> str:
 
 
 def by_season(con, sql: str) -> dict:
-    """Run a query returning (season, n) and return {season: n} for the two seasons."""
     out = {s: 0 for s in SEASONS}
     for season, n in con.execute(sql).fetchall():
         if season in out:
@@ -58,7 +50,6 @@ def main():
         total = sum(v for v in values.values() if v is not None) if all(v is not None for v in values.values()) else None
         rows.append({"group": group, "step": step, **values, "total": total, "note": note})
 
-    # Games.
     add("Games", "ESPN final games (regular season, play-in, playoffs)",
         by_season(con, "select season, count(*) from games group by 1"))
     for reason, label, note in [
@@ -70,7 +61,6 @@ def main():
         add("Games", label, {s: -int((part["season"] == s).sum()) for s in SEASONS}, note)
     add("Games", "**Mapped to one market, winner verified**",
         by_season(con, "select season, count(*) from map where winner_verified group by 1"))
-    # Mapped games with no price inside their recorded play window. Diagnose rather than assume the reason.
     con.execute("""create view missing as
         select m.season, m.espn_game_id,
                epoch(min(p.wallclock_utc)) - epoch(any_value(g.scheduled_utc)) as first_play_after_tip_s
@@ -100,7 +90,6 @@ def main():
         by_season(con, "select season, count(*) from map where trades_coverage = 'complete' group by 1"),
         "publisher caps trades for busy markets")
 
-    # Markets.
     add("Markets", "All Polymarket NBA markets in the dataset (every type)",
         by_season(con, "select season, count(*) from markets group by 1"), "props, spreads, totals, futures, …")
     add("Markets", "Labelled game moneylines",
@@ -113,7 +102,6 @@ def main():
     add("Markets", "  of which chosen over a duplicate by ≥10× volume",
         by_season(con, "select market_season, count(*) from map where resolution like 'dominant%' group by 1"))
 
-    # Price rows.
     files = {s: RAW / f"prices/prices-{s}.parquet" for s in SEASONS}
     add("Price rows", "All price rows (all markets, minute + hourly)",
         {s: con.execute(f"select count(*) from '{f}'").fetchone()[0] for s, f in files.items()})
@@ -131,7 +119,6 @@ def main():
                           where gap_seconds between 50 and 70 and not is_break and abs_change is not null group by 1"""),
         "the volatility sample")
 
-    # Trades and plays.
     tfiles = {s: RAW / f"trades/trades-{s}.parquet" for s in SEASONS}
     add("Trades", "All trades",
         {s: con.execute(f"select count(*) from '{f}'").fetchone()[0] for s, f in tfiles.items()})

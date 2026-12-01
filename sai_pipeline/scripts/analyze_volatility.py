@@ -1,18 +1,3 @@
-"""Close-game and late-game market volatility, read from a COMMITTED gold snapshot only.
-
-    python scripts/analyze_volatility.py               # latest committed local run
-    python scripts/analyze_volatility.py --run-id <id>
-
-Question (proposal, "Market Activity and Volatility"): how does game competitiveness relate to
-minute-to-minute movement in the market-implied home win probability, especially late in games?
-
-Measure: |Δ home_price| between consecutive sampled prices of the same market, in percentage
-points, restricted to "clean" steps: 50-70 s apart (one sampling step) and not during a break
-(state age <= 180 s). Uncertainty: 95% intervals from a game-clustered bootstrap (games are
-resampled, so correlated minutes within one game are not treated as independent).
-This is descriptive. It does not identify causal effects of game state on prices, and the
-minute sampling cannot resolve how fast prices react within a minute.
-"""
 from __future__ import annotations
 
 import argparse
@@ -36,7 +21,6 @@ def committed_run(run_id: str | None) -> tuple[str, dict]:
     manifests = {p.parent.name: json.loads(p.read_text()) for p in (LAKE / "runs").glob("*/_manifest.json")}
     if not manifests:
         raise SystemExit("no committed runs; run scripts/spark_pipeline.py first")
-    # Latest = most recent commit time recorded in the manifest (run-id spelling is not an order).
     run_id = run_id or max(manifests, key=lambda r: manifests[r]["committed_at_utc"])
     manifest = LAKE / "runs" / run_id / "_manifest.json"
     if not manifest.exists():
@@ -45,14 +29,12 @@ def committed_run(run_id: str | None) -> tuple[str, dict]:
 
 
 def read_table(manifest: dict, table: str) -> pd.DataFrame:
-    """Read exactly the objects the manifest lists for `table`; fail if any is missing or resized."""
     parts = []
     for obj in manifest["objects"][table]:
         path = LAKE / obj["key"]
         if not path.exists() or path.stat().st_size != obj["bytes"]:
             raise SystemExit(f"{obj['key']} is missing or differs from the manifest; refusing to read")
         part = pd.read_parquet(path)
-        # Restore hive partition columns encoded in the object key (e.g. season=2024-25/game_month=202410).
         for segment in obj["key"].split("/"):
             if "=" in segment:
                 key, value = segment.split("=", 1)
@@ -62,7 +44,6 @@ def read_table(manifest: dict, table: str) -> pd.DataFrame:
 
 
 def clustered_ci(df: pd.DataFrame, value: str, reps: int = 1000) -> tuple[float, float, float]:
-    """Mean of `value` and a 95% game-clustered bootstrap interval."""
     per_game = df.groupby("espn_game_id")[value].agg(["sum", "count"])
     sums, counts = per_game["sum"].to_numpy(), per_game["count"].to_numpy()
     if len(sums) < 2:
@@ -102,12 +83,12 @@ def main():
 
     by_margin_phase = summarize(clean, ["phase", "margin_bucket"])
     by_close_late = summarize(clean, ["is_close", "is_late"])
-    by_season = summarize(clean, ["season", "is_close", "is_late"])  # replication check across seasons
+    by_season = summarize(clean, ["season", "is_close", "is_late"])
     by_uncertainty = summarize(clean, ["uncertainty", "is_close"])
     by_time = summarize(clean[~clean["is_overtime"]], ["minutes_left_bin", "is_close"])
     rv = summarize(clean, ["is_close", "is_late"], value="sq_pp")
     complete = clean[clean["trades_coverage"] == "complete"].copy()
-    complete["trades"] = complete["trades"].fillna(0)  # no trade rows in that minute = zero trades
+    complete["trades"] = complete["trades"].fillna(0)
     trades = summarize(complete, ["is_close", "is_late"], value="trades") if len(complete) else pd.DataFrame()
 
     for name, table in {"by_margin_phase": by_margin_phase, "by_close_late": by_close_late,
@@ -116,7 +97,6 @@ def main():
                         "squared_change_by_close_late": rv, "trades_by_close_late_complete_only": trades}.items():
         table.round(4).to_csv(OUT / f"{name}.csv", index=False)
 
-    # ---- figures ---------------------------------------------------------------------------
     plt.rcParams.update({"figure.dpi": 140, "font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
     fig, ax = plt.subplots(figsize=(7, 3.6))
     colors = {"earlier": "#7a8ca3", "last 5 min reg.": "#d9822b", "OT": "#b5403a"}
@@ -155,7 +135,6 @@ def main():
     fig.savefig(OUT / "volatility_heatmap.png")
     plt.close(fig)
 
-    # Example trajectory: the reference game and the game with the most lead changes (sign flips).
     late_changes = (df.sort_values("price_ts").groupby("espn_game_id")["home_score_margin"]
                     .apply(lambda m: int((np.sign(m).diff().abs() > 0).sum())))
     example = late_changes.idxmax()

@@ -1,14 +1,3 @@
-"""Independent checks of I Chuan's Q1 (momentum) and Q3 (price settling) results, rebuilt on our
-lake so they can be compared with the partner's numbers.
-
-    git clone https://github.com/josechen16/Polymarket_price_fluctuation_analysis partner/Polymarket_price_fluctuation_analysis
-    .venv/bin/python scripts/review_partner.py
-
-1. Mapping: the partner's ESPN->market map vs ours (coverage, market choice, home direction).
-2. Q3: rebuild the "isolated scoring event" sample and split it by what follows the event.
-3. Q1: re-fit the run regression with the net margin change over the same price window.
-Writes reports/partner_review/*.csv.
-"""
 from __future__ import annotations
 
 import sys
@@ -20,7 +9,7 @@ import pandas as pd
 import statsmodels.formula.api as smf
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from analyze_volatility import committed_run, read_table  # noqa: E402
+from analyze_volatility import committed_run, read_table
 
 ROOT = Path(__file__).resolve().parents[1]
 PARTNER = ROOT / "partner/Polymarket_price_fluctuation_analysis/results/full_season"
@@ -73,7 +62,7 @@ def check_q3(p: pd.DataFrame):
     g = read_table(manifest, "gold_minute_features")[["espn_game_id", "price_ts", "home_price"]]
     g["espn_game_id"] = g["espn_game_id"].astype(str)
     g["m"] = g["price_ts"].dt.floor("min")
-    price = g.sort_values("price_ts").groupby(["espn_game_id", "m"]).last()["home_price"]   # partner's bucket rule: last price in the minute
+    price = g.sort_values("price_ts").groupby(["espn_game_id", "m"]).last()["home_price"]
     timeouts = p[p["event_type"].str.contains("Timeout", case=False, na=False)][["espn_game_id", "wallclock_utc"]]
     s = p[p["scoring_play"]].copy()
     grp = s.groupby("espn_game_id")
@@ -88,7 +77,7 @@ def check_q3(p: pd.DataFrame):
         s[f"p{k}"] = price.reindex(pd.MultiIndex.from_arrays([s["espn_game_id"], s["m"] + pd.Timedelta(minutes=k)])).values
     s = s.dropna(subset=["p-1", "p1", "p2", "p3"])
     s["move_1_2"], s["move_2_3"] = (s["p2"] - s["p1"]).abs() * 100, (s["p3"] - s["p2"]).abs() * 100
-    iso = s[s["gap"].between(301, 3600)].copy()               # partner's definition: next score 5-60 min later
+    iso = s[s["gap"].between(301, 3600)].copy()
     iso["next_in_new_period"] = iso["next_period"] != iso["period"]
     t = timeouts.merge(iso[["espn_game_id", "play_id", "wallclock_utc"]], on="espn_game_id", suffixes=("_t", ""))
     t = t[(t["wallclock_utc_t"] > t["wallclock_utc"]) & (t["wallclock_utc_t"] <= t["wallclock_utc"] + pd.Timedelta(minutes=3))]
@@ -118,7 +107,7 @@ def check_q1(p: pd.DataFrame):
     r = r[r["espn_game_id"].isin(set(q["espn_game_id"]))].copy()
     r["rid"] = np.arange(len(r))
 
-    def margin_at(t, name):   # score at the end of the price's minute bucket
+    def margin_at(t, name):
         a = r[["rid", "espn_game_id"]].assign(t=t).sort_values("t")
         b = q[["espn_game_id", "wallclock_utc", "home_score_margin"]].rename(columns={"wallclock_utc": "t"})
         return pd.merge_asof(a, b, on="t", by="espn_game_id").set_index("rid")["home_score_margin"].rename(name)

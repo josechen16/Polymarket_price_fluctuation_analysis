@@ -1,12 +1,3 @@
-"""Edge-case tests for the three as-of join strategies (no project data needed).
-
-    python scripts/test_joins.py
-
-Cases: equal-timestamp ties (highest sequence wins), price exactly at an event boundary,
-price before the first play, cross-game isolation, long breaks (an interval spanning many
-buckets), a price exactly at the last play (open-ended interval), and a price in a game with
-no plays. Every strategy must return exactly the expected state for every price.
-"""
 from __future__ import annotations
 
 from pyspark.sql import functions as F
@@ -25,7 +16,7 @@ PLAYS = [
     ("A", "a5", 5, "2024-01-01T00:21:59.999999Z", 2, "11:00", 660.0, 780.0, 2, 3, -1, "score"),
     ("B", "b1", 1, "2024-01-01T00:00:10Z", 1, "12:00", 720.0, 0.0, 0, 0, 0, "start"),
 ]
-PRICES = [  # token_id names the case; expected play_id (None = no state)
+PRICES = [
     ("A", "before_first", "2024-01-01T00:00:09Z", None),
     ("A", "at_first", "2024-01-01T00:00:10Z", "a1"),
     ("A", "tie_boundary", "2024-01-01T00:00:20Z", "a3"),

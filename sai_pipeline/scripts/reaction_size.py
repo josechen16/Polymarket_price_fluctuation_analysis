@@ -1,35 +1,3 @@
-"""Are in-game price moves the right size? A fair win-probability model and a martingale test.
-
-    python scripts/reaction_size.py                    # latest committed local run
-
-Reads gold_minute_features from a committed run only (manifest objects, sizes checked).
-
-1. Fair win-probability model. A logistic model of P(home wins) from the game state alone, given the
-   game's strength prior p0 = its first in-game home price (fixed before anything below changes):
-       logit P = a + b1*L0 + b2*L0*s + b3*m/sqrt(tau+1) + b4*m + b5*overtime
-   L0 = logit(p0); tau = minutes left (regulation, or in the overtime period); s = tau/48; m = home margin.
-   Cross-fitted by season: the model used for 2025-26 minutes is fitted on 2024-25 games, and vice versa,
-   so no game is scored by a model that saw its outcome.
-   Checks: out-of-sample log loss and Brier score of the model vs. the market price, and calibration by decile.
-
-2. Reaction size. On clean one-minute steps (50-70 s apart, no break), regress the market's change
-   Δmarket on the model's change Δfair over the same minute (OLS, game-clustered SE). A slope of 1 means
-   the market moved as much as the model says it should; below 1, less; above 1, more. Reported for all
-   clean minutes, minutes with a score change, and the close × late cells.
-
-3. Martingale test (model-free). If the price is an efficient probability, its future changes cannot be
-   predicted from its past ones: E[p(t+k) - p(t) | Δp(t)] = 0. Regress the next k minutes' change
-   (k = 1, 3, 5, over consecutive clean steps) on this minute's change. Negative = moves partly reverse
-   (over-reaction, or bid-ask bounce); positive = moves continue (under-reaction).
-
-5. Impulse response. Cumulative market change 0-5 minutes after a scoring minute, on the model's change.
-
-4. Gap test. Does fair - market predict the market's next 1 and 5 minutes? If the market under-reacted to
-   information the model captures, the gap would close (positive slope, up to 1).
-
-Descriptive: neither test randomizes anything, and a misspecified fair model biases its slope.
-Outputs: reports/reaction/reaction.json, reports/reaction/*.png.
-"""
 from __future__ import annotations
 
 import argparse
@@ -106,7 +74,6 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     result = {"run_id": run_id, "rows": len(df), "games": int(df["espn_game_id"].nunique()), "formula": FORMULA}
 
-    # 1. Fair model, cross-fitted by season.
     seasons = sorted(df["season"].unique())
     require_two = len(seasons) == 2
     assert require_two, seasons
@@ -130,7 +97,6 @@ def main():
     result["calibration_market"] = [{"bin": str(i), **{k: round(float(v), 4) for k, v in r.items()}} for i, r in calib.iterrows()]
     result["calibration_model"] = [{"bin": str(i), **{k: round(float(v), 4) for k, v in r.items()}} for i, r in mcalib.iterrows()]
 
-    # 2. Reaction size on clean one-minute steps.
     g = df.groupby("espn_game_id", sort=False)
     df["d_market"] = 100 * (df["home_price"] - g["home_price"].shift(1))
     df["d_fair"] = 100 * (df["fair"] - g["fair"].shift(1))
@@ -155,7 +121,6 @@ def main():
     result["reaction_slope"] = reaction
     result["clean_minutes"] = len(clean)
 
-    # 3. Martingale test: next k clean minutes' change on this minute's change.
     martingale = {}
     for k in (1, 3, 5):
         fut = g["home_price"].shift(-k)
@@ -172,9 +137,6 @@ def main():
                                "close_late": coef(ols(f"fwd{k} ~ d_market", sample[sample["close"] & sample["late"]]), "d_market")}
     result["martingale"] = martingale
 
-    # 4. Does the model's disagreement with the market predict the market's next moves? If the market
-    #    under-reacted relative to a correct model, the gap (fair - market) would close: slope near 1 over time.
-    #    Reverse regression bounds the errors-in-variables attenuation of the slope in section 2.
     gap = {}
     df["gap"] = 100 * (df["fair"] - df["home_price"])
     for k in (1, 5):
@@ -186,10 +148,6 @@ def main():
     gap["sd_pp_score_change"] = {c: round(float(clean.loc[clean["d_margin"] != 0, c].std()), 2) for c in ("d_fair", "d_market")}
     result["gap_test"] = gap
 
-    # 5. Impulse response: cumulative market change from the start of a scoring minute to k minutes after it,
-    #    regressed on that minute's model change. Rising toward 1 = a delayed but full reaction; flat below 1 =
-    #    the model overstates the move (or a lasting under-reaction). Also: does the model's change still predict
-    #    the next k minutes once the market's own change is controlled (noise reversion vs. delayed reaction)?
     impulse = {}
     start = g["home_price"].shift(1)
     for k in (0, 1, 2, 3, 5):
@@ -205,7 +163,6 @@ def main():
                 impulse[f"k{k}_next_on_d_fair_given_d_market"] = {"d_fair": coef(both, "d_fair"), "d_market": coef(both, "d_market")}
     result["impulse_response_score_change"] = impulse
 
-    # Figures: calibration, and binned Δmarket vs Δfair on score-change minutes.
     fig, axes = plt.subplots(1, 2, figsize=(11, 4.6))
     ax = axes[0]
     ax.plot([0, 1], [0, 1], color="#999", lw=1, ls="--")

@@ -1,31 +1,3 @@
-"""Benchmark the as-of join strategies on identical inputs, after proving identical outputs.
-
-    python scripts/benchmark_joins.py --workload prices --scales 1 4 8 --reps 3
-    python scripts/benchmark_joins.py --workload trades --scales 1 4 8 --reps 3
-
-Workloads:
-  prices  in-game minute price samples (~137 per game, uniform across games)
-  trades  individual in-game trades (median ~470 per game, max ~2,550: denser and skewed)
-Inputs are the in-game rows and state intervals of every mapped game, prepared
-once per scale factor and written to Parquet so every timed run starts from the same files.
-Scale factor k > 1 replicates every game k times under synthetic game ids ("<id>~r<i>");
-it is a synthetic scale-up of real games, not more real data.
-
-Variants (broadcast joins are disabled except where named, to model state tables that do not fit
-in executor memory):
-  range_smj        game-id sort-merge join + range predicate   (baseline, predicted bottleneck)
-  range_broadcast  same predicate, state intervals broadcast    (the original one-game plan)
-  range_shj        same predicate, shuffle hash join: both sides shuffled by game, intervals hashed
-                   per partition instead of sorted (hint "shuffle_hash"; added Nov 20)
-  bucketed         (game, 60 s bucket) sort-merge join + exact range predicate
-  window           union + per-game sort + last(ignorenulls)   (no range join)
-
-Correctness gate: at each scale, every variant's output must match range_smj exactly
-(bidirectional exceptAll at scale 1, order-independent full-row hash checksum + count above).
-Timed action: a full write to Spark's "noop" sink, so all rows are computed but none stored.
-Metrics: wall time, plus per-job stage metrics from the Spark REST API (shuffle read/write,
-spill, executor run time, task-duration p50/p95/max as a skew indicator).
-"""
 from __future__ import annotations
 
 import argparse
@@ -44,11 +16,10 @@ SILVER = ROOT / "data/lake/silver"
 BENCH = ROOT / "data/lake/bench_inputs"
 OUT = ROOT / "reports/benchmark"
 VARIANTS = ["range_smj", "range_broadcast", "bucketed", "window", "range_shj"]
-MAIN_VARIANTS = VARIANTS[:4]   # the published benchmark; --results-name keeps a side run separate
+MAIN_VARIANTS = VARIANTS[:4]
 
 
 def trade_rows(spark, mapping):
-    """In-game individual trades, oriented to P(home) like prices (a trade of either token)."""
     paths = [str(ROOT / f"data/raw/polymarket/data/trades/trades-{s}.parquet")
              for s in [r.market_season for r in mapping.select("market_season").distinct().collect()]]
     keys = F.broadcast(mapping.select("condition_id", "espn_game_id", "first_token_id", "first_outcome_is_home"))
@@ -83,7 +54,7 @@ def prepare_inputs(spark, scales, workload):
             rename(base_prices).repartition(16).write.mode("overwrite").parquet(str(target / "prices"))
             rename(base_intervals).repartition(16).write.mode("overwrite").parquet(str(target / "intervals"))
             (target / "_READY").write_text("ok")
-        p = spark.read.parquet(str(target / "prices"))  # "prices" = the left side (prices or trades)
+        p = spark.read.parquet(str(target / "prices"))
         i = spark.read.parquet(str(target / "intervals"))
         sizes[k] = {"prices": p.count(), "intervals": i.count(), "games": p.select("espn_game_id").distinct().count()}
     return sizes
@@ -112,7 +83,6 @@ def rest(url):
 
 
 def stage_metrics(base, app, group):
-    # The REST API is fed by an asynchronous listener; wait until the group's jobs are complete.
     for _ in range(50):
         jobs = [j for j in rest(f"{base}/api/v1/applications/{app}/jobs") if j.get("jobGroup") == group]
         if jobs and all(j["status"] in {"SUCCEEDED", "FAILED"} for j in jobs):
@@ -124,7 +94,7 @@ def stage_metrics(base, app, group):
     for stage_id in sorted({s for j in jobs for s in j["stageIds"]}):
         for attempt in rest(f"{base}/api/v1/applications/{app}/stages/{stage_id}"):
             if attempt["status"] != "COMPLETE":
-                continue  # skipped stages (reused shuffle output) did no work
+                continue
             totals["stages"] += 1
             totals["tasks"] += attempt["numTasks"]
             totals["executor_run_ms"] += attempt["executorRunTime"]
@@ -178,7 +148,7 @@ def main():
                         f"{variant} at x{k} differs from range_smj: {check}")
                 results["correctness"][f"x{k}/{variant}"] = check
             print(f"x{k}: all variants identical ({ref_sum['rows']} rows)", flush=True)
-            for rep in range(args.reps + 1):  # rep 0 is a JIT/file-cache warm-up and is not reported
+            for rep in range(args.reps + 1):
                 for variant in args.variants:
                     group = f"x{k}-{variant}-{rep}"
                     sc.setJobGroup(group, group)
@@ -193,12 +163,10 @@ def main():
                     print(f"x{k} {variant:16s} rep{rep} {wall:7.2f}s  shuffle_w={metrics['shuffle_write_bytes']/1e6:8.1f}MB "
                           f"spill={metrics['disk_spill_bytes']/1e6:6.1f}MB  task max/p50="
                           f"{metrics['slowest_stage_task_ms']['max_ms']:.0f}/{metrics['slowest_stage_task_ms']['p50_ms']:.0f}ms", flush=True)
-        # Physical plans for the report (scale 1).
         for variant in args.variants:
             plan = build(spark, variant, 1, args.bucket_seconds, args.workload)._jdf.queryExecution().executedPlan().toString()
             (OUT / f"plan_{args.results_name or args.workload}_{variant}.txt").write_text(plan)
     finally:
-        # Re-running a subset of variants replaces only those variants in an existing results file.
         name = args.results_name or args.workload
         previous = OUT / f"results_{name}.json"
         if not args.results_name and set(args.variants) != set(MAIN_VARIANTS) and previous.exists():
@@ -207,7 +175,7 @@ def main():
             results["correctness"] = {**{k: v for k, v in old["correctness"].items()
                                          if k.split("/")[1] not in args.variants}, **results["correctness"]}
             results["config"]["merged_variants_rerun"] = args.variants
-            results["inputs"] = {**old.get("inputs", {}), **results["inputs"]}   # keep sizes of scales not in this run
+            results["inputs"] = {**old.get("inputs", {}), **results["inputs"]}
             if old.get("failures"):
                 results["failures"] = old["failures"]
         summary = {}

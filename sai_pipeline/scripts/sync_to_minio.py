@@ -1,15 +1,3 @@
-"""Upload the bronze (raw, unmodified) and silver inputs to MinIO through Spark's S3A client.
-
-    docker compose up -d minio minio-init
-    python scripts/sync_to_minio.py
-
-Layout in the bucket:
-  s3a://nba-lake/bronze/polymarket/data/...   raw Polymarket Parquet (byte-for-byte copies)
-  s3a://nba-lake/bronze/espn/...              cached ESPN JSON (gzip)
-  s3a://nba-lake/silver/...                   normalized ESPN games/plays + reviewed game mapping
-Bronze objects that already exist with the same size are skipped, so the sync is resumable;
-silver objects are always re-uploaded because build_silver.py rewrites them.
-"""
 from __future__ import annotations
 
 import argparse
@@ -18,7 +6,7 @@ import time
 
 from lake import ROOT, Storage, lake_root, make_spark
 
-SOURCES = {  # bucket prefix -> local directory
+SOURCES = {
     "bronze/polymarket/data": ROOT / "data/raw/polymarket/data",
     "bronze/espn": ROOT / "data/raw/espn",
     "silver": ROOT / "data/lake/silver",
@@ -39,8 +27,6 @@ def main():
             for path in sorted(p for p in local.rglob("*") if p.is_file() and not p.name.startswith(".")):
                 key = f"{prefix}/{path.relative_to(local).as_posix()}"
                 target = store._Path(store.uri(key))
-                # Bronze files are immutable, so an equal-size object is the same file. Silver is
-                # rebuilt in place and is small, so it is always re-uploaded.
                 if (prefix.startswith("bronze/") and store.fs.exists(target)
                         and store.fs.getFileStatus(target).getLen() == path.stat().st_size):
                     skipped += 1

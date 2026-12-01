@@ -1,29 +1,3 @@
-"""Normalize cached ESPN responses and resolve each game to one Polymarket moneyline market.
-
-    python scripts/build_silver.py
-
-Inputs (bronze):  data/raw/espn/{scoreboard,summaries}/*.json.gz, Polymarket markets.parquet
-Outputs (silver): data/lake/silver/espn_games.parquet
-                  data/lake/silver/espn_plays/season=<label>/part-0.parquet
-                  data/lake/silver/game_market_map.parquet
-                  data/lake/quarantine/game_mapping.csv   (games we refuse to map, with reasons)
-
-The resolver never matches on title text or calendar date alone. A game maps to a market only
-when the market's two outcomes are exactly the two ESPN team nicknames (after a small reviewed
-alias table) AND the market's scheduled start is within --max-start-delta-minutes of ESPN's
-scheduled start AND exactly one market satisfies both. The market's recorded winner must agree
-with ESPN's final score; disagreements are quarantined rather than silently dropped.
-
-ESPN play clocks (wallclock) are repaired in three steps, see repair_play_clock():
-  1. any play stamped 20-28 h after the scheduled tip-off is moved back 24 h (whole games and partial blocks);
-  1b. on 2026-03-08 (daylight-saving start), plays stamped one hour late are moved back 1 h;
-  2. a play more than 30 min away from its neighbours in game-time order loses its wallclock (null), so it
-     cannot place a score at the wrong time; its score still reaches the timeline through the next play;
-  3. a game whose last remaining play is still more than 4.5 h after tip-off is quarantined
-     (play_clock_inconsistent): its clock cannot be repaired.
-espn_games records play_clock_shift_hours (-24 when every play moved), plays_clock_shifted and
-plays_clock_dst_shifted, plays_clock_cleared; _build_report.json lists the games.
-"""
 from __future__ import annotations
 
 import argparse
@@ -41,24 +15,12 @@ ESPN = ROOT / "data/raw/espn"
 MARKETS = ROOT / "data/raw/polymarket/data/markets.parquet"
 SILVER = ROOT / "data/lake/silver"
 QUARANTINE = ROOT / "data/lake/quarantine"
-# Reviewed spellings seen in Polymarket moneyline outcomes that differ from ESPN nicknames.
 OUTCOME_ALIASES = {"Twolves": "Timberwolves", "PHO": "Suns"}
-DOMINANCE = 10  # duplicate listings: required volume ratio between the kept market and the runner-up
-# ESPN occasionally stamps a whole game's plays exactly one day late (seen on Oct 28-30 2025; the
-# Polymarket prices move and resolve during the scheduled window). A first play 20-28 h after the
-# scheduled tip-off is that error, not a real delay, so the game's play clock is shifted back 24 h.
+DOMINANCE = 10
 DAY_SHIFT_WINDOW_HOURS = (20, 28)
-# Found November 28: the same error also hits blocks of plays inside otherwise on-time games (10 games on
-# Oct 28-30 2025), and single plays or substitution groups carry clocks 1-6 h off (8 games). Neighbours are
-# taken in game-time order, not sequence order: ESPN appends late corrections with high sequence numbers but
-# correct clocks, and those must not be flagged.
 OUTLIER_MINUTES = 30
-NEIGHBOURS = 5          # on each side
-MAX_LAST_PLAY_HOURS = 4.5   # latest on-time game in the data ends 3.76 h after tip-off (double overtime)
-# On the US daylight-saving start day of 2026 (March 8), ESPN stamped every play that happened before
-# 00:00 UTC March 9 one hour late: the five games tipping that day start 1.0-1.2 h after tip-off instead of
-# ~0.2 h, and the three still running at 00:00 UTC jump back 59 min at that moment, in game order. No other
-# daylight-saving day in either season shows this (checked Nov 3 2024, Mar 9 2025, Nov 2 2025).
+NEIGHBOURS = 5
+MAX_LAST_PLAY_HOURS = 4.5
 DST_LATE_WINDOW = (datetime(2026, 3, 8, 7, tzinfo=timezone.utc), datetime(2026, 3, 9, tzinfo=timezone.utc))
 
 
@@ -68,7 +30,6 @@ def game_order(rows: list[dict]) -> list[dict]:
 
 
 def repair_play_clock(game: dict, rows: list[dict]) -> dict:
-    """Apply the play-clock repairs in place; return what was done."""
     timed = [r for r in rows if r["wallclock_utc"] is not None]
     shifted = 0
     for r in timed:
@@ -97,7 +58,7 @@ def repair_play_clock(game: dict, rows: list[dict]) -> dict:
         median = around[n // 2] if n % 2 else (around[n // 2 - 1] + around[n // 2]) / 2
         if abs(stamps[i] - median) > OUTLIER_MINUTES * 60:
             cleared.append(r)
-    for r in cleared:     # decided on the original stamps, applied afterwards
+    for r in cleared:
         r["wallclock_utc"] = None
     remaining = [r["wallclock_utc"] for r in timed if r["wallclock_utc"] is not None]
     last_hours = (max(remaining) - game["scheduled_utc"]).total_seconds() / 3600 if remaining else None
@@ -111,7 +72,6 @@ def load(path: Path) -> dict:
 
 
 def utc(text: str) -> datetime:
-    """Parse ESPN ('2024-10-23T02:00Z') and Polymarket ('2024-10-23 02:00:00+00') times."""
     text = text.strip().replace(" ", "T")
     if text.endswith("Z"):
         text = text[:-1] + "+00:00"
@@ -126,7 +86,6 @@ def season_label(espn_year: int) -> str:
 
 
 def clock_seconds(display: str) -> float | None:
-    """'11:32' -> 692.0, '45.3' -> 45.3 (ESPN shows tenths in the final minute)."""
     try:
         if ":" in display:
             minutes, seconds = display.split(":")
@@ -190,9 +149,6 @@ def resolve(games: dict, max_delta_minutes: float):
         if not market["game_start_time"] or len(market["outcomes"]) != 2:
             continue
         names = frozenset(OUTCOME_ALIASES.get(o.strip(), o.strip()) for o in market["outcomes"])
-        # The publisher labels every Oklahoma City *Thunder* moneyline as "totals" (the team name
-        # contains "under"). A real totals market has Over/Under outcomes, so a "totals" market
-        # whose outcomes are two team nicknames is a mislabelled moneyline.
         if market["market_type"] == "moneyline":
             basis = "moneyline"
         elif market["market_type"] == "totals" and not names & {"Over", "Under"}:
@@ -208,8 +164,6 @@ def resolve(games: dict, max_delta_minutes: float):
                 if abs((m["start"] - game["scheduled_utc"]).total_seconds()) <= max_delta_minutes * 60]
         resolution = "unique"
         if len(near) > 1:
-            # Duplicate listings of one game: keep the dominant market only when its volume is at
-            # least DOMINANCE x every other candidate's; otherwise the choice is not obvious.
             near.sort(key=lambda m: m["volume"] or 0, reverse=True)
             if (near[0]["volume"] or 0) >= DOMINANCE * max(near[1]["volume"] or 0, 1):
                 near, resolution = near[:1], f"dominant_volume_of_{len(near)}"
@@ -249,7 +203,7 @@ def main():
     games = game_rows()
     plays_by_season, missing_summary, no_wallclock, day_shifted, repaired, clock_broken = {}, [], [], [], [], []
     for game in games.values():
-        game["play_clock_shift_hours"] = 0  # set to -24 below when ESPN's play clock is a day late
+        game["play_clock_shift_hours"] = 0
         game["plays_clock_shifted"] = 0
         game["plays_clock_cleared"] = 0
         game["plays_clock_dst_shifted"] = 0
@@ -285,8 +239,6 @@ def main():
 
     write(list(games.values()), SILVER / "espn_games.parquet")
     for season, rows in plays_by_season.items():
-        # The season lives in the hive directory name only; repeating it in the file makes Spark
-        # warn about a duplicate column.
         write([{k: v for k, v in r.items() if k != "season"} for r in rows],
               SILVER / "espn_plays" / f"season={season}" / "part-0.parquet")
     write(mapped, SILVER / "game_market_map.parquet")

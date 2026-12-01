@@ -1,16 +1,3 @@
-"""Shared Spark session, storage, and snapshot-publication helpers for the NBA lake.
-
-Storage is addressed by a URI root so the same code writes to the local filesystem
-(file:///.../data/lake) or to MinIO through the S3A connector (s3a://nba-lake).
-Publication protocol (per run):
-  1. every table is written under   <root>/runs/<run_id>/...   (a fresh prefix, never reused)
-  2. the run is validated by reading what was written back from storage
-  3. _manifest.json (row counts, validation, input fingerprints) is written LAST, as one atomic
-     create-if-absent: a hard link of a complete temp file on local disk, a conditional PUT
-     (If-None-Match: *) on S3/MinIO. Of any number of concurrent committers exactly one wins, and
-     readers never see a partial manifest. A run prefix without _manifest.json is incomplete and
-     consumers must ignore it. There is no mutable "latest" pointer; readers choose a committed run id.
-"""
 from __future__ import annotations
 
 from datetime import datetime, timezone
@@ -31,7 +18,7 @@ from pyspark.sql import SparkSession
 ROOT = Path(__file__).resolve().parents[1]
 LOCAL_LAKE = ROOT / "data/lake"
 MANIFEST = "_manifest.json"
-HADOOP_AWS = "org.apache.hadoop:hadoop-aws:3.4.1"  # matches the Hadoop client bundled with PySpark 4.0.1
+HADOOP_AWS = "org.apache.hadoop:hadoop-aws:3.4.1"
 
 
 def require(condition, message):
@@ -61,7 +48,6 @@ def make_spark(app: str, master: str = "local[8]", shuffle_partitions: int = 16,
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.sql.shuffle.partitions", str(shuffle_partitions))
         .config("spark.sql.parquet.outputTimestampType", "TIMESTAMP_MICROS")
-        # Publisher Parquet uses TIMESTAMP(NANOS); Spark reads it as int64 nanoseconds.
         .config("spark.sql.legacy.parquet.nanosAsLong", "true")
         .config("spark.driver.bindAddress", "127.0.0.1").config("spark.driver.host", "127.0.0.1")
         .config("spark.local.dir", str(scratch)).config("spark.sql.warehouse.dir", str(scratch / "warehouse"))
@@ -76,13 +62,11 @@ def make_spark(app: str, master: str = "local[8]", shuffle_partitions: int = 16,
             .config("spark.hadoop.fs.s3a.endpoint.region", "us-east-1")
             .config("spark.hadoop.fs.s3a.aws.credentials.provider",
                     "org.apache.hadoop.fs.s3a.SimpleAWSCredentialsProvider"))
-    # Opt-in event log, so a finished run can be inspected later in the Spark History Server
-    # (scripts/capture_spark_ui.py). Unset by default: benchmarks and normal runs write nothing extra.
     if os.environ.get("SPARK_EVENTLOG_DIR"):
         events = Path(os.environ["SPARK_EVENTLOG_DIR"]).resolve()
         events.mkdir(parents=True, exist_ok=True)
         builder = (builder.config("spark.eventLog.enabled", "true")
-            .config("spark.eventLog.dir", str(events)))   # plain path: Spark builds the URI (the project path has spaces)
+            .config("spark.eventLog.dir", str(events)))
     for key, value in (extra or {}).items():
         builder = builder.config(key, value)
     spark = builder.getOrCreate()
@@ -91,7 +75,6 @@ def make_spark(app: str, master: str = "local[8]", shuffle_partitions: int = 16,
 
 
 def local_uri(path: Path) -> str:
-    # Hadoop does not percent-decode file: URIs, so a path with spaces must stay unencoded.
     return "file://" + str(path.resolve())
 
 
@@ -100,13 +83,10 @@ def lake_root(storage: str) -> str:
 
 
 class AlreadyCommitted(ValueError):
-    """The manifest already exists: someone else committed this run first."""
+    pass
 
 
 def _local_put_if_absent(target: Path, data: bytes) -> bool:
-    """Write a complete temp file, then hard-link it to the target. link() fails if the target exists,
-    atomically (POSIX), so exactly one of any number of racing writers succeeds, and the target is
-    never visible half-written."""
     target.parent.mkdir(parents=True, exist_ok=True)
     tmp = target.parent / f".{target.name}.{uuid.uuid4().hex}.tmp"
     try:
@@ -124,9 +104,6 @@ def _local_put_if_absent(target: Path, data: bytes) -> bool:
 
 
 def _s3_put_if_absent(conf, uri: str, data: bytes) -> bool:
-    """Conditional PUT (If-None-Match: *) against the S3A endpoint, signed with AWS SigV4.
-    S3 and MinIO evaluate the condition and the write as one step: 200 = created, 412 = already exists.
-    409 means a concurrent conditional write to the same key is in flight; retry and expect 412."""
     parsed = urllib.parse.urlsplit(uri)
     endpoint = urllib.parse.urlsplit(conf.get("fs.s3a.endpoint"))
     access, secret = conf.get("fs.s3a.access.key"), conf.get("fs.s3a.secret.key")
@@ -165,7 +142,6 @@ def _s3_put_if_absent(conf, uri: str, data: bytes) -> bool:
 
 
 class Storage:
-    """Thin wrapper over the Hadoop FileSystem API, so local disk and S3A behave the same."""
 
     def __init__(self, spark: SparkSession, root: str):
         self.spark, self.root = spark, root.rstrip("/")
@@ -203,7 +179,6 @@ class Storage:
         return sorted(s.getPath().getName() for s in self.fs.listStatus(path) if s.isDirectory())
 
     def list_objects(self, *parts: str) -> list[dict]:
-        """Data files under a table prefix, relative to the lake root (markers like _SUCCESS skipped)."""
         iterator = self.fs.listFiles(self._Path(self.uri(*parts)), True)
         root_path = self._Path(self.root).toUri().getPath().rstrip("/")
         objects = []
@@ -216,12 +191,10 @@ class Storage:
         return sorted(objects, key=lambda o: o["key"])
 
     def file_stats(self, *parts: str) -> dict:
-        """Count data files and bytes under a table prefix (small-file diagnostics)."""
         objects = self.list_objects(*parts)
         return {"files": len(objects), "bytes": sum(o["bytes"] for o in objects)}
 
     def put_if_absent(self, data: bytes, *parts: str) -> bool:
-        """Atomically create a complete object only if it does not exist. True if this call created it."""
         uri = self.uri(*parts)
         scheme = urllib.parse.urlsplit(uri).scheme
         if scheme == "file":
@@ -233,9 +206,7 @@ class Storage:
     def put_file(self, local: Path, *parts: str):
         self.fs.copyFromLocalFile(False, True, self._Path(local_uri(local)), self._Path(self.uri(*parts)))
 
-    # ---- snapshot protocol -------------------------------------------------------------
     def commit(self, run_id: str, manifest: dict):
-        """One atomic create-if-absent of the manifest; raises AlreadyCommitted if any committer got there first."""
         manifest = {**manifest, "run_id": run_id, "committed_at_utc": datetime.now(timezone.utc).isoformat()}
         body = json.dumps(manifest, indent=2, default=str).encode()
         if not self.put_if_absent(body, "runs", run_id, MANIFEST):
@@ -247,7 +218,6 @@ class Storage:
     def latest_committed(self) -> str:
         runs = self.committed_runs()
         require(runs, f"no committed runs under {self.uri('runs')}")
-        # Order by the commit time recorded in each manifest, not by run-id spelling.
         return max(runs, key=lambda r: self.manifest(r)["committed_at_utc"])
 
     def manifest(self, run_id: str) -> dict:

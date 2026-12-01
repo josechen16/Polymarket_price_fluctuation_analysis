@@ -1,7 +1,3 @@
-"""Turn reports/benchmark/results_<workload>.json into a figure and markdown tables.
-
-    python scripts/plot_benchmark.py
-"""
 from __future__ import annotations
 
 import json
@@ -54,7 +50,7 @@ def main():
                                       if r["scale"] == s and r["variant"] == variant] or [float("nan")]) for s in scales]
             ax.plot(scales, med, marker="o", color=COLORS[variant], label=LABELS[variant], lw=1.6)
             for f in results.get("failures", []):
-                if f["variant"] == variant:  # a run that never finished: mark it at the top of the axis
+                if f["variant"] == variant:
                     ax.plot([f["scale"]], [ax.get_ylim()[1]], marker="X", ms=9, color=COLORS[variant], clip_on=False)
                     ax.annotate(f.get("label", "failed:\nout of memory").replace(" (", "\n("), (f["scale"], ax.get_ylim()[1]), xytext=(-6, -4),
                                 textcoords="offset points", ha="right", va="top", fontsize=7, color=COLORS[variant])

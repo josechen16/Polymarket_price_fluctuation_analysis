@@ -1,25 +1,3 @@
-"""Regression of minute-to-minute price movement on game competitiveness and time, read from a
-COMMITTED gold snapshot only.
-
-    python scripts/regress_volatility.py               # latest committed local run
-    python scripts/regress_volatility.py --run-id <id>
-
-Outcome: y = |Δ P(home win)| between consecutive minute samples, in percentage points, on the
-same clean steps as analyze_volatility.py (50-70 s apart, game state not in a break).
-All models are OLS with standard errors clustered by game (minutes within a game are correlated).
-
-  A  y ~ close*late + season
-  B  A + u + overtime            u = 4·p(1-p) of the previous price: 1 at 50%, 0 at certainty.
-                                 Tests "close games just sit near 50%".
-  C  B with the game state at the START of the minute (the previous sample's state). With the
-     end-of-minute state, a basket moves the price and changes the margin in the same row, a
-     mechanical link; the start-of-minute state is known before the move.
-  D  C + game fixed effects (within-game demeaning). Identifies effects only from minutes of the
-     same game, so team quality, market depth, and season are absorbed. Clusters = games, which
-     nest the fixed effects, so no extra degrees-of-freedom correction is needed.
-
-Descriptive and predictive, not causal: nothing here randomizes the score.
-"""
 from __future__ import annotations
 
 import argparse
@@ -44,7 +22,6 @@ TERMS = ["close", "late", "close:late", "u", "overtime"]
 def prepare(df: pd.DataFrame) -> pd.DataFrame:
     df = df.sort_values(["espn_game_id", "price_ts"]).copy()
     g = df.groupby("espn_game_id", sort=False)
-    # Start-of-minute state = the state attached to the previous sample of the same game.
     for col in ["abs_margin", "regulation_seconds_remaining", "is_overtime"]:
         df[f"start_{col}"] = g[col].shift(1)
     clean = df[df["gap_seconds"].between(50, 70) & ~df["is_break"] & df["abs_change"].notna()
@@ -68,7 +45,6 @@ def fit(formula: str, data: pd.DataFrame):
 
 
 def within(data: pd.DataFrame, cols: list[str]) -> pd.DataFrame:
-    """Subtract each game's mean from every column (absorbs game fixed effects)."""
     demeaned = data[cols] - data.groupby("espn_game_id")[cols].transform("mean")
     demeaned["espn_game_id"] = data["espn_game_id"].values
     return demeaned
@@ -87,7 +63,6 @@ def summarize(name: str, label: str, result, rename: dict[str, str]) -> list[dic
 
 
 def combos(result, rename: dict[str, str]) -> dict:
-    """Late-game effect inside close games, and close-game effect inside late minutes."""
     r = {v: k for k, v in rename.items()}
     c, l, cl = r.get("close", "close"), r.get("late", "late"), r.get("close:late", "close:late")
     out = {}
@@ -100,7 +75,6 @@ def combos(result, rename: dict[str, str]) -> dict:
 
 
 def plot_interaction(table: pd.DataFrame):
-    """Forest plot of the close x late coefficient across specifications."""
     part = table[(table["term"] == "close:late") & (table["model"] != "E")].iloc[::-1]
     fig, ax = plt.subplots(figsize=(7.6, 3.0))
     y = np.arange(len(part))
@@ -139,7 +113,6 @@ def main():
         details[name] = {"label": label, "formula": formula, "n": int(result.nobs), "r2": result.rsquared,
                          "games": int(frame["espn_game_id"].nunique()), **combos(result, rename)}
 
-    # D: game fixed effects on the start-of-minute specification.
     fe = data.assign(cl=data["start_close"] * data["start_late"])
     cols = ["y", "start_close", "start_late", "cl", "u", "start_overtime"]
     demeaned = within(fe, cols)
@@ -151,8 +124,6 @@ def main():
                     "n": int(result.nobs), "r2_within": result.rsquared, "games": int(fe["espn_game_id"].nunique()),
                     **combos(result, rename)}
 
-    # E: robustness to heavy tails: D with a binary outcome, "moved >= 5 pp this minute"
-    # (linear probability model; coefficients are changes in probability, x100 = percentage points).
     fe["big_move"] = (fe["y"] >= 5).astype(float) * 100
     demeaned = within(fe, ["big_move", "start_close", "start_late", "cl", "u", "start_overtime"])
     result = smf.ols("big_move ~ 0 + start_close + start_late + cl + u + start_overtime", data=demeaned).fit(
@@ -162,7 +133,6 @@ def main():
                     "base_rate_pct": float(fe["big_move"].mean()), "games": int(fe["espn_game_id"].nunique()),
                     **combos(result, rename)}
 
-    # Seasons separately, model C (replication).
     for season, part in data.groupby("season"):
         part = part.copy()
         part["espn_game_id"] = part["espn_game_id"].cat.remove_unused_categories()

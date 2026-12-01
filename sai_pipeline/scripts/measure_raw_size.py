@@ -1,14 +1,3 @@
-"""How big is the raw data once it is read, not as compressed bytes on disk?
-
-The course floor is raw data >= 10% of the machine's memory. On disk the Polymarket files are compressed Parquet,
-so this measures three sizes for every raw Parquet file:
-  on_disk       file bytes (what `du` shows)
-  uncompressed  Parquet's own total_uncompressed_size over all column chunks (pages decompressed, still encoded)
-  arrow         the decoded in-memory size (pyarrow Table.nbytes), read one row group at a time and summed,
-                so the full table never has to fit in memory at once
-plus one Spark number: 2024-25 prices cached as a DataFrame (Spark's compressed columnar cache), read from the
-storage info that the Spark UI's Storage tab shows. Writes reports/raw_size.json.
-"""
 from __future__ import annotations
 
 import json
@@ -19,7 +8,7 @@ from pathlib import Path
 import pyarrow.parquet as pq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from lake import ROOT, local_uri, make_spark  # noqa: E402
+from lake import ROOT, local_uri, make_spark
 
 RAW = ROOT / "data/raw/polymarket/data"
 

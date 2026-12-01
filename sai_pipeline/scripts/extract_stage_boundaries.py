@@ -1,13 +1,3 @@
-"""List every distinct shuffle and broadcast boundary in a recorded Spark application.
-
-Reads the application's event log (written when SPARK_EVENTLOG_DIR is set, see capture_ui_runs.sh), takes the
-final adaptive physical plan of every SQL query, and collects each Exchange / BroadcastExchange node by its
-partitioning arguments. Expression ids are stripped so the same boundary seen in several queries (for example
-inside a cached sub-plan) counts once. Each boundary is mapped to the code that causes it via SOURCES below.
-Writes reports/stage_boundaries.json. These are the stage boundaries an architecture diagram should mark.
-
-    .venv/bin/python scripts/extract_stage_boundaries.py --app local-1795819381859
-"""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +9,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-# Partitioning key (as printed in the plan) -> (code location, what it does). Checked against the source on Nov 28.
 SOURCES = {
     "hashpartitioning(espn_game_id, play_id, 16)": ("spark_pipeline.py:212", "duplicate-play check: groupBy(game, play_id)"),
     "hashpartitioning(market_season, 16)": ("spark_pipeline.py:78, 108", "distinct market seasons (picks which price/trade files to read)"),

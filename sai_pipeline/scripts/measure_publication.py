@@ -1,23 +1,3 @@
-"""Measure what the snapshot-publication protocol costs, on local disk and on MinIO.
-
-    python scripts/measure_publication.py --storage local --reps 5
-    python scripts/measure_publication.py --storage minio --reps 5
-
-This is the "else: latency vs. consistency" (E/L/C) evidence for the PACELC section. Each rep publishes
-the real gold_minute_features table (partitioned by season/game_month) with the same
-protocol as spark_pipeline.py and times every step separately:
-
-  write_data          Spark writes the Parquet files under a fresh run prefix (needed with or without the protocol)
-  readback_validate   read the table back from storage and check the row count       } the protocol's extra work,
-  list_objects        list the exact objects for the manifest                         } i.e. what consistency costs
-  commit              one atomic create-if-absent of the manifest (Storage.commit)    }
-  reader_resolve      a consumer finds the latest committed run (lists runs, reads every manifest)
-  reader_manifest     a consumer reads exactly the manifest's objects
-  reader_prefix       for comparison: an unsafe consumer reads whatever is under the prefix
-
-Runs go to a separate namespace (<lake>/_publication_bench/runs/...), so real consumers never see
-them, and that namespace is deleted at the end. Results are appended to reports/publication_latency.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -50,10 +30,10 @@ def main():
     try:
         require(not bench.committed_runs(), f"{bench.uri('runs')} is not empty; delete it first")
         src_run = source.latest_committed()
-        df = spark.read.parquet(source.uri("runs", src_run, TABLE)).cache()   # hive columns season/game_month restored
+        df = spark.read.parquet(source.uri("runs", src_run, TABLE)).cache()
         rows = df.count()
         runs = []
-        for rep in range(args.reps + 1):                 # rep 0 warms up the JVM, S3A client and file cache
+        for rep in range(args.reps + 1):
             run_id = new_run_id("pubbench-")
             t = {}
             _, t["write_data"] = timed(lambda: write_table(df, bench, run_id, TABLE, ["season", "game_month"]))
@@ -63,7 +43,7 @@ def main():
             _, t["commit"] = timed(lambda: bench.commit(run_id, {"objects": {TABLE: objects}, "rows": rows}))
             (latest, manifest), t["reader_resolve"] = timed(lambda: (lambda r: (r, bench.manifest(r)))(bench.latest_committed()))
             require(latest == run_id, "the run just committed should be the latest")
-            keys = [bench.uri(o["key"]) for o in manifest["objects"][TABLE]]   # keys are relative to the namespace root
+            keys = [bench.uri(o["key"]) for o in manifest["objects"][TABLE]]
             n, t["reader_manifest"] = timed(lambda: spark.read.option("basePath", bench.uri("runs", run_id, TABLE))
                                             .parquet(*keys).count())
             require(n == rows, f"manifest read gave {n} rows, expected {rows}")
@@ -94,7 +74,7 @@ def main():
         out.write_text(json.dumps(history, indent=2))
         print(json.dumps({k: v for k, v in result.items() if k != "runs"}, indent=2))
     finally:
-        if bench.root.endswith("/_publication_bench"):         # never delete anything but the benchmark namespace
+        if bench.root.endswith("/_publication_bench"):
             bench.fs.delete(bench._Path(bench.root), True)
         spark.stop()
 

@@ -1,10 +1,3 @@
-"""Check that two committed runs hold identical tables (bidirectional exceptAll, an exact multiset test).
-
-    python scripts/compare_storage.py                       # latest local vs latest MinIO -> reports/storage_comparison.json
-    python scripts/compare_storage.py --left local:<run_id> --right local --out reports/strategy_comparison.json
-
-A side is `local` or `minio`, optionally `:<run_id>`; without a run id the latest committed run is used.
-"""
 from __future__ import annotations
 
 import argparse
@@ -19,7 +12,7 @@ def side(spec: str, spark):
     storage, _, run = spec.partition(":")
     store = Storage(spark, lake_root(storage))
     run = run or store.latest_committed()
-    store.manifest(run)                      # refuses an uncommitted run
+    store.manifest(run)
     return storage, store, run
 
 

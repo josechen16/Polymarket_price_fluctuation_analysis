@@ -1,8 +1,3 @@
-"""Download a pinned public dataset snapshot and the supplied ESPN game.
-
-Run: python3 scripts/download_data.py
-Uses Python's standard library. Downloads are verified against HF SHA-256 hashes.
-"""
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path

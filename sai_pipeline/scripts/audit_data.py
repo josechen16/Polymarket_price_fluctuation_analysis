@@ -1,9 +1,3 @@
-"""Profile downloaded data and create a reproducible one-game integration sample.
-
-Run after download_data.py: python scripts/audit_data.py
-The sample is retrospective, with game state as of each sampled market timestamp.
-It is not a causal event study or a reaction-speed estimate.
-"""
 from pathlib import Path
 from datetime import datetime, timezone
 import csv
@@ -59,7 +53,6 @@ def main():
         WHERE p.price IS NULL OR NOT isfinite(p.price) OR p.price<0 OR p.price>1""",
         PROCESSED / "quarantined_prices.csv")
 
-    # This one-game mapping has been reviewed against both teams and UTC scheduled tipoff.
     game = json.loads((RAW / "espn_summary_401704628.json").read_text())
     competition = game["header"]["competitions"][0]
     teams = {t["homeAway"]: t["team"]["displayName"] for t in competition["competitors"]}
@@ -95,7 +88,6 @@ def main():
         writer.writerows(rows)
     con.execute("""CREATE TABLE plays AS SELECT * EXCLUDE(wallclock_utc),
         wallclock_utc::TIMESTAMPTZ AS event_ts FROM read_csv_auto(?,all_varchar=false)""", [str(play_file)])
-    # Stable tie-break: retain last sequence as state when multiple plays share wallclock.
     con.execute("""CREATE TABLE states AS SELECT * FROM plays WHERE event_ts IS NOT NULL
         QUALIFY row_number() OVER(PARTITION BY event_ts ORDER BY sequence_number DESC)=1""")
     con.execute("""CREATE TABLE sample_prices AS SELECT condition_id,token_id,fidelity,

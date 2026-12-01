@@ -1,7 +1,4 @@
 #!/bin/sh
-# Quiet rerun of the trades main variants (Nov 28): the final run's trades repetitions overlapped app launches
-# at 18:41-18:47, so the same command is repeated with nothing else running. Results go to results_quiet_trades.json
-# and plan_quiet_trades_*.txt; the published and results_final_* files are not touched. Load sampled every 30 s.
 set -e
 cd "$(dirname "$0")/.."
 PY=.venv/bin/python

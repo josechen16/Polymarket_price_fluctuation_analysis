@@ -1,16 +1,3 @@
-"""Screenshot the slowest stage of finished Spark applications from their event logs.
-
-Runs are recorded by setting SPARK_EVENTLOG_DIR before any script that uses lake.make_spark, e.g.
-
-    SPARK_EVENTLOG_DIR=data/spark-events .venv/bin/python scripts/spark_pipeline.py --lake-subdir uicapture
-
-This script then starts the Spark History Server on that directory (port 18080), asks its REST API for every
-application's stages, picks the slowest completed stage (wall time from submission to completion), and saves
-headless-Chrome screenshots (driven over the DevTools protocol, waiting for the page's JavaScript) of that stage's page, the application's stage list and its SQL query pages, plus an
-index (reports/figures/spark_ui/index.json) with each stage's duration, task count, shuffle and spill numbers.
-
-    .venv/bin/python scripts/capture_spark_ui.py --label app-2026...=pipeline_cached
-"""
 from __future__ import annotations
 
 import argparse
@@ -39,10 +26,6 @@ def ts(value: str) -> float:
 
 
 class Browser:
-    """Headless Chrome driven over the DevTools protocol, with a minimal standard-library WebSocket client.
-
-    Chrome's one-shot --screenshot mode fires before the History Server's JavaScript has fetched the task table
-    (about 10 s for a large app), so pages came out half-empty. This waits until the page says it is done."""
 
     def __init__(self, width: int = 1500, height: int = 1200, port: int = 9333):
         import tempfile
@@ -97,7 +80,7 @@ class Browser:
             elif length == 127:
                 length = int.from_bytes(self._read(8), "big")
             message += self._read(length)
-            if b0 & 0x80:   # FIN: last fragment
+            if b0 & 0x80:
                 return json.loads(message)
 
     def call(self, method: str, **params):
@@ -124,14 +107,13 @@ class Browser:
         self.call("Page.navigate", url=url)
         deadline = time.time() + timeout_s
         time.sleep(1)
-        # Done when the document has loaded, no "Loading ..." overlay text is visible, and the page-specific check holds.
         check = ("document.readyState === 'complete' && !/Loading .*Page/.test(document.body.innerText) && "
                  f"({ready})")
         while not self.js(check):
             if time.time() > deadline:
                 raise TimeoutError(f"page not ready after {timeout_s}s: {url}")
             time.sleep(0.5)
-        time.sleep(1.5)   # let tables and graphs finish drawing
+        time.sleep(1.5)
         height = self.js("Math.min(document.documentElement.scrollHeight, 6000)")
         self.call("Emulation.setDeviceMetricsOverride", width=1500, height=int(height), deviceScaleFactor=1,
                   mobile=False)
@@ -151,12 +133,10 @@ QUERY_READY = "!!document.querySelector('#plan-viz-graph svg g')"
 def start_history_server(events: Path) -> subprocess.Popen:
     import pyspark
     home = Path(pyspark.__file__).parent
-    env = dict(os.environ, SPARK_HOME=str(home), SPARK_LOCAL_IP="127.0.0.1")   # listen on this machine only
+    env = dict(os.environ, SPARK_HOME=str(home), SPARK_LOCAL_IP="127.0.0.1")
     if not env.get("JAVA_HOME"):
         java = Path(shutil.which("java")).resolve()
         env["JAVA_HOME"] = str(java.parent.parent)
-    # A properties file, not SPARK_HISTORY_OPTS: spark-class splits that variable on spaces, and the project
-    # path contains spaces. The plain path is used: Hadoop does not decode a percent-encoded file URI here.
     props = ROOT / "logs/history_server.properties"
     props.write_text(f"spark.history.fs.logDirectory={events}\nspark.history.ui.port={PORT}\n"
                      "spark.history.fs.update.interval=2s\n")
@@ -186,7 +166,7 @@ def main():
     proc = start_history_server(events)
     browser = Browser()
     try:
-        time.sleep(5)  # first scan of the log directory
+        time.sleep(5)
         for app in get("/applications"):
             app_id, name = app["id"], labels.get(app["id"], f"{app['name']}_{app['id']}")
             stages = [s for s in get(f"/applications/{app_id}/stages") if s["status"] == "COMPLETE"]

@@ -1,14 +1,3 @@
-"""Failure-injection test of the snapshot publication protocol (local disk or MinIO).
-
-    python scripts/test_publication.py --storage local
-    python scripts/test_publication.py --storage minio
-
-1. Crash after all data is written but before the manifest (spark_pipeline --fail-before-commit).
-   Expect: the run's data objects exist, there is no manifest, the set of committed runs and
-   the latest committed run are unchanged, and a consumer asking for that run is refused.
-2. Try to commit a run id that is already committed. Expect: refused, manifest unchanged.
-Results are appended to reports/publication_tests.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -64,7 +53,7 @@ def main():
         try:
             store.commit(target, {"note": "second commit attempt"})
             refused = False
-        except Exception:  # noqa: BLE001 - ValueError from our check or an IOException from the store
+        except Exception:
             refused = True
         results["double_commit"] = {"run_id": target, "refused": refused,
                                     "manifest_unchanged": store.read_text("runs", target, "_manifest.json") == original}

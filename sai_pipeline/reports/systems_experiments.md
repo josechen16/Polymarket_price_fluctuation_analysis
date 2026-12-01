@@ -1,6 +1,6 @@
 # Systems experiments: commit atomicity, caching, shuffle partitions and AQE, file layout, shuffle hash join, streaming replay
 
-These experiments follow up the lecture review in [course_alignment.md](course_alignment.md) (items A–F). They ran on November 19–26, 2026, on the same machine as the join benchmark: Spark 4.0.1 in `local[8]` mode, with local SSD and single-node MinIO. Every experiment checks that its variants produce identical data before timing them. Each writes to a scratch namespace that readers never see, and deletes it afterwards.
+These experiments ran on November 19–26, 2026, on the same machine as the join benchmark: Spark 4.0.1 in `local[8]` mode, with local SSD and single-node MinIO. Every experiment checks that its variants produce identical data before timing them. Each writes to a scratch namespace that readers never see, and deletes it afterwards.
 
 | | Lectures | Script | Raw results |
 |---|---|---|---|

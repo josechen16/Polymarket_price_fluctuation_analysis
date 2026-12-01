@@ -1,29 +1,3 @@
-"""Network-partition test of the publication protocol on a four-node distributed MinIO. Lecture 5 (PACELC: P).
-
-    docker compose -f docker-compose.distributed.yml up -d --wait
-    python scripts/test_partition.py                 # about 10 minutes; tears the cluster down at the end
-    python scripts/test_partition.py --keep          # leave the cluster running
-
-The cluster (docker-compose.distributed.yml) is one erasure set of 4 drives, 1 per node, parity EC:2:
-a write needs 3 drives, a read 2. A partition is made by disconnecting nodes from the node-to-node
-network only, so every node stays alive and reachable by its own clients: the client on the minority
-side talks to a live server that cannot reach its peers. Each publisher and reader is a separate Spark
-process (the real Storage code in lake.py) pinned to one node's endpoint.
-
-Scenarios
-  0 healthy        publish through node 1, read the latest run through every node
-  1 minority (1|3) node 4 cut off.
-                   a publish through the majority and through the minority
-                   b read the latest run on both sides
-                   c a publisher that wrote and validated its data through node 4, then lost contact
-                     before committing (the crash-before-commit case, caused by a real partition)
-                   d 20 commit races for one run id, one publisher per side
-                   e heal; read through node 4 again; check what the failed publishers left behind
-  2 even (2|2)     nodes 1-2 and nodes 3-4 split into two halves, each able to talk inside itself.
-                   Neither half has a write quorum. Publish and read on both halves, then heal.
-
-Results go to reports/partition_test.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -45,14 +19,12 @@ BUCKET = "nba-part"
 PORT = {n: 9100 + n for n in (1, 2, 3, 4)}
 ENDPOINT = {n: f"http://127.0.0.1:{PORT[n]}" for n in PORT}
 ROWS = 200_000
-# Fail fast instead of retrying for minutes: one attempt, short timeouts.
 FAST_FAIL = {"spark.hadoop.fs.s3a.attempts.maximum": "1", "spark.hadoop.fs.s3a.retry.limit": "1",
              "spark.hadoop.fs.s3a.retry.interval": "500ms", "spark.hadoop.fs.s3a.retry.throttle.limit": "1",
              "spark.hadoop.fs.s3a.retry.throttle.interval": "500ms",
              "spark.hadoop.fs.s3a.connection.establish.timeout": "5s", "spark.hadoop.fs.s3a.connection.timeout": "15s"}
 
 
-# ---------------------------------------------------------------- worker (one Spark process per call)
 def worker(args):
     from pyspark.sql import functions as F
     from lake import Storage, make_spark
@@ -72,7 +44,7 @@ def worker(args):
             objects = store.list_objects("runs", args.run_id, "t")
             if args.pause_before_commit:
                 print("READY_TO_COMMIT", flush=True)
-                sys.stdin.readline()                     # the orchestrator partitions the node, then says go
+                sys.stdin.readline()
             stage = "commit"
             store.commit(args.run_id, {"objects": {"t": objects}, "row_counts": {"t": n}, "publisher_node": args.node})
             stage = "committed"
@@ -89,14 +61,13 @@ def worker(args):
                         "publisher_node": manifest.get("publisher_node")})
             stage = "done"
         out["ok"] = True
-    except Exception as error:                       # noqa: BLE001 - every failure is a result here
+    except Exception as error:
         out.update({"ok": False, "error": f"{type(error).__name__}: {str(error).splitlines()[0][:300]}"})
     out.update({"stage": stage, "seconds": round(time.perf_counter() - t0, 2)})
     print("RESULT " + json.dumps(out), flush=True)
     spark.stop()
 
 
-# ---------------------------------------------------------------- orchestrator
 def sh(*cmd, check=True):
     return subprocess.run(cmd, capture_output=True, text=True, check=check)
 
@@ -135,7 +106,7 @@ def health(n):
         return urllib.request.urlopen(f"{ENDPOINT[n]}/minio/health/cluster", timeout=3).status
     except urllib.error.HTTPError as error:
         return error.code
-    except Exception:                                # noqa: BLE001
+    except Exception:
         return 0
 
 
@@ -172,15 +143,12 @@ def heal():
 
 
 class Conf(dict):
-    """The four Hadoop keys _s3_put_if_absent reads, for one node's endpoint."""
     def __init__(self, node):
         super().__init__({"fs.s3a.endpoint": ENDPOINT[node], "fs.s3a.access.key": "minioadmin",
                           "fs.s3a.secret.key": "minioadmin", "fs.s3a.endpoint.region": "us-east-1"})
 
 
 def commit_race(trials: int) -> dict:
-    """One publisher per side of the partition commits a different manifest for the same run id.
-    Under raceruns/, so these manifest-only runs never become the latest data run."""
     outcomes = []
     for _ in range(trials):
         run_id = new_run_id("race-")
@@ -193,7 +161,7 @@ def commit_race(trials: int) -> dict:
             try:
                 got[node] = ("committed" if _s3_put_if_absent(Conf(node), f"s3a://{BUCKET}/raceruns/{run_id}/_manifest.json", body)
                              else "refused: already committed")
-            except Exception as error:               # noqa: BLE001
+            except Exception as error:
                 got[node] = f"error: {type(error).__name__}: {str(error)[:120]}"
             got[f"{node}_s"] = round(time.perf_counter() - t0, 3)
 
@@ -209,7 +177,6 @@ def commit_race(trials: int) -> dict:
 
 
 def manifest_on(node, run_id, prefix="runs"):
-    """GET a manifest through one node (anonymous reads are not allowed, so use mc inside that node)."""
     p = sh("docker", "exec", container(node), "sh", "-c",
            f"mc alias set l http://localhost:9000 minioadmin minioadmin >/dev/null && mc cat l/{BUCKET}/{prefix}/{run_id}/_manifest.json",
            check=False)
@@ -217,12 +184,11 @@ def manifest_on(node, run_id, prefix="runs"):
 
 
 def peer_view(node):
-    """Which servers this node itself reports online (mc admin info, run inside that node)."""
     p = sh("docker", "exec", container(node), "sh", "-c",
            "mc alias set l http://localhost:9000 minioadmin minioadmin >/dev/null && mc admin info l --json", check=False)
     try:
         return {s["endpoint"].split(":")[0]: s["state"] for s in json.loads(p.stdout)["info"]["servers"]}
-    except Exception:                                # noqa: BLE001
+    except Exception:
         return f"unanswered: {(p.stdout + p.stderr).strip()[:120]}"
 
 
@@ -256,7 +222,6 @@ def main():
         print("1 minority: node 4 cut off from nodes 1-3", flush=True)
         isolate([4])
         s1 = {"detected_after_s": wait_health({1: 200, 2: 200, 3: 200, 4: 503}), "peer_view": {1: peer_view(1), 4: peer_view(4)}}
-        # 1c first: a publisher on node 4 writes and validates while healthy... (needs a healthy start, so heal briefly)
         heal()
         lost = new_run_id("lostcontact-")
         proc = spawn("publish", 4, lost, pause=True)

@@ -1,12 +1,3 @@
-"""Collect ESPN NBA scoreboards and game summaries (play-by-play) into the bronze layer.
-
-    python scripts/collect_espn.py --start 2024-10-22 --end 2025-06-23
-
-Responses are cached as gzip JSON under data/raw/espn/. Re-running skips files that
-already exist and parse, so an interrupted collection resumes where it stopped.
-Failures are recorded in the collection manifest instead of aborting the run.
-Only the Python standard library is used.
-"""
 from __future__ import annotations
 
 import argparse
@@ -26,14 +17,12 @@ ESPN = ROOT / "data/raw/espn"
 SCOREBOARD_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}"
 SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event={event}"
 HEADERS = {"User-Agent": "Mozilla/5.0 (university big-data course project)", "Accept-Encoding": "gzip"}
-# ESPN season types: 1 preseason, 2 regular season, 3 postseason, 5 play-in.
 KEEP_SEASON_TYPES = {2, 3, 5}
 _throttle = threading.Lock()
 _last_request = [0.0]
 
 
 def fetch(url: str, min_interval: float, attempts: int = 4) -> bytes:
-    """Return the decoded response body, with a global rate limit and backoff."""
     for attempt in range(1, attempts + 1):
         with _throttle:
             wait = _last_request[0] + min_interval - time.monotonic()
@@ -46,7 +35,7 @@ def fetch(url: str, min_interval: float, attempts: int = 4) -> bytes:
                 body = response.read()
                 if response.headers.get("Content-Encoding") == "gzip":
                     body = gzip.decompress(body)
-            json.loads(body)  # must be valid JSON before it is cached
+            json.loads(body)
             return body
         except (urllib.error.URLError, TimeoutError, json.JSONDecodeError, ConnectionError) as error:
             if attempt == attempts:
@@ -66,7 +55,7 @@ def store(path: Path, body: bytes) -> dict:
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_suffix(path.suffix + ".part")
     temporary.write_bytes(gzip.compress(body, compresslevel=6))
-    temporary.replace(path)  # atomic rename: a crash never leaves a truncated cache file
+    temporary.replace(path)
     return json.loads(body)
 
 
