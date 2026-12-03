@@ -94,7 +94,7 @@ from step 3, fetch the ESPN files, then run it:
     .venv/bin/python scripts/26_final_shared_lake_analysis.py
 
 Set `RUN` to the run id from step 3. Script 12 downloads about 2,600 ESPN games and takes
-about 20 minutes. Results go to `results/full_season/final_shared_lake/`.
+about 35 minutes. Results go to `results/full_season/final_shared_lake/`.
 
 ### 6. Join benchmark (Phase 3, from `sai_pipeline/`)
 
