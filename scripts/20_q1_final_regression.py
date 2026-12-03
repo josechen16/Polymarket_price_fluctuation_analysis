@@ -15,11 +15,11 @@ events["espn_game_id"] = events["espn_game_id"].astype(str)
 
 events["event_time"] = pd.to_datetime(
     events["event_time"], utc=True
-)
+).dt.as_unit("ns")
 
 df["post_5m_minute"] = pd.to_datetime(
     df["post_5m_minute"], utc=True
-)
+).dt.as_unit("ns")
 
 # Identify the pre-run observation timestamp.
 # Prefer the actual pre-price timestamp when available.
@@ -44,7 +44,7 @@ if pre_col is None:
 
 df["pre_window_time"] = pd.to_datetime(
     df[pre_col], utc=True
-)
+).dt.as_unit("ns")
 
 last_score = (
     events.groupby("espn_game_id")["event_time"]

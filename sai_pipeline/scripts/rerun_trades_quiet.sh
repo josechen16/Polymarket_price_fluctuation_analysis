@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")/.."
+mkdir -p logs
 PY=.venv/bin/python
 ( while true; do
     printf '%s load=%s swap_used=%s\n' "$(date +%H:%M:%S)" "$(sysctl -n vm.loadavg | awk '{print $2}')" \

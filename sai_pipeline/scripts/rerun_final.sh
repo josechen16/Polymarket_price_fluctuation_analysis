@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")/.."
+mkdir -p logs
 PY=.venv/bin/python
 B=reports/benchmark
 log() { echo "=== $(date +%H:%M:%S) $*" >> logs/final_driver.log; }

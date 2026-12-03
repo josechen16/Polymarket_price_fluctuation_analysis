@@ -35,7 +35,7 @@ def source(args: str):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--app", default="local-1795819381859", help="application id (pipeline_after run)")
+    parser.add_argument("--app", default="local-1795911136843", help="application id (pipeline_after run)")
     parser.add_argument("--events", default="data/spark-events")
     args = parser.parse_args()
     log = next((ROOT / args.events / f"eventlog_v2_{args.app}").glob("events_*"))

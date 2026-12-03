@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from analyze_volatility import committed_run, read_table
 
 ROOT = Path(__file__).resolve().parents[1]
-PARTNER = ROOT / "partner/Polymarket_price_fluctuation_analysis/results/full_season"
+PARTNER = ROOT.parent / "results/full_season"
 OUT = ROOT / "reports/partner_review"
 
 

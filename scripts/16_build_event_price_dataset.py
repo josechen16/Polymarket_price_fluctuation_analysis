@@ -43,7 +43,7 @@ games_pd["game_time"] = pd.to_datetime(
 )
 
 games_pd["game_start_epoch"] = (
-    games_pd["game_time"].astype("int64") // 10**9
+    games_pd["game_time"].dt.as_unit("ns").astype("int64") // 10**9
 )
 
 game_lookup = {

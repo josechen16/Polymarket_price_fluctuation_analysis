@@ -138,6 +138,7 @@ def start_history_server(events: Path) -> subprocess.Popen:
         java = Path(shutil.which("java")).resolve()
         env["JAVA_HOME"] = str(java.parent.parent)
     props = ROOT / "logs/history_server.properties"
+    props.parent.mkdir(parents=True, exist_ok=True)
     props.write_text(f"spark.history.fs.logDirectory={events}\nspark.history.ui.port={PORT}\n"
                      "spark.history.fs.update.interval=2s\n")
     log = open(ROOT / "logs/history_server.log", "w")

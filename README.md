@@ -18,7 +18,7 @@ We join two seasons of Polymarket NBA moneyline prices and trades
 | `sai_pipeline/reports/` | Results and evidence written by the scripts in `sai_pipeline/scripts/` |
 | `scripts/26_final_shared_lake_analysis.py` | Final Q1 and Q3 analysis on the shared lake |
 | `results/full_season/final_shared_lake/` | Final Q1 and Q3 results |
-| `scripts/11_…` to `scripts/25_…` | Earlier independent pipeline, kept as a cross-check |
+| `scripts/10_…` to `scripts/25_…` | Earlier independent pipeline, kept as a cross-check |
 | `results/full_season/q1_momentum_clean/`, `results/full_season/q3_minute_lag/` | Cross-check results from that pipeline |
 | `reports/final_report.md` | Q1 and Q3 working notes |
 
@@ -129,6 +129,11 @@ quick check (about 5 minutes) that does not overwrite the saved results:
 
 `reports/systems_experiments.md` gives the results of each one.
 
+`data/spark-events/` holds the Spark event logs of the four runs in
+`reports/figures/spark_ui/index.json` (local paths replaced by `<project>`), so
+`plan_diff_caching.py` and `extract_stage_boundaries.py` reproduce their reports from a fresh clone.
+`review_partner.py` compares the lake with the cross-check results in `results/full_season/`.
+
 ### 8. MinIO (optional, from `sai_pipeline/`)
 
     docker compose up -d minio minio-init
@@ -167,10 +172,21 @@ Press Enter to stop it.
 
 ## Independent pipeline (cross-check)
 
-The earlier pipeline runs from the repository root in numeric order, scripts 11 to 25.
-It matches games and builds its own event-price data, and its Q1 and Q3 results
-(`results/full_season/q1_momentum_clean/`, `results/full_season/q3_minute_lag/`) are
-compared with the shared lake in `sai_pipeline/reports/partner_review.md`.
+The earlier pipeline matches games and builds its own event-price data. Its Q1 and Q3 results
+(`results/full_season/q1_momentum_clean/`, `results/full_season/q3_minute_lag/`) are compared with
+the shared lake in `sai_pipeline/reports/partner_review.md`. It runs from the repository root, after
+steps 1–2 (for the raw data) and script 12 from step 5 (for the ESPN files), in about 12 minutes:
+
+    mkdir -p data/raw && ln -s "$PWD/sai_pipeline/data/raw/polymarket" data/raw/polymarket
+    for s in 10_make_spark_compatible_prices 11_prepare_full_season_markets 13_match_full_season_games \
+             14_resolve_duplicate_markets 15_validate_full_season_prices 16_build_event_price_dataset \
+             18_build_clean_momentum 20_q1_final_regression 23_validate_duplicate_market_prices \
+             25_q3_minute_distributed_lag; do .venv/bin/python scripts/$s.py || break; done
+
+`10_make_spark_compatible_prices.py` rewrites the price timestamps from nanoseconds to microseconds,
+which Spark 4 needs. A rerun gives the same run and observation counts as the committed results
+(55,368 Q1 runs, 217,232 Q3 minutes, 2,596 games) and coefficients within about 1%: for 19 games
+with two near-identical markets, script 14 now picks the other market.
 
 ## Data sources
 

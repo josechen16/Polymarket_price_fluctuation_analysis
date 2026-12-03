@@ -1,6 +1,7 @@
 #!/bin/sh
 set -e
 cd "$(dirname "$0")/.."
+mkdir -p logs
 PY=.venv/bin/python
 EV=data/spark-events
 mkdir -p $EV
