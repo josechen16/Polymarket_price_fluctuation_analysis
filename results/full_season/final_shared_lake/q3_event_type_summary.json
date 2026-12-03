@@ -1,0 +1,13 @@
+{
+  "observations": 45555,
+  "games": 2600,
+  "minutes_points_agree": 0.9787786688802903,
+  "lag0_per_point": {
+    "made_3": 0.23098934506991162,
+    "made_2": 0.05871474471575249,
+    "made_ft": -0.2661167843453371
+  },
+  "equal_per_point_wald_F": 424.7388939883545,
+  "equal_per_point_wald_p": 5.8765311906539214e-93,
+  "price_0_2_to_0_8_minutes": 23090
+}
