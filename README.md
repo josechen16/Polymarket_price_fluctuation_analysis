@@ -48,15 +48,25 @@ Raw data and the lake are not in Git; the steps below download and rebuild them.
 pinned in `data/download_manifest.json` and records SHA-256 checksums. `collect_espn.py` caches ESPN scoreboards
 and game summaries under `data/raw/espn/`.
 
+ESPN has since published play-by-play for four games that were missing when we built the lake
+(401869402, 401871334, 401871337, 401873343). A fresh download therefore maps 2,629 games instead
+of 2,625. To reproduce the report's numbers exactly, delete those four files from
+`data/raw/espn/summaries/` before step 3:
+
+    rm data/raw/espn/summaries/{401869402,401871334,401871337,401873343}.json.gz
+
 ### 3. Build the lake
 
     .venv/bin/python scripts/build_silver.py
     .venv/bin/python scripts/test_joins.py
+    .venv/bin/python scripts/audit_data.py
     .venv/bin/python scripts/spark_pipeline.py
 
 `build_silver.py` matches games to markets and writes the silver tables, including
 `data/lake/silver/game_market_map.parquet`. `test_joins.py` checks that every join
-plan gives the same rows. `spark_pipeline.py` writes the gold tables to
+plan gives the same rows. `audit_data.py` checks the raw files with DuckDB and writes a
+one-game reference table, `data/processed/sample_prices_with_game_state.csv` (also committed);
+`spark_pipeline.py` must reproduce that game exactly or it stops. `spark_pipeline.py` writes the gold tables to
 `data/lake/runs/<run_id>/` and commits a manifest last, so a run is either complete or
 not visible. It prints the run id. Add `--ui` to keep the Spark UI at http://localhost:4040.
 
@@ -83,7 +93,8 @@ from step 3, fetch the ESPN files, then run it:
     .venv/bin/python scripts/12_fetch_full_season_espn.py
     .venv/bin/python scripts/26_final_shared_lake_analysis.py
 
-Set `RUN` to the run id from step 3. Results go to `results/full_season/final_shared_lake/`.
+Set `RUN` to the run id from step 3. Script 12 downloads about 2,600 ESPN games and takes
+about 20 minutes. Results go to `results/full_season/final_shared_lake/`.
 
 ### 6. Join benchmark (Phase 3, from `sai_pipeline/`)
 
@@ -94,7 +105,10 @@ This times the four join plans (broadcast, sort-merge, time-bucketed, window) on
 and 8× copies of the input and saves each physical plan. The final run's results are
 `reports/benchmark/results_final_*.json`, `tables_final.md` and `join_scaling_final.png`;
 `scripts/rerun_final.sh` is the exact sequence that produced them.
-`reports/benchmark_report.md` explains every run.
+`reports/benchmark_report.md` explains every run. The full run takes over an hour; for a
+quick check (about 5 minutes) that does not overwrite the saved results:
+
+    .venv/bin/python scripts/benchmark_joins.py --workload trades --scales 1 --reps 1 --results-name smoke
 
 ### 7. Systems experiments (from `sai_pipeline/`)
 

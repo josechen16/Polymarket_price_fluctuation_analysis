@@ -124,6 +124,7 @@ def minute_features(aligned: DataFrame, trades: DataFrame, games: DataFrame, map
 
 
 def reference_check(spark, aligned: DataFrame) -> dict:
+    require(REFERENCE.exists(), f"{REFERENCE.relative_to(ROOT)} not found: run scripts/audit_data.py first")
     reference = (spark.read.option("header", True).option("mode", "FAILFAST").option("multiLine", True)
                  .option("escape", '"').schema(REFERENCE_SCHEMA).csv(str(REFERENCE)))
     ours = (aligned.filter(F.col("espn_game_id") == REFERENCE_GAME)
