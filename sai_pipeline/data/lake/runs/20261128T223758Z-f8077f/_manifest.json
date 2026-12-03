@@ -1,0 +1,320 @@
+{
+  "storage": "local",
+  "lake_root": "file://<project>/data.nosync/lake",
+  "strategy": "window",
+  "bucket_seconds": null,
+  "spark_version": "4.0.1",
+  "master": "local[8]",
+  "seasons": null,
+  "cache": true,
+  "shuffle_partitions": 16,
+  "counts": {
+    "mapped_games": 2625,
+    "plays": 1258393,
+    "clean_minute_prices": 4336332,
+    "quarantined_prices": 119,
+    "in_game_prices": 362805,
+    "state_intervals": 1111459,
+    "aligned_rows": 362805,
+    "trade_minutes": 1296233
+  },
+  "validation": {
+    "reference": {
+      "game": "401704628",
+      "rows": 148,
+      "missing": 0,
+      "extra_or_changed": 0,
+      "comparison": "exact multiset equality, 15 columns, no tolerance"
+    },
+    "future_or_missing_state_rows": 0,
+    "unique_output_keys": true,
+    "duplicate_play_keys": 0,
+    "readback_row_counts": {
+      "silver_market_prices": 4336332,
+      "gold_aligned_prices": 362805,
+      "gold_minute_features": 362805,
+      "silver_trade_minutes": 1296233,
+      "quarantine": 119
+    }
+  },
+  "table_files": {
+    "silver_market_prices": {
+      "files": 18,
+      "bytes": 30872362
+    },
+    "gold_aligned_prices": {
+      "files": 18,
+      "bytes": 11585426
+    },
+    "gold_minute_features": {
+      "files": 18,
+      "bytes": 20320461
+    },
+    "silver_trade_minutes": {
+      "files": 1,
+      "bytes": 27249134
+    },
+    "quarantine": {
+      "files": 1,
+      "bytes": 4042
+    }
+  },
+  "timings_seconds": {
+    "clean_prices": 20.476,
+    "as_of_join[window]": 2.119,
+    "write_silver_prices": 5.08,
+    "write_trade_minutes": 1.539,
+    "write_gold_aligned": 1.502,
+    "write_gold_features": 4.35,
+    "write_quarantine": 0.144
+  },
+  "objects": {
+    "silver_market_prices": [
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202410/part-00002-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 530320
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202411/part-00005-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1627620
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202412/part-00001-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1467375
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202501/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 2891514
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202502/part-00004-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1335273
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202503/part-00004-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 3209658
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202504/part-00004-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1209572
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202505/part-00006-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 508382
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2024-25/game_month=202506/part-00003-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 93928
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202510/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1106800
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202511/part-00005-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 2996673
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202512/part-00004-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 2713666
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202601/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 3208717
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202602/part-00004-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 2304100
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202603/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 3269973
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202604/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 1891762
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202605/part-00007-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 443287
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_market_prices/season=2025-26/game_month=202606/part-00001-f48568f9-1754-405d-acca-10589c427586.c000.snappy.parquet",
+        "bytes": 63742
+      }
+    ],
+    "gold_aligned_prices": [
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202410/part-00002-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 313331
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202411/part-00005-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 894958
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202412/part-00001-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 789166
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202501/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 918905
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202502/part-00004-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 720518
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202503/part-00004-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 957647
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202504/part-00004-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 647172
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202505/part-00006-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 208746
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2024-25/game_month=202506/part-00003-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 52634
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202510/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 404660
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202511/part-00005-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 989248
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202512/part-00004-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 914886
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202601/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 1040662
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202602/part-00004-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 751703
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202603/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 1082001
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202604/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 663067
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202605/part-00007-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 194877
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_aligned_prices/season=2025-26/game_month=202606/part-00001-22a08388-5543-46a3-b422-d03d2ff5840d.c000.snappy.parquet",
+        "bytes": 41245
+      }
+    ],
+    "gold_minute_features": [
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202410/part-00002-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 513274
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202411/part-00005-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1532507
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202412/part-00001-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1390979
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202501/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1621998
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202502/part-00004-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1268167
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202503/part-00004-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1690847
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202504/part-00004-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1143273
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202505/part-00006-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 378021
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2024-25/game_month=202506/part-00003-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 89667
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202510/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 729012
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202511/part-00005-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1784544
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202512/part-00004-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1645763
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202601/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1878371
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202602/part-00004-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1345886
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202603/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1752801
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202604/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 1160875
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202605/part-00007-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 330833
+      },
+      {
+        "key": "runs/20261128T223758Z-f8077f/gold_minute_features/season=2025-26/game_month=202606/part-00001-ca34656e-833c-40ad-98d9-a3741286e00e.c000.snappy.parquet",
+        "bytes": 63643
+      }
+    ],
+    "silver_trade_minutes": [
+      {
+        "key": "runs/20261128T223758Z-f8077f/silver_trade_minutes/part-00000-78125a01-e739-407a-9d1d-426f0b33f262-c000.snappy.parquet",
+        "bytes": 27249134
+      }
+    ],
+    "quarantine": [
+      {
+        "key": "runs/20261128T223758Z-f8077f/quarantine/part-00000-a4bfa5b3-002a-49ed-8465-8192a52c31ea-c000.snappy.parquet",
+        "bytes": 4042
+      }
+    ]
+  },
+  "elapsed_seconds": 60.298,
+  "inputs_sha256": {
+    "data/lake/silver/game_market_map.parquet": "3798100675ac358dd57ff8ab7a1928da62e3e52b65459996024bdd2a7d883f38",
+    "data/lake/silver/espn_plays": "4f4b3830a4da36ca18bbe6c36ee6268a249639072c6efcd3a0ec7cc39259d063"
+  },
+  "definitions": {
+    "close_game": "|margin| <= 5",
+    "late_game": "overtime or <= 300s of regulation remaining",
+    "break": "state age > 180s",
+    "home_price": "P(home team wins) proxy from first-outcome token"
+  },
+  "run_id": "20261128T223758Z-f8077f",
+  "committed_at_utc": "2026-11-28T22:38:54.630597+00:00"
+}

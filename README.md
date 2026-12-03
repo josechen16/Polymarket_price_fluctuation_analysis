@@ -145,6 +145,22 @@ quick check (about 5 minutes) that does not overwrite the saved results:
 The same code runs on MinIO through Hadoop's S3A connector. `compare_storage.py`
 checks that both runs wrote identical tables (`reports/storage_comparison.json`).
 
+### Optional: skip the rebuild with the committed snapshot
+
+This is optional; steps 1–3 rebuild the same tables. The repository includes a small part of the lake
+from the report's run (about 20 MB):
+
+- `sai_pipeline/data/lake/silver/game_market_map.parquet`
+- `sai_pipeline/data/lake/runs/20261128T223758Z-f8077f/` (`_manifest.json` and `gold_minute_features`)
+
+With only step 1 done, step 4 (Q2) runs on it in seconds and reproduces `reports/volatility/` exactly.
+Step 5 (Q1 and Q3) also runs on it as written, since `RUN` is already this run id, but still needs
+script 12 for the ESPN files. The raw data is not included: GitHub refuses files over 100 MB, and
+step 2 downloads the pinned version and checks its checksums.
+
+If you later run step 3, `build_silver.py` rewrites `game_market_map.parquet` (Git may show it as
+changed) and step 4 reads the newest run; add `--run-id 20261128T223758Z-f8077f` to read the snapshot.
+
 ## Live demo
 
 After steps 1 to 3:
