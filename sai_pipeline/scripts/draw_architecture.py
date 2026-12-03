@@ -60,13 +60,13 @@ def badge(ax, x, y, label, color=SHUFFLE):
 
 
 BOUNDARIES = [
-    ("1", "Price cleaning: groupBy (market, minute) finds conflicting prices, dropDuplicates; hash(condition_id, price_ts) · spark_pipeline.py:95-97"),
-    ("2", "Trade minutes: groupBy (game, market, minute) · spark_pipeline.py:113"),
-    ("3", "Play intervals: window by (game, event_ts) for tie-breaks, then by game for the next play · joins.py:31-32"),
-    ("4", "As-of join: ONE Exchange by game carries plays and prices (union, then sort + window in the same stage) · joins.py:102"),
-    ("5", "Minute features: join aligned prices to trade minutes by (game, minute) · spark_pipeline.py:149"),
-    ("6", "Gold write: repartition (season, game_month) into one compacted file per partition · spark_pipeline.py:168"),
-    ("7", "Validation: count() → SinglePartition; reference exceptAll; distinct seasons; duplicate-play check"),
+    ("1", "Price cleaning: groupBy (market, minute) finds conflicting prices, dropDuplicates; hash(condition_id, price_ts) · clean_prices() in spark_pipeline.py"),
+    ("2", "Trade minutes: groupBy (game, market, minute) · trade_minutes() in spark_pipeline.py"),
+    ("3", "Play intervals: window by (game, event_ts) for tie-breaks, then by game for the next play · state_intervals() in joins.py"),
+    ("4", "As-of join: ONE Exchange by game carries plays and prices (union, then sort + window in the same stage) · window_join() in joins.py"),
+    ("5", "Minute features: join aligned prices to trade minutes by (game, minute) · minute_features() in spark_pipeline.py"),
+    ("6", "Gold write: repartition (season, game_month) into one compacted file per partition · write_table() in spark_pipeline.py"),
+    ("7", "Validation: count() → SinglePartition; reference_check() exceptAll; distinct seasons; duplicate-play check in run()"),
     ("B", "Broadcast, no shuffle: game-market map, game bounds and final scores are sent to every task"),
 ]
 JOIN_PLANS = ("Join plans in the benchmark (same rows): window 1 shuffle · sort-merge range 2 (one per side) · "
