@@ -185,8 +185,10 @@ steps 1–2 (for the raw data) and script 12 from step 5 (for the ESPN files), i
 
 `10_make_spark_compatible_prices.py` rewrites the price timestamps from nanoseconds to microseconds,
 which Spark 4 needs. A rerun gives the same run and observation counts as the committed results
-(55,368 Q1 runs, 217,232 Q3 minutes, 2,596 games) and coefficients within about 1%: for 19 games
-with two near-identical markets, script 14 now picks the other market.
+(55,368 Q1 runs, 217,232 Q3 minutes, 2,596 games) and coefficients within about 1%. The gap is 19
+games with two markets: script 14 ranks them by price rows and picks the inactive market, while the
+committed `matched_games_final.csv` uses the active market, the same one as the shared lake
+(see `sai_pipeline/reports/partner_review.md`).
 
 ## Data sources
 
